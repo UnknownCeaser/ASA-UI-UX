@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+/dist/
+ide/vscode-extension/dist/
+storybook-static/
+dist-v7-runtime/
+.vitest-attachments/
+coverage/
+*.tsbuildinfo
+
+# Generated designs and review artifacts (local-only)
+output/
+
+# Environment — never commit secrets
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Python cache
+scripts/__pycache__/
+*.pyc
+.env.bak-preZai

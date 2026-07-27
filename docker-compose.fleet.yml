@@ -1,0 +1,131 @@
+# ASA local FLEET (Phase 5) — proves the horizontally-scaled topology on one machine:
+#   Caddy LB → N×api (stateless)   +   M×worker (headless BullMQ consumers)
+#   backed by shared Postgres + Redis (queue & pub/sub) + MinIO (S3-compatible object store, R2 parity).
+#
+# Run:
+#   docker compose -f docker-compose.fleet.yml up --build --scale api=2 --scale worker=2
+# Then hit the LB at http://localhost:8080 (add the frontend separately: `cd web && npm run dev`).
+# The proof: POST /generate on one api replica → a worker consumes it → SSE streams to a client connected
+# to the OTHER api replica (cross-instance pub/sub) → no double-append (shared Redis lock). Kill a worker
+# mid-job → BullMQ fails the stalled job (maxStalledCount:0), never duplicates it.
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql://asa:asa@postgres:5432/asa
+  REDIS_URL: redis://redis:6379
+  # Object store → MinIO via the S3 API (the R2 backend is S3-compatible).
+  ASA_STORAGE: r2
+  R2_ENDPOINT: http://minio:9000
+  R2_REGION: auto
+  R2_ACCESS_KEY_ID: minioadmin
+  R2_SECRET_ACCESS_KEY: minioadmin
+  R2_BUCKET: asa
+  # Stub auth is intentional for the local fleet; NODE_ENV=production (from the image) would otherwise
+  # refuse it, so opt in explicitly. Swap to ASA_AUTH_MODE=jwt + AUTH_JWKS_URL for a real provider.
+  ASA_AUTH_ALLOW_STUB: "true"
+  FRONTEND_URL: http://localhost:8080
+  OPENPENCIL_ENABLED: "false"
+  # DESIGNS_ORIGIN: http://localhost:8080   # set to a real sandbox subdomain in prod (Phase 4d)
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: asa
+      POSTGRES_PASSWORD: asa
+      POSTGRES_DB: asa
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asa -d asa"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - miniodata:/data
+
+  # One-shot: create the object-store bucket.
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 minioadmin minioadmin &&
+      mc mb --ignore-existing local/asa &&
+      echo '[asa] bucket ready'"
+
+  # One-shot release step: apply schema.sql once, before api/worker start.
+  migrate:
+    build: .
+    command: ["node", "deploy/migrate.mjs"]
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql://asa:asa@postgres:5432/asa?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Stateless HTTP surface — scale with --scale api=N. No embedded worker (the worker fleet consumes).
+  api:
+    build: .
+    environment:
+      <<: *app-env
+      ASA_ROLE: api
+      ASA_EMBED_WORKER: "false"
+      PORT: "8080"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio-init: { condition: service_completed_successfully }
+      migrate: { condition: service_completed_successfully }
+    expose:
+      - "8080"
+
+  # Headless generation workers — scale with --scale worker=M. No HTTP; consume the queue, publish SSE.
+  worker:
+    build: .
+    command: ["node", "dist/worker/index.js"]
+    environment:
+      <<: *app-env
+      ASA_ROLE: worker
+      ASA_GEN_CONCURRENCY: "2"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio-init: { condition: service_completed_successfully }
+      migrate: { condition: service_completed_successfully }
+
+  # Round-robins across the api replicas — the LB seam that proves cross-instance SSE.
+  lb:
+    image: caddy:2-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  miniodata:

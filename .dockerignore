@@ -1,0 +1,12 @@
+node_modules
+dist
+web/node_modules
+web/dist
+.git
+.env
+.env.*
+*.log
+output
+vendor/open-pencil/node_modules
+.playwright-mcp
+scratchpad

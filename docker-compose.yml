@@ -1,0 +1,75 @@
+# Local dev stack for ASA-as-a-webapp: Postgres (metadata), Redis (BullMQ queue + SSE pub/sub),
+# and MinIO (an S3-compatible stand-in for R2, so the local-fs and R2 object-store backends can be
+# exercised identically). Bring up with `docker compose up -d`, then `npm run db:init` to apply schema.
+#
+#   Postgres  → localhost:5435  (matches .env DATABASE_URL)
+#   Redis     → localhost:6379
+#   MinIO S3  → localhost:9000   console → localhost:9001  (minioadmin / minioadmin)
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: asa
+      POSTGRES_PASSWORD: asa
+      POSTGRES_DB: asa_dev
+    ports:
+      - "5435:5432"
+    volumes:
+      - asa-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asa -d asa_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - asa-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # S3-compatible object storage — the local R2 stand-in. Set ASA_STORAGE=r2 + the R2_* vars below
+  # to run the app against this instead of the local-fs backend.
+  minio:
+    image: minio/minio:latest
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - asa-minio:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # One-shot: create the bucket the app expects, then exit.
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_started
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        until mc alias set local http://minio:9000 minioadmin minioadmin; do sleep 1; done
+        mc mb --ignore-existing local/asa-designs
+        echo "bucket asa-designs ready"
+
+volumes:
+  asa-pg:
+  asa-redis:
+  asa-minio:

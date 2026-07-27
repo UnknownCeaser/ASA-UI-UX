@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html, body, #root { height: 100%; }
+  body {
+    font-feature-settings: "ss01", "cv11", "cv02";
+    -webkit-font-smoothing: antialiased;
+  }
+  *:focus-visible {
+    outline: 2px solid theme("colors.accent.ring");
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* Subtle scrollbar — dark theme */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
+}
+
+@layer components {
+  .surface {
+    background: theme("colors.ink.2");
+    border: 1px solid theme("colors.bone.95");
+  }
+  .surface-soft {
+    background: theme("colors.bone.98");
+    border: 1px solid theme("colors.bone.95");
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors;
+  }
+  .btn-ghost {
+    @apply btn text-bone-60 hover:text-bone-50 hover:bg-bone-98;
+  }
+  .btn-soft {
+    @apply btn text-bone-50 bg-bone-98 hover:bg-bone-95;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-white hover:bg-accent-hover;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-2xs font-medium;
+  }
+}
+
+/* Preview iframe in cards — desktop dimensions, transformed via JS scale. */
+.preview-iframe {
+  width: 1440px;
+  height: 960px;
+  border: 0;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+/* ─── Backdrop — the sunset-harbor mosaic behind the content column ──────────────────────────── */
+.asa-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #0a0603; /* ground shown only while the image loads */
+}
+@media (min-width: 1024px) {
+  /* starts AFTER the 320px rail on desktop: the rail is opaque anyway, and a fixed layer under it
+     paints a 1px seam of mosaic above the rail's content raster at the window's top edge. Below lg
+     the rail is an off-canvas drawer — and when the rail is COLLAPSED (html[data-rail-hidden],
+     stamped by AppShell) — the backdrop runs full-bleed. */
+  html:not([data-rail-hidden]) .asa-backdrop {
+    left: 320px;
+  }
+}
+/* The vista layer — the painting compiled through the bench mosaic screen to a single WebP
+   (scripts/make-mosaic-backdrop.ts), shown at its TRUE colour tone: no dim, no vignette, no wash. */
+.asa-backdrop-ascii {
+  position: absolute;
+  inset: 0;
+  background: url("/mosaic-backdrop.webp") center / cover no-repeat;
+}
+
+/* Fantasy display + rune-label utilities used across the chrome. */
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+.rune-label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+/* Ember glow on the primary action. */
+.btn-accent {
+  box-shadow: 0 0 0 1px rgba(212, 85, 46, 0.35), 0 6px 20px rgba(212, 85, 46, 0.20);
+}
+
+@media (min-width: 1024px) {
+  /* Collapsed rail: the floating brand lockup occupies the top-left corner, so route headers
+     start after it instead of underneath it. */
+  html[data-rail-hidden] .asa-route-header {
+    padding-left: 176px;
+  }
+}
+
+/* Main scroll area — the scrollbar is chrome, not a hole: a dark track instead of raw backdrop
+   showing through the gutter (the "scrim stops short of the right edge" effect). */
+main {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(236, 214, 180, 0.25) rgba(10, 6, 3, 0.6);
+}
+main::-webkit-scrollbar {
+  width: 10px;
+}
+main::-webkit-scrollbar-track {
+  background: rgba(10, 6, 3, 0.6);
+}
+main::-webkit-scrollbar-thumb {
+  background: rgba(236, 214, 180, 0.2);
+  border-radius: 8px;
+  border: 2px solid rgba(10, 6, 3, 0.6);
+}
+main::-webkit-scrollbar-thumb:hover {
+  background: rgba(236, 214, 180, 0.32);
+}

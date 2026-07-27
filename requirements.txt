@@ -1,0 +1,10 @@
+# Core search engine deps (bundled scripts/search.py + scripts/core.py)
+rank_bm25>=0.2.2
+
+# Style dropper — color extraction
+playwright>=1.44.0
+colorthief>=0.2.1
+Pillow>=10.0.0
+
+# Optional: Dembrandt CLI is a separate npm install
+# npm install -g dembrandt

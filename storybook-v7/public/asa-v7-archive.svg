@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" role="img" aria-labelledby="title description">
+  <title id="title">Governed component archive</title>
+  <desc id="description">A geometric index of component records connected through a strict grid.</desc>
+  <rect width="1600" height="720" fill="#111111"/>
+  <g fill="none" stroke="#f5f4ef" stroke-width="3">
+    <path d="M80 80h1440v560H80zM80 240h1440M80 480h1440M400 80v560M800 80v560M1200 80v560"/>
+  </g>
+  <g fill="#e21b23">
+    <rect x="80" y="80" width="320" height="160"/>
+    <circle cx="1000" cy="360" r="112"/>
+    <path d="M1200 480h320v160h-320z"/>
+  </g>
+  <g fill="#f5f4ef" font-family="monospace" font-weight="700">
+    <text x="112" y="145" font-size="38">PAGE DOCUMENT / 01</text>
+    <text x="112" y="198" font-size="24">AUTHOR → COMPILE → RENDER</text>
+    <text x="432" y="145" font-size="28">CATALOG.LOCK</text>
+    <text x="832" y="145" font-size="28">PROVENANCE</text>
+    <text x="1232" y="145" font-size="28">ARTIFACT</text>
+    <text x="112" y="305" font-size="24">STABLE NODE IDS</text>
+    <text x="432" y="305" font-size="24">TYPED SLOTS</text>
+    <text x="1232" y="305" font-size="24">BOUND ASSETS</text>
+    <text x="112" y="545" font-size="24">SHA-256 / VERIFIED</text>
+  </g>
+</svg>

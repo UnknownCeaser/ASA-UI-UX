@@ -1,0 +1,70 @@
+{
+  "name": "asa-vscode",
+  "displayName": "ASA — Design Generation Engine",
+  "description": "Generate multiple visually distinct UI designs from a text prompt",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "asa.generate",
+        "title": "ASA: Generate Designs"
+      },
+      {
+        "command": "asa.openFeed",
+        "title": "ASA: Open Design Feed"
+      },
+      {
+        "command": "asa.newBoard",
+        "title": "ASA: New Board"
+      },
+      {
+        "command": "asa.styleDrop",
+        "title": "ASA: Style Drop"
+      },
+      {
+        "command": "asa.exportReact",
+        "title": "ASA: Export React"
+      },
+      {
+        "command": "asa.openInOpenPencil",
+        "title": "ASA: Open in OpenPencil"
+      },
+      {
+        "command": "asa.syncFromOpenPencil",
+        "title": "ASA: Sync from OpenPencil"
+      }
+    ],
+    "configuration": {
+      "title": "ASA",
+      "properties": {
+        "asa.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:3721",
+          "description": "ASA backend server URL"
+        },
+        "asa.defaultVariantCount": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Default number of design variants to generate"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "package": "vsce package"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.9.2"
+  }
+}

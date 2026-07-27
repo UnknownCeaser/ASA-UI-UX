@@ -1,0 +1,12 @@
+# ASA local fleet load balancer (docker-compose.fleet.yml).
+# Round-robins across the `api` replicas — Docker's DNS returns every replica's IP for `api`, and Caddy
+# load-balances over them. This is the seam that makes cross-instance SSE observable: a browser's
+# EventSource may land on a different api replica than the one whose worker ran the job, and the Redis
+# pub/sub bus still delivers the events.
+:8080 {
+	# SSE needs unbuffered, long-lived responses — disable response buffering + flush intervals.
+	reverse_proxy api:8080 {
+		lb_policy round_robin
+		flush_interval -1
+	}
+}
