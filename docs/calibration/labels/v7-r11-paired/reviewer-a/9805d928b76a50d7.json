@@ -1,0 +1,13 @@
+{
+  "blindId": "9805d928b76a50d7",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 2,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 5,
+  "rationale": "The most substantial page in the batch by a distance - a \"Night Shift\" fog-watch edition that actually contains an issue. detail-09-wide.png is a real watch log (21:00 Point light M. Vance WATCH OPENS. HORIZON CLEAR TO SIX MILES, GLASS FALLING ... 05:20 BANK LIFTS OFF THE WATER) with three named sources rotating through it; detail-13-wide.png runs three full Q&A interviews with those same three people, each closed by a display pull quote (\"The light is for people who can still see. The horn is for everyone else.\"); detail-19-wide.png is a five-part profile of the keeper with its own pull quotes and a mono provenance note. The signature is the timestamp: 22:10 / 01:40 / 05:20 appear in the hero deck, again as log rows, again as plate captions in detail-17-wide.png, and again in the profile - one clock threaded through every section. Nothing here reads as a template; the display grotesk with a faint mint glow against near-black, mono field labels and accent-mono log entries is a single coherent voice. Two defects. detail-08-narrow.png repeats the crushed-paragraph break: the log's intro (\"Entries / as / logged / at the / point / light,\") renders in a column of roughly 55px over about twelve lines, immediately under the heading - unmissable on a phone, and the rest of that section degrades beautifully into per-entry cards, which makes it look like a bug rather than a choice. Second, the opening asset in page-wide.png is again a near-black panel with a single thin glowing ellipse occupying the left two thirds of the first screen; it depicts nothing and is the weakest thing on the page. Smaller: in detail-17-wide.png the third plate is shorter than the other two so the caption baselines and \"01 / 03 - 03 / 03\" markers do not align across the row; in detail-13-wide.png the \"INTERVIEWS\" eyebrow is stranded low at the far left, level with the fourth line of the heading; and detail-12-narrow.png loses the gap between each interviewee's name and the first question, so \"Marlene Vance, keeper, point light\" collides visually with \"NIGHT SHIFT: What is the first thing...\".",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 16}
+}

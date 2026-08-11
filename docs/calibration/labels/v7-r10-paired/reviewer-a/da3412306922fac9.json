@@ -1,0 +1,15 @@
+{
+  "blindId": "da3412306922fac9",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "An editorial-magazine issue page for Common Field's 'Durability Issue,' built around a poured-metal/casting metaphor that is unusually well matched to its subject: the masthead's swirling mercury-texture image is captioned 'Poured mercury, lit low across the surface — the material this issue keeps returning to' (section_gallery_register_narrow), directly tying the visual motif to the durability theme rather than sitting as decoration. The page actually delivers the brief's three asks: 'Inside Issue 14' (section_stories_main_narrow) lists two numbered field reports with real headlines ('The Bench That Outlasted Its Budget,' 'Who Keeps the Library Open') and one-sentence teasers, and section_article_main_narrow carries a genuine, well-written multi-paragraph lead article with three numbered subsections and a pull quote ('The infrastructure that survives is the infrastructure someone kept showing up for'), not placeholder copy. Nav ('Issue / Stories / Lead Article') and footer ('Issue Contents / Stories / Lead Article') stay consistent, and the hero headline reflows cleanly from three lines at wide to a matched three-line stack at narrow with no clipping. The 'Two plates from the casting floor' interlude is still just two abstract texture photographs, but functions credibly as an editorial art break between reports rather than standing in for missing information, so it does not undercut the page's usability the way similar texture panels do on sibling sites built to this same visual system. Overall this reads as a complete, coherent, releasable magazine issue page; the main soft spot is that the identical liquid-metal visual system recurs on unrelated briefs, so the motif itself is somewhat interchangeable even though the copy adapts it well here.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "full-page:wide", "section:masthead_main_wide", "section:stories_main_narrow", "section:article_main_narrow", "section:gallery_register_narrow", "section:footer_main_narrow", "section:nav_main_narrow"]
+  }
+}

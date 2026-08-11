@@ -173,6 +173,24 @@ export function inspectV7GlyphBounds(options: V7GlyphBoundsOptions = {}): V7Glyp
         /^(?:script|style|template|noscript)$/i.test(owner.tagName)) continue;
     const ownerId = elementIdentity(owner);
     owners.add(owner);
+    if (owner.namespaceURI === "http://www.w3.org/2000/svg") {
+      // Range.getClientRects() returns an empty list for SVG text in Chromium, which is why every
+      // diagram label on the r11 board escaped this gate: reviewers found floor plans overprinting
+      // their own room labels on pages the gate had passed. The svg element itself registers as a
+      // replaced SURFACE below, but its text was never collected as glyphs — so the one component
+      // class that draws its words was the one class with no legibility enforcement at all.
+      //
+      // One glyph per label, from the element box: getBoundingClientRect on the SVGTextElement is
+      // viewBox- and transform-aware, so a scaled or isometric plan measures where it actually
+      // renders. Per-word precision is deliberately not attempted — labels are short, and the
+      // failure mode is whole labels colliding, not words inside one.
+      if (!/^(?:text|tspan|textPath)$/i.test(owner.tagName)) continue; // <desc>/<title> never render
+      const box = owner.getBoundingClientRect();
+      if (box.width > 0 && box.height > 0) {
+        glyphs.push({ owner, ownerId, node: textNode, text: value.trim(), rect: rectangle(box), order: order++ });
+      }
+      continue;
+    }
     const horizontal = getComputedStyle(owner).writingMode.startsWith("horizontal");
     for (const match of value.matchAll(/\S+/gu)) {
       const start = match.index ?? 0;

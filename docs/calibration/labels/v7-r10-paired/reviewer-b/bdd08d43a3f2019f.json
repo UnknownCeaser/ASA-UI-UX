@@ -1,0 +1,13 @@
+{
+  "blindId": "bdd08d43a3f2019f",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 5,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Same night-shift field-report identity as the strongest work in this set: near-black navy, a mint/teal accent, a glowing vertical-ellipse motif over a rippled metal texture, monospace type for data/metadata against a soft rounded sans for body copy. This variant goes further structurally: a 'Contents, logged' table (NO./FEATURE/FORMAT columns: Worker interviews — Q&A, three crews; Documentary photo sequence — photo essay, two frames; Long-form profile — single subject) sits directly under the masthead hero as a proper table-of-contents, and the closing 'Field notes' article uses a genuine four-part grid (interviews / photo sequence / profile / why now) with an inline pull-quote ('The city empties out, but the work doesn't.') rather than a generic accordion. Photo captions carry specific, concrete copy ('A road crew works through the night, floodlights holding back the dark') and real photographer credits. Copy claims are internally consistent (six workers across three overnight trades — construction, transit, warehouse logistics — is compatible with 'three crews'). The system holds cleanly from narrow to wide: the contents table restacks its FORMAT column under FEATURE, the two-column field-notes grid becomes a single stacked column, nav collapses into two rows, and the hero's two-column layout stacks without any awkward gaps. No inconsistencies or broken elements were found across any viewport. Observed defects: none found.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:ledger_register", "section:stories_main", "section:article_main", "section:photo_sequence_a", "section:photo_sequence_b", "section:footer_main", "section:nav_main", "section:scene_register"] }
+}

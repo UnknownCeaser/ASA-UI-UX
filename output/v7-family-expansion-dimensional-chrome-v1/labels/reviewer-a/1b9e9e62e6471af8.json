@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-a",
+  "blindId": "1b9e9e62e6471af8",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 3,
+  "defects": [
+    "generic-composition"
+  ],
+  "confidence": 4,
+  "rationale": "Cyan-accented dark dashboard, nearly structurally identical to the chrome-foundry sibling (same wireframe deterministic scene, same copy, same details/cta layout) with a swapped media/field-evidence section holding an expected empty-asset placeholder. Plain flat gray bars top and bottom read as a weak, static stand-in for a parallax/atrium concept rather than a distinctive register move. Medium viewport has the same odd large blank gap before the hero.",
+  "judgedAt": "2026-07-24T19:05:13.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:f1783df0884ec2ce95551967163e42c9d0b38fab94cf4eb85f2172e0503260a5",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:media_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:05:13.000Z"
+  }
+}

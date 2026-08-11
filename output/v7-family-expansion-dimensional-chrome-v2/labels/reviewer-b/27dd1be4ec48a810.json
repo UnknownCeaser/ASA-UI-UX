@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-b",
+  "blindId": "27dd1be4ec48a810",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Dark navy gradient with wireframe pyramid + glowing orbs scene and monospace numbered index gives a distinctive dimensional/metallic feel. Clean single-to-two-column recomposition across viewports, no defects. Gallery placeholders empty as expected (no imagery provider).",
+  "judgedAt": "2026-07-24T19:56:03.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:f3531f8f5b9acef292b29b330204e00a49f208e6d3f0892b76e6e55a68dd3219",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:gallery_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:56:03.000Z"
+  }
+}

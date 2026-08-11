@@ -1,0 +1,15 @@
+{
+  "blindId": "1067a3ac5f14889a",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 5,
+  "defects": ["weak-hierarchy"],
+  "confidence": 4,
+  "rationale": "This is a dark, near-black marketing site for Meridian Transit built around one committed signature move: a liquid-chrome/mercury texture (video-still quality) that fills the hero, recurs as two 'field' images, and returns as blurred metallic spheres in the scene register. Typography is a bold condensed sans for display type paired with a rounded sans for body copy and a monospace label style for eyebrows/table indices, held consistently through nav, hero, feature table, CTA and footer. Color is disciplined: near-black navy, off-white text, faint hairline dividers. It reflows cleanly across narrow, medium and wide — the hero headline steps from 3 lines to 3 lines at readable sizes, the two-column scene register stacks correctly on narrow, and the footer's two link columns center and stack without collision. What holds it back is thinness of actual content relative to the brief. The 'three views of the network' idea (Routes / Live Status / Tickets) is stated as a numbered list in the scene register, then restated almost verbatim as a three-row table in features_main immediately after, so the page recaps the same three-item structure twice in a row without adding new information between them. And where the brief asks for routes, live status, and season-ticket options to be shown, the page never depicts any of them concretely — the 'Routes, in one plate' and 'Status, held in light' images in gallery_register are the same abstract dark mercury texture as the hero background, not a map or a status readout, so the site reads as a brand mood piece that gestures at the requested content rather than showing it. Observed defects: scene_register at wide — the '01 Routes / 02 Status / 03 Tickets' list duplicates the features_main table three sections later almost word-for-word, with no new information added between the two, which is a redundant information-architecture beat | gallery_register at wide — the two captioned 'field' images ('Routes, in one plate', 'Status, held in light') are the identical abstract mercury texture used for the hero background rather than any recognizable route map or status display, so the brief's core content asks are never visually delivered.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:nav_main", "section:hero_main", "section:scene_register", "section:features_main", "section:gallery_register", "section:cta_main", "section:footer_main"]
+  }
+}

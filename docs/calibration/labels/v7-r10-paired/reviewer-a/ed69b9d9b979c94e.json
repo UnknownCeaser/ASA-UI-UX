@@ -1,0 +1,15 @@
+{
+  "blindId": "ed69b9d9b979c94e",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy"],
+  "confidence": 3,
+  "rationale": "A dark documentary-photojournalism identity for Night Shift, distinguished from the rest of this review set by using two real, credited photographs (section_photo_sequence_a_narrow, section_photo_sequence_b_narrow: night road-crew work under floodlight, captioned 'A road crew works through the night, floodlights holding back the dark' and 'Reflective gear catches the light as the crew moves through a closed lane,' both credited 'Photo: Pexels'). This genuinely delivers the brief's 'documentary photo sequence' requirement with real imagery rather than abstract texture. 'Contents, logged' (visible in full-page_wide) is a specific three-row table (Worker interviews — Q&A, THREE CREWS; Documentary photo sequence — PHOTO ESSAY, TWO FRAMES; Long-form profile — SINGLE SUBJECT) that reads as genuinely planned content. The gap is that the other two named deliverables — worker interviews and the long-form profile — are only ever described, never shown. section_article_main_narrow ('Field Notes: What the night shift actually looks like') is framed as the edition's own field notes rather than as the interviews or the profile themselves: 'We sat with workers across three overnight trades... and asked what nobody asks' is reported in the third person with a single unattributed pull-quote, and 'One long-form profile closes the issue: a single worker, followed from clock-in to sunrise' describes a profile that never appears on the page — there is no worker's name, no direct quote attributed to a person, no profile narrative anywhere. Nav (01 Interviews/02 Photo Sequence/03 Profile), ticker, and footer stay consistent and the layout holds from viewport_narrow to full-page_wide with no breakage. Observed defects: weak-hierarchy | section_article_main_narrow — two of the three content types promised by the brief (worker interviews, long-form profile) are summarized in third-person editorial framing rather than actually presented as interview transcript or profile text, so only the photo sequence is a delivered artifact rather than a description of one.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "full-page:wide", "section:photo_sequence_a_narrow", "section:photo_sequence_b_narrow", "section:article_main_narrow", "section:ledger_register_narrow", "section:footer_main_narrow"]
+  }
+}

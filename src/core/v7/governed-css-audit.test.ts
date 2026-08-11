@@ -90,3 +90,21 @@ test("every governed family paints the palette it redefines (whole corpus)", () 
     `families declaring an unpainted palette: ${findings.map((finding) => finding.selector).join(", ")}`,
   );
 });
+
+// The r13 invariant: a rule that re-inks a media-grounded section must re-ground it in the same
+// block. Rule "907" moved only the ink over [data-asa-surface=inverted]'s fg-colored ground and
+// both r13 mercury editorials failed capture fg-on-fg at exactly 1.00. Pinned as an invariant over
+// the emitted sheet, not byte offsets, so any future rule of the same shape is held to it too.
+test("a rule that re-inks a media-grounded section also re-grounds it", () => {
+  const blocks = [...V7_EXPANSION_FAMILY_CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .map((match) => ({ selector: match[1]!.trim(), body: match[2]! }))
+    .filter((block) => block.selector.includes(":has(>.asa-v7-background-media)"));
+  assert.ok(blocks.length >= 1, "the media-grounded correction rule has disappeared from the sheet");
+  for (const block of blocks) {
+    if (!block.body.includes("color:var(--asa-color-fg)")) continue;
+    assert.ok(
+      block.body.includes("background-color:var(--asa-color-bg)"),
+      `re-inks without re-grounding: ${block.selector} { ${block.body} }`,
+    );
+  }
+});

@@ -1,0 +1,26 @@
+{
+  "blindId": "9f74b0c948e7d7d1",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "An after-dark journal with an unusually disciplined identity: near-black ground, a mint accent reserved strictly for status and the single CTA, a rule-bracketed slug over a rippled full-bleed masthead plate, an 'observation log' whose Filed column reads THIS EDITION / EDITION 02, an interviews register with per-item slugs, and a long-form profile set in a proper reading measure with two pull quotes and a closing filing note. The documentary sequence is real, credited, on-brief night-work photography, which is what makes the whole conceit land rather than merely being claimed in copy. Hierarchy is sound — the opening register carries the headline, the dek and the three-part contents above the fold, and each subsequent section announces itself with a heading and a rule. Narrow and medium reflow into clean single columns with the log table and slugs intact. The only real weakness is the quiet left field of the opening register, which is atmosphere rather than information. Observed defects: scene_register left panel occupies roughly 960x610 at wide but contains only a faint outlined ellipse and hairlines, reading as near-empty ground | masthead headline runs across the lighter ridges of the plate, softening mint-on-grey contrast in places at wide while staying legible | article_main sets centred section subheads and centred pull quotes inside a 672px column, leaving ~380px of empty ground either side at wide | stories_main interview title underlines cross the descenders of the link text, wide",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:scene_register",
+    "section:masthead_main",
+    "section:ledger_register",
+    "section:stories_main",
+    "section:photo_sequence_main",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

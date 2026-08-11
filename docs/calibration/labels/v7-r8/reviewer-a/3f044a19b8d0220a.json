@@ -1,0 +1,13 @@
+{
+  "blindId": "3f044a19b8d0220a",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 5,
+  "defects": ["weak-hierarchy"],
+  "confidence": 4,
+  "rationale": "This is an editorial magazine masthead for Common Field's 'Durability Issue,' built entirely around a single conceit: a rippling poured-liquid-metal texture (a mercury/molten-steel plate) that recurs as the masthead background, as two labelled 'plates from the casting floor' in the gallery register, and is explained explicitly in copy ('One field, poured for this issue' / 'The pour', 'The set', 'The show'). This is a genuinely distinctive, brief-specific signature — the metal-casting metaphor maps directly onto the 'durability' theme of the issue (benches, libraries, public infrastructure meant to outlast their budgets) rather than being decorative. Typography is confident: a bold grotesque for display heads, a rounded contrast face for the masthead title and 'Inside Issue 14' kicker, monospace for eyebrows/captions — a clear three-tier type system held consistently narrow to wide. The lead article is genuinely complete with numbered sections, a large pull-quote, and a closing note, satisfying the 'complete lead article' brief requirement. Contents cards (01/02/03) are clean and well-ranked. Responsive behaviour is excellent: the masthead, gallery plates, and contents grid all restack cleanly at narrow with no overlap or truncation. The one soft spot is the 'scene_register' (spheres) panel, which uses plain CSS-gradient orbs that read as generic 3D-ball clip art and sit slightly at odds with the otherwise tactile, photographic liquid-metal imagery elsewhere on the page — a minor dip in an otherwise cohesive, well-observed identity. Observed defects: scene_register at wide — the three gradient spheres (large sphere top-left ~300px dia, mid sphere ~330px dia, small dot ~70px dia) are flat, generic CSS-ball renders that read as stock 3D primitives rather than the tactile poured-metal photography used elsewhere on the page, slightly undercutting the otherwise strong material signature.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:nav_main", "section:masthead_main", "section:scene_register", "section:stories_main", "section:gallery_register", "section:article_main", "section:footer_main"] }
+}

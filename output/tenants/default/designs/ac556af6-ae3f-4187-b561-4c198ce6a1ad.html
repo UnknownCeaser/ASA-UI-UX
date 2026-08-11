@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Slowbloom Coffee Roasters — Small-batch, monthly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --asa-color-bg: #faf5ef;
+  --asa-color-fg: #3c2a14;
+  --asa-color-accent: #d4883a;
+  --asa-color-muted: #9a8474;
+  --asa-color-surface: #f3e8da;
+  --asa-typography-displayFamily: Quicksand, Quicksand, Nunito, sans-serif;
+  --asa-typography-bodyFamily: Nunito, Quicksand, sans-serif;
+  --asa-typography-monoFamily: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --asa-typography-weightRegular: 400;
+  --asa-typography-weightBold: 800;
+  --asa-typography-scale-xs: 0.64rem;
+  --asa-typography-scale-sm: 0.8rem;
+  --asa-typography-scale-base: 1rem;
+  --asa-typography-scale-lg: 1.148rem;
+  --asa-typography-scale-xl: 1.435rem;
+  --asa-typography-scale-2xl: 1.793rem;
+  --asa-typography-scale-3xl: 2.241rem;
+  --asa-typography-scale-4xl: 2.802rem;
+  --asa-space-xs: 4px;
+  --asa-space-sm: 7px;
+  --asa-space-md: 15px;
+  --asa-space-lg: 22px;
+  --asa-space-xl: 37px;
+  --asa-space-2xl: 59px;
+  --asa-radius-sm: 16px;
+  --asa-radius-md: 28px;
+  --asa-radius-lg: 48px;
+  --asa-motion-durationFast: 122ms;
+  --asa-motion-durationBase: 244ms;
+  --asa-motion-durationSlow: 488ms;
+  --asa-motion-easeStandard: cubic-bezier(0.2, 0, 0, 1);
+  --asa-motion-easeEmphasized: cubic-bezier(0.3, 0, 0.2, 1);
+  --asa-grid-columns: 12;
+  --asa-grid-gutter: 29px;
+  --asa-grid-maxWidth: 1120px;
+  --asa-illustration-lineWeight: 2px;
+  --asa-illustration-cornerRadius: 28px;
+  --asa-illustration-detail: 5}
+
+.asa-fx-grain { filter: url(#asa-fx-grain)}
+@media (prefers-reduced-motion: reduce) {
+  .asa-fx-grain {
+    filter: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' seed='7'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+}
+.asa-fx-vignette { position: relative}
+.asa-fx-vignette::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(ellipse at center, transparent 52%, #e0dbd6 100%); background: radial-gradient(ellipse at center, transparent 52%, color-mix(in oklab, var(--asa-color-bg) 92%, black) 100%)}
+.asa-fx-glass { filter: url(#asa-fx-glass) drop-shadow(0 1px 8px #d4883a66); filter: url(#asa-fx-glass) drop-shadow(0 1px 8px color-mix(in oklab, var(--asa-color-accent) 40%, transparent))}
+@media (prefers-reduced-motion: reduce) {
+  .asa-fx-glass {
+    filter: drop-shadow(0 1px 8px #d4883a66);
+    filter: drop-shadow(0 1px 8px color-mix(in oklab, var(--asa-color-accent) 40%, transparent))}
+}
+.asa-cursor-dot,.asa-cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s ease}
+.asa-cursor-dot{width:7px;height:7px;background:var(--asa-color-accent,#fff)}
+.asa-cursor-ring{width:34px;height:34px;border:1.5px solid #d4883ab3;border:1.5px solid color-mix(in oklab, var(--asa-color-accent,#fff) 70%, transparent);transition:width .25s ease,height .25s ease,opacity .3s ease}
+.asa-cursor-active{width:52px;height:52px;background:#d4883a24;background:color-mix(in oklab, var(--asa-color-accent,#fff) 14%, transparent)}
+@media (hover: hover) and (pointer: fine){body.asa-magnetic-cursor{cursor:none}}
+@media (prefers-reduced-motion: reduce){.asa-cursor-ring{transition:opacity .3s ease}}
+.asa-scroll-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1);transition-delay:var(--asa-reveal-delay,0ms)}
+.asa-scroll-reveal.asa-in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.asa-scroll-reveal{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:5rem}
+.asa-warp-in{opacity:0;transform:scale(1.14);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,1,.3,1);will-change:transform,opacity;transform-origin:center}
+.asa-warp-in.asa-warp-done{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.asa-warp-in{opacity:1;transform:none;filter:none;transition:none}}
+
+/* === SLOWBLOOM CUSTOM === */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{
+  font-family:var(--asa-typography-bodyFamily);
+  color:var(--asa-color-fg);
+  background:var(--asa-color-bg);
+  line-height:1.6;
+  font-size:18px;
+  position:relative;
+  min-height:100vh}
+
+/* craft-paper grain over entire page */
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity:.06;
+  mix-blend-mode:multiply}
+
+/* === gooey merge filter bridge === */
+.goo{filter:url(#goo)}
+.goo-island{filter:url(#goo-island)}
+
+/* === drifting aurora blobs === */
+.aurora-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.blob{
+  position:absolute;border-radius:50%;
+  filter:blur(50px);
+  mix-blend-mode:multiply;
+  will-change:transform,border-radius}
+.blob-1{
+  width:520px;height:520px;
+  background:radial-gradient(circle at 35% 35%, #e8b06b 0%, #d4883a 45%, transparent 72%);
+  top:-80px;left:8%;
+  animation:blobMorph1 16s ease-in-out infinite, blobDrift1 22s ease-in-out infinite}
+.blob-2{
+  width:440px;height:440px;
+  background:radial-gradient(circle at 60% 40%, #f0c891 0%, #c9772e 50%, transparent 75%);
+  top:60px;right:6%;
+  animation:blobMorph2 18s ease-in-out infinite, blobDrift2 26s ease-in-out infinite}
+.blob-3{
+  width:360px;height:360px;
+  background:radial-gradient(circle at 50% 50%, #efd9b4 0%, #d4883a 55%, transparent 80%);
+  bottom:-60px;left:42%;
+  animation:blobMorph3 20s ease-in-out infinite, blobDrift3 28s ease-in-out infinite}
+@keyframes blobMorph1{
+  0%,100%{border-radius:60% 40% 55% 45% / 50% 60% 40% 50%}
+  33%{border-radius:40% 60% 45% 55% / 60% 45% 55% 40%}
+  66%{border-radius:55% 45% 60% 40% / 45% 55% 50% 60%}
+}
+@keyframes blobMorph2{
+  0%,100%{border-radius:50% 50% 60% 40% / 60% 40% 50% 50%}
+  50%{border-radius:60% 40% 40% 60% / 40% 60% 60% 40%}
+}
+@keyframes blobMorph3{
+  0%,100%{border-radius:45% 55% 50% 50% / 55% 45% 55% 45%}
+  50%{border-radius:55% 45% 55% 45% / 45% 55% 45% 55%}
+}
+@keyframes blobDrift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.08)}}
+@keyframes blobDrift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,40px) scale(.95)}}
+@keyframes blobDrift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-30px) scale(1.05)}}
+
+/* === coffee bean tumble === */
+.bean-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.bean{
+  position:absolute;width:22px;height:14px;
+  will-change:transform;
+  animation:beanTumble linear infinite}
+.bean svg{width:100%;height:100%;display:block}
+@keyframes beanTumble{
+  0%{transform:translateY(-30px) rotate(0deg);opacity:0}
+  8%{opacity:.7}
+  90%{opacity:.7}
+  100%{transform:translateY(100vh) rotate(540deg);opacity:0}
+}
+
+/* === nav orb === */
+.nav-orb{
+  position:fixed;top:24px;left:50%;transform:translateX(-50%);
+  z-index:100;
+  display:flex;align-items:center;gap:14px;
+  padding:8px 8px 8px 20px;
+  background:#faf5efd9;
+  background:color-mix(in oklab,var(--asa-color-bg) 85%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-radius:999px;
+  border:1.5px solid #d4883a40;
+  border:1.5px solid color-mix(in oklab,var(--asa-color-accent) 25%,transparent);
+  box-shadow:0 8px 32px #d4883a2e;
+  box-shadow:0 8px 32px color-mix(in oklab,var(--asa-color-accent) 18%,transparent);
+  transition:transform var(--asa-motion-durationBase) var(--asa-motion-easeStandard),box-shadow var(--asa-motion-durationBase) ease}
+.nav-orb:hover{transform:translateX(-50%) translateY(-2px)}
+.nav-orb .orb-links{display:flex;gap:6px;align-items:center}
+.nav-orb a{
+  font-family:var(--asa-typography-displayFamily);
+  font-weight:600;font-size:var(--asa-typography-scale-sm);
+  color:var(--asa-color-fg);text-decoration:none;
+  padding:6px 14px;border-radius:999px;
+  transition:background var(--asa-motion-durationFast) ease,color var(--asa-motion-durationFast) ease}
+.nav-orb a:hover{background:#d4883a26;background:color-mix(in oklab,var(--asa-color-accent) 15%,transparent);color:var(--asa-color-accent)}
+.nav-orb a:focus-visible{outline:2px solid var(--asa-color-accent);outline-offset:2px}
+.orb-cta{
+  background:var(--asa-color-accent);color:var(--asa-color-bg)!important;
+  font-weight:700!important}
+.orb-logo{width:34px;height:34px;flex-shrink:0}
+.orb-logo img{width:100%;height:100%;display:block}
+
+/* === hero === */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:140px 24px 80px;
+  text-align:center;
+  z-index:3}
+.hero-eyebrow{
+  font-family:'Caveat',cursive;
+  font-size:1.6rem;color:var(--asa-color-accent);
+  margin-bottom:8px;
+  display:inline-flex;align-items:center;gap:10px}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:"";display:block;width:36px;height:1.5px;
+  background:#d4883a80;
+  background:color-mix(in oklab,var(--asa-color-accent) 50%,transparent);
+  border-radius:2px}
+.hero h1{
+  font-family:var(--asa-typography-displayFamily);
+  font-weight:700;
+  font-size:clamp(2.8rem,8vw,5.5rem);
+  line-height:1.02;letter-spacing:-0.02em;
+  max-width:14ch;
+  position:relative;z-index:4;
+  color:var(--asa-color-fg)}
+.hero h1 .bloom{font-style:italic;font-family:'Caveat',cursive;font-weight:700;color:var(--asa-color-accent)}
+.hero-sub{
+  font-size:var(--asa-typography-scale-lg);
+  color:#3c2a14bf;
+  color:color-mix(in oklab,var(--asa-color-fg) 75%,transparent);
+  max-width:42ch;margin:24px auto 0;
+  position:relative;z-index:4}
+.hero-art{
+  position:relative;width:100%;max-width:680px;margin:48px auto 0;z-index:4}
+.hero-art img{width:100%;height:auto;display:block;border-radius:var(--asa-radius-lg)}
+
+/* === pill-blob CTA === */
+.cta-pill-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  margin-top:48px;position:relative;z-index:4}
+.cta-pill{
+  position:relative;
+  display:inline-flex;align-items:center;gap:12px;
+  padding:20px 44px;
+  font-family:var(--asa-typography-displayFamily);
+  font-weight:700;font-size:var(--asa-typography-scale-xl);
+  color:var(--asa-color-bg);
+  background:var(--asa-color-accent);
+  border:none;cursor:pointer;
+  border-radius:999px;
+  box-shadow:0 12px 40px #d4883a66,
+             0 4px 12px #3c2a1426;
+  box-shadow:0 12px 40px color-mix(in oklab,var(--asa-color-accent) 40%,transparent),
+             0 4px 12px color-mix(in oklab,var(--asa-color-fg) 15%,transparent);
+  transition:transform var(--asa-motion-durationBase) var(--asa-motion-easeEmphasized),
+             box-shadow var(--asa-motion-durationBase) ease,
+             border-radius var(--asa-motion-durationSlow) var(--asa-motion-easeEmphasized);
+  animation:pillBreathe 4s ease-in-out infinite;
+  overflow:hidden}
+.cta-pill:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 50px #d4883a80;box-shadow:0 18px 50px color-mix(in oklab,var(--asa-color-accent) 50%,transparent)}
+.cta-pill:focus-visible{outline:3px solid var(--asa-color-fg);outline-offset:4px}
+.cta-pill .pill-arrow{display:inline-block;transition:transform var(--asa-motion-durationBase) ease}
+.cta-pill:hover .pill-arrow{transform:translateX(4px)}
+@keyframes pillBreathe{
+  0%,100%{border-radius:999px}
+  50%{border-radius:48% 52% 50% 50% / 52% 48% 52% 48%}
+}
+.cta-pill.submitted{
+  animation:none;
+  border-radius:50%;
+  width:80px;height:80px;padding:0;
+  font-size:0;
+  transform:scale(1)}
+.cta-pill.submitted .check{
+  font-size:2rem;line-height:1;
+  animation:checkExhale .6s var(--asa-motion-easeEmphasized) forwards}
+@keyframes checkExhale{
+  0%{opacity:0;transform:scale(0) rotate(-20deg)}
+  60%{opacity:1;transform:scale(1.2) rotate(5deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+.cta-note{font-family:'Caveat',cursive;font-size:1.1rem;color:var(--asa-color-muted)}
+
+/* === section shells === */
+.section{position:relative;padding:100px 24px;z-index:3}
+.section-label{
+  font-family:'Caveat',cursive;font-size:1.4rem;color:var(--asa-color-accent);
+  text-align:center;margin-bottom:12px}
+.section-title{
+  font-family:var(--asa-typography-displayFamily);font-weight:700;
+  font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:-0.02em;
+  text-align:center;max-width:18ch;margin:0 auto 16px}
+
+/* === feature islands === */
+.islands{
+  position:relative;max-width:var(--asa-grid-maxWidth);margin:0 auto;
+  display:flex;flex-direction:column;gap:40px}
+.island{
+  position:relative;
+  padding:48px 44px;
+  background:#f3e8dacc;
+  background:color-mix(in oklab,var(--asa-color-surface) 80%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:var(--asa-radius-lg);
+  box-shadow:0 20px 60px #3c2a1414,
+             0 4px 16px #d4883a1a;
+  box-shadow:0 20px 60px color-mix(in oklab,var(--asa-color-fg) 8%,transparent),
+             0 4px 16px color-mix(in oklab,var(--asa-color-accent) 10%,transparent);
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  animation:islandMorph 14s ease-in-out infinite}
+.island:nth-child(2n){grid-template-columns:1fr 1fr}
+.island:nth-child(2n) .island-text{order:2}
+.island:nth-child(2n) .island-fig{order:1}
+@keyframes islandMorph{
+  0%,100%{border-radius:48px 52px 46px 50px / 50px 48px 52px 46px}
+  50%{border-radius:52px 46px 50px 48px / 46px 52px 48px 50px}
+}
+.island-text h3{
+  font-family:var(--asa-typography-displayFamily);font-weight:700;
+  font-size:var(--asa-typography-scale-3xl);line-height:1.1;margin-bottom:12px}
+.island-text .weight{
+  font-family:'Caveat',cursive;font-size:1.3rem;color:var(--asa-color-accent);
+  display:inline-block;margin-bottom:8px}
+.island-text p{color:#3c2a14bf;color:color-mix(in oklab,var(--asa-color-fg) 75%,transparent);font-size:var(--asa-typography-scale-base)}
+.island-fig{position:relative;min-height:240px;display:flex;align-items:center;justify-content:center}
+.island-fig img{max-width:100%;height:auto;display:block;filter:drop-shadow(0 8px 24px #d4883a40);filter:drop-shadow(0 8px 24px color-mix(in oklab,var(--asa-color-accent) 25%,transparent))}
+
+/* === how it works === */
+.how{position:relative;max-width:var(--asa-grid-maxWidth);margin:0 auto}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.how-step{position:relative;text-align:center;padding:32px 20px}
+.how-step .step-num{
+  font-family:'Caveat',cursive;font-size:3rem;color:var(--asa-color-accent);
+  line-height:1;margin-bottom:8px;display:block}
+.how-step h4{font-family:var(--asa-typography-displayFamily);font-weight:700;font-size:var(--asa-typography-scale-xl);margin-bottom:8px}
+.how-step p{color:#3c2a14b3;color:color-mix(in oklab,var(--asa-color-fg) 70%,transparent);font-size:var(--asa-typography-scale-sm)}
+
+/* === testimonial === */
+.testi{position:relative;max-width:760px;margin:0 auto;text-align:center;padding:80px 32px}
+.testi-quote{
+  font-family:'Caveat',cursive;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.3;
+  color:var(--asa-color-fg);margin-bottom:32px}
+.testi-author{display:flex;align-items:center;justify-content:center;gap:16px}
+.testi-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--asa-color-accent)}
+.testi-author .who{text-align:left}
+.testi-author .who strong{font-family:var(--asa-typography-displayFamily);font-weight:700;display:block;font-size:var(--asa-typography-scale-base)}
+.testi-author .who span{font-size:var(--asa-typography-scale-sm);color:var(--asa-color-muted)}
+
+/* === subscription droplet CTA === */
+.droplet-cta{position:relative;max-width:680px;margin:0 auto;text-align:center;padding:80px 32px}
+.droplet-form{
+  display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.droplet-form input{
+  flex:1;min-width:240px;
+  padding:16px 24px;
+  font-family:var(--asa-typography-bodyFamily);font-size:var(--asa-typography-scale-base);
+  color:var(--asa-color-fg);background:var(--asa-color-bg);
+  border:2px solid #d4883a4d;
+  border:2px solid color-mix(in oklab,var(--asa-color-accent) 30%,transparent);
+  border-radius:999px;outline:none;
+  transition:border-color var(--asa-motion-durationBase) ease}
+.droplet-form input:focus{border-color:var(--asa-color-accent)}
+.droplet-form input::placeholder{color:var(--asa-color-muted)}
+.droplet-btn{
+  position:relative;padding:16px 36px;
+  font-family:var(--asa-typography-displayFamily);font-weight:700;font-size:var(--asa-typography-scale-base);
+  color:var(--asa-color-bg);background:var(--asa-color-accent);
+  border:none;cursor:pointer;border-radius:999px;
+  transition:all var(--asa-motion-durationBase) var(--asa-motion-easeEmphasized);
+  overflow:hidden}
+.droplet-btn:hover{transform:scale(1.05)}
+.droplet-btn:focus-visible{outline:3px solid var(--asa-color-fg);outline-offset:3px}
+.droplet-btn.absorbed{
+  border-radius:50%;width:64px;height:64px;padding:0;font-size:0}
+.droplet-btn .check{font-size:0}
+.droplet-btn.absorbed .check{font-size:1.6rem;animation:checkExhale .5s ease forwards}
+.form-msg{
+  font-family:'Caveat',cursive;font-size:1.2rem;color:var(--asa-color-accent);
+  margin-top:16px;opacity:0;transition:opacity .4s ease}
+.form-msg.show{opacity:1}
+
+/* === footer === */
+footer{position:relative;z-index:3;padding:60px 24px 40px;text-align:center}
+footer .foot-logo{width:48px;height:48px;margin:0 auto 16px}
+footer .foot-logo img{width:100%;height:100%}
+footer .foot-links{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+footer .foot-links a{font-family:var(--asa-typography-displayFamily);font-size:var(--asa-typography-scale-sm);color:var(--asa-color-fg);text-decoration:none;transition:color var(--asa-motion-durationFast) ease}
+footer .foot-links a:hover{color:var(--asa-color-accent)}
+footer .foot-copy{font-size:var(--asa-typography-scale-sm);color:var(--asa-color-muted)}
+footer .foot-copy .accent{color:var(--asa-color-accent)}
+
+/* === ascii motion marquee === */
+.bean-marquee{
+  position:relative;z-index:3;
+  padding:24px 0;overflow:hidden;
+  border-top:1.5px dashed #d4883a4d;
+  border-top:1.5px dashed color-mix(in oklab,var(--asa-color-accent) 30%,transparent);
+  border-bottom:1.5px dashed #d4883a4d;
+  border-bottom:1.5px dashed color-mix(in oklab,var(--asa-color-accent) 30%,transparent);
+  background:#f3e8da80;
+  background:color-mix(in oklab,var(--asa-color-surface) 50%,transparent)}
+.bean-marquee .asa-marquee{display:flex;white-space:nowrap;animation:marqueeScroll 30s linear infinite}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* === responsive === */
+@media(max-width:860px){
+  .island{grid-template-columns:1fr!important;gap:24px;padding:36px 28px}
+  .island:nth-child(2n) .island-text{order:1}
+  .island:nth-child(2n) .island-fig{order:2}
+  .how-grid{grid-template-columns:1fr;gap:16px}
+  .nav-orb .orb-links a:not(.orb-cta){display:none}
+  .hero{padding:120px 20px 60px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .blob,.bean,.island,.cta-pill,.pillBreathe{animation:none!important}
+  .bean{display:none}
+}
+</style>
+</head>
+<body class="asa-magnetic-cursor asa-fx-grain">
+<svg class="asa-fx-defs" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+<filter id="asa-fx-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="7" stitchTiles="stitch" result="noise">
+    <animate attributeName="baseFrequency" dur="8s" values="0.8;0.82;0.8" repeatCount="indefinite"/>
+  </feTurbulence>
+  <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+  <feComponentTransfer in="mono" result="grain"><feFuncA type="linear" slope="0.6" intercept="0"/></feComponentTransfer>
+  <feBlend in="SourceGraphic" in2="grain" mode="soft-light" result="grained"/>
+  <feComposite in="grained" in2="SourceGraphic" operator="in"/>
+</filter>
+<filter id="asa-fx-glass" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="3" result="turb">
+    <animate attributeName="baseFrequency" dur="12s" values="0.012 0.018;0.016 0.014;0.012 0.018" repeatCount="indefinite"/>
+  </feTurbulence>
+  <feDisplacementMap in="SourceGraphic" in2="turb" scale="14" xChannelSelector="R" yChannelSelector="G" result="warp"/>
+  <feGaussianBlur in="warp" stdDeviation="0.4"/>
+</filter>
+</defs></svg>
+<svg class="asa-warp-defs" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+<filter id="asa-freeze-warp" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="11" result="warpNoise"/>
+<feDisplacementMap in="SourceGraphic" in2="warpNoise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+</defs></svg>
+
+<!-- ====== PAGE CONTENT ====== -->
+
+<!-- nav orb -->
+<nav class="nav-orb" aria-label="Primary">
+  <div class="orb-logo"><img src="/vibes/_fanout/39bbcd77-ef98-4295-b006-ba872b46d5c4-5.svg" alt="Slowbloom Coffee Roasters logo"></div>
+  <div class="orb-links">
+    <a href="#origins">Origins</a>
+    <a href="#craft">The Craft</a>
+    <a href="#how">How It Works</a>
+    <a href="#subscribe" class="orb-cta asa-magnetic">Subscribe</a>
+  </div>
+</nav>
+
+<main data-asa-section="0">
+<!-- ====== HERO ====== -->
+<header data-asa-section="1" class="hero asa-warp-in" id="top">
+  <div class="aurora-field" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="bean-field" aria-hidden="true">
+    <div class="bean" style="left:12%;animation-duration:14s;animation-delay:0s"><svg viewBox="0 0 22 14"><ellipse cx="11" cy="7" rx="9" ry="5.5" fill="#6b4226" stroke="#3c2a14" stroke-width="0.5"/><path d="M11 2.5 Q9 7 11 11.5" stroke="#3c2a14" stroke-width="0.6" fill="none"/></svg></div>
+    <div class="bean" style="left:28%;animation-duration:18s;animation-delay:3s"><svg viewBox="0 0 22 14"><ellipse cx="11" cy="7" rx="9" ry="5.5" fill="#7a4a2b" stroke="#3c2a14" stroke-width="0.5"/><path d="M11 2.5 Q9 7 11 11.5" stroke="#3c2a14" stroke-width="0.6" fill="none"/></svg></div>
+    <div class="bean" style="left:45%;animation-duration:16s;animation-delay:6s"><svg viewBox="0 0 22 14"><ellipse cx="11" cy="7" rx="9" ry="5.5" fill="#5e3a20" stroke="#3c2a14" stroke-width="0.5"/><path d="M11 2.5 Q9 7 11 11.5" stroke="#3c2a14" stroke-width="0.6" fill="none"/></svg></div>
+    <div class="bean" style="left:63%;animation-duration:20s;animation-delay:1s"><svg viewBox="0 0 22 14"><ellipse cx="11" cy="7" rx="9" ry="5.5" fill="#6b4226" stroke="#3c2a14" stroke-width="0.5"/><path d="M11 2.5 Q9 7 11 11.5" stroke="#3c2a14" stroke-width="0.6" fill="none"/></svg></div>
+    <div class="bean" style="left:78%;animation-duration:15s;animation-delay:8s"><svg viewBox="0 0 22 14"><ellipse cx="11" cy="7" rx="9" ry="5.5" fill="#7a4a2b" stroke="#3c2a14" stroke-width="0.5"/><path d="M11 2.5 Q9 7 11 11.5" stroke="#3c2a14" stroke-width="0.6" fill="none"/></svg></div>
+    <div class="bean" style="left:90%;animation-duration:17s;animation-delay:4s"><svg viewBox="0 0 22 14"><ellipse cx="11" cy="7" rx="9" ry="5.5" fill="#5e3a20" stroke="#3c2a14" stroke-width="0.5"/><path d="M11 2.5 Q9 7 11 11.5" stroke="#3c2a14" stroke-width="0.6" fill="none"/></svg></div>
+  </div>
+
+  <span class="hero-eyebrow">est. 2019 · roasting in Brooklyn</span>
+  <h1>Coffee that <span class="bloom">blooms</span><br>slow, one batch at a time.</h1>
+  <p class="hero-sub">We roast in 12 kg drums, never more. Every month a new single-origin lands on your doorstep — rested, cupped, and roasted to bring out its own voice.</p>
+
+  <div class="hero-art asa-fx-vignette">
+    <div class="asa-screen-fx" id="asa-screenfx-a4" role="img" aria-label="Roaster's Organic — dreamy screen effect" style="position:relative;width:100%;aspect-ratio:16 / 9;overflow:hidden;line-height:0;background:#faf5ef">
+<img class="asa-screenfx-fallback" src="https://v3b.fal.media/files/b/0aa1bfa7/2KtEnUThWOhNPiuZWVFf2.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0" />
+<canvas style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+<script>(function(){
+var host=document.getElementById("asa-screenfx-a4");if(!host)return;
+var cv=host.querySelector('canvas');var fb=host.querySelector('.asa-screenfx-fallback');
+var reduce=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var reg=(window.__asaScreenFx=window.__asaScreenFx||{});
+var state={ok:false,frames:0,reduced:!!reduce};reg["a4"]=state;
+var chain=[{"kind":"bloom","threshold":0.4,"radius":14,"strength":0.48999999999999994},{"kind":"gradientOverlay","stops":[[12,20,48],[44,82,140],[120,170,220],[224,244,255]],"blend":"screen","opacity":0.196}];
+function fail(){if(fb)fb.style.opacity='1';if(cv)cv.style.display='none';}
+var ctx=null;try{ctx=cv.getContext('2d');}catch(e){}
+if(!ctx){fail();return;}
+var sA=document.createElement('canvas'),sB=document.createElement('canvas'),nz=null;
+function sized(c,w,h){if(c.width!==w||c.height!==h){c.width=w;c.height=h;}return c;}
+function noise(){if(nz)return nz;var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');var im=x.createImageData(128,128);var a=0x9e3779b9;function r(){a|=0;a=(a+0x6d2b79f5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;}for(var i=0;i<im.data.length;i+=4){var v=Math.floor(r()*256);im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}x.putImageData(im,0,0);nz=c;return c;}
+function pass(p,f){var w=cv.width,h=cv.height;
+if(p.kind==='bloom'){var s=sized(sA,w,h),sc=s.getContext('2d');sc.clearRect(0,0,w,h);sc.filter='contrast('+(1+p.threshold*4)+') brightness(1.1) blur('+p.radius+'px)';sc.drawImage(cv,0,0);sc.filter='none';ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=p.strength;ctx.drawImage(s,0,0);ctx.restore();}
+else if(p.kind==='chromatic'){var s2=sized(sA,w,h),ch=sized(sB,w,h),sx=s2.getContext('2d'),cx=ch.getContext('2d');sx.clearRect(0,0,w,h);sx.drawImage(cv,0,0);var dx=Math.cos(p.angle)*p.offset,dy=Math.sin(p.angle)*p.offset,C=[['#ff0000',dx,dy],['#00ff00',0,0],['#0000ff',-dx,-dy]];ctx.clearRect(0,0,w,h);ctx.save();ctx.globalCompositeOperation='lighter';for(var i=0;i<3;i++){cx.globalCompositeOperation='source-over';cx.clearRect(0,0,w,h);cx.drawImage(s2,0,0);cx.globalCompositeOperation='multiply';cx.fillStyle=C[i][0];cx.fillRect(0,0,w,h);cx.globalCompositeOperation='source-over';ctx.drawImage(ch,C[i][1],C[i][2]);}ctx.restore();}
+else if(p.kind==='vignette'){var cxp=w/2,cyp=h/2,o=Math.hypot(cxp,cyp),g=ctx.createRadialGradient(cxp,cyp,o*(0.35+p.softness*0.5),cxp,cyp,o);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(0,0,0,1)');ctx.save();ctx.globalCompositeOperation='multiply';ctx.globalAlpha=p.amount;ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore();}
+else if(p.kind==='scanlines'){var band=Math.max(1,Math.floor(p.period/2));ctx.save();ctx.fillStyle='rgba(0,0,0,'+p.intensity+')';for(var y=0;y<h;y+=p.period)ctx.fillRect(0,y,w,band);ctx.restore();}
+else if(p.kind==='grain'){var t=noise(),pt=ctx.createPattern(t,'repeat');if(pt){var ox=(f*7)%128,oy=(f*13)%128;ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=p.amount;ctx.fillStyle=pt;ctx.translate(-ox,-oy);ctx.fillRect(ox,oy,w,h);ctx.restore();}}
+else if(p.kind==='gradientOverlay'){var st=p.stops||[[0,0,0],[255,255,255]],g2=ctx.createLinearGradient(0,0,w,h),n=st.length;for(var j=0;j<n;j++)g2.addColorStop(n===1?0:j/(n-1),'rgb('+st[j][0]+','+st[j][1]+','+st[j][2]+')');ctx.save();ctx.globalCompositeOperation=p.blend||'soft-light';ctx.globalAlpha=p.opacity;ctx.fillStyle=g2;ctx.fillRect(0,0,w,h);ctx.restore();}}
+var img=new Image();img.crossOrigin='anonymous';var iw=1,ih=1;
+function render(f){var w=cv.width,h=cv.height,s=Math.max(w/iw,h/ih),dw=iw*s,dh=ih*s;ctx.clearRect(0,0,w,h);ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);for(var i=0;i<chain.length;i++)pass(chain[i],f);state.frames++;}
+function resize(){var dpr=Math.min(window.devicePixelRatio||1,2),w=host.clientWidth||host.offsetWidth||640,h=host.clientHeight||640;cv.width=Math.max(1,Math.round(w*dpr));cv.height=Math.max(1,Math.round(h*dpr));}
+img.onload=function(){iw=img.naturalWidth||1;ih=img.naturalHeight||1;state.ok=true;resize();if(window.ResizeObserver){try{new ResizeObserver(function(){resize();render(state.frames);}).observe(host);}catch(e){}}render(0);if(!reduce){(function loop(){render(state.frames);requestAnimationFrame(loop);})();}};
+img.onerror=fail;img.src="https://v3b.fal.media/files/b/0aa1bfa7/2KtEnUThWOhNPiuZWVFf2.jpg";
+})();</script>
+</div>
+  </div>
+
+  <div class="cta-pill-wrap">
+    <button class="cta-pill asa-magnetic" id="heroCta" type="button">
+      <span class="pill-label">Start your subscription</span>
+      <span class="pill-arrow" aria-hidden="true">→</span>
+      <span class="check" aria-hidden="true">✓</span>
+    </button>
+    <span class="cta-note">cancel anytime · ships free over $40</span>
+  </div>
+</header>
+
+<!-- ====== ASCII MARQUEE DIVIDER ====== -->
+<div class="bean-marquee" aria-hidden="true">
+  <div class="asa-marquee">
+    
+    
+  </div>
+</div>
+
+<!-- ====== FEATURE ISLANDS ====== -->
+<section data-asa-section="2" class="section" id="origins">
+  <p class="section-label">this month's pick</p>
+  <h2 class="section-title">Three origins, one slow conversation.</h2>
+  <div class="islands">
+
+    <article data-asa-section="3" class="island asa-scroll-reveal">
+      <div class="island-text">
+        <span class="weight">Finca La Esperanza · Colombia</span>
+        <h3>Red Honey, 1850m</h3>
+        <p>Diego Hernández lays his Caturra cherries on raised beds for 18 days. The honey process leaves just enough mucilage to coax out brown sugar and ripe plum. We roasted it light — 9:42 at first crack — so the fruit stays loud.</p>
+      </div>
+      <div class="island-fig">
+        <figure class="asa-illustration" style="margin:0;max-width:min(100%, 880px);display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="104 46 400 400"><path fill="none" d="M0 0h512v512H0z"/><g transform="matrix(256 0 0 -256 256 256)"><g id="icon" transform="translate(-.22 .04)"><g id="contours" fill="#f3e8da" stroke="#9a8474" stroke-linejoin="miter" stroke-width=".004"><path id="c1" d="m0 .04.025.025v-.05L0-.04l-.025.055v.05z"/><path id="c2" d="m0 .08.055.025v-.09L0-.08l-.055.095v.09z"/><path id="c3" d="m0 .12.085.025v-.13L0-.12l-.085.135v.13z"/><path id="c4" d="m0 .16.115.025v-.17L0-.16l-.115.175v.17z"/><path id="c5" d="m0 .2.145.025v-.21L0-.2l-.145.215v.21z"/><path id="c6" d="m0 .24.175.025v-.25L0-.24l-.175.255v.25z"/><path id="c7" d="m0 .28.205.025v-.29L0-.28l-.205.295v.29z"/></g><path id="crease" stroke="#3c2a14" stroke-linecap="square" stroke-width=".004" d="M0 .32v-.64"/><g id="crack" stroke="#d4883a" stroke-dasharray="0.018 0.012" stroke-linecap="butt" stroke-width=".004"><path id="crack-r" d="M.008.015h.189"/><path id="crack-l" d="M-.008.015h-.189"/></g><g id="ticks" stroke="#3c2a14" stroke-linecap="square" stroke-width=".003"><path id="t1" d="M-.205.305h-.02"/><path id="t2" d="M-.175.265h-.05"/><path id="t3" d="M-.145.225h-.08"/><path id="t4" d="M-.115.185h-.11"/><path id="t5" d="M-.085.145h-.14"/><path id="t6" d="M-.055.105h-.17"/><path id="t7" d="M-.025.065h-.2"/></g><path id="axis" stroke="#3c2a14" stroke-linecap="square" stroke-width=".003" d="M-.225.32v-.64"/></g><path id="rule" stroke="#9a8474" stroke-linecap="square" stroke-width=".003" d="M-.015-.28h.05"/><path id="wordmark" fill="#3c2a14" fill-rule="evenodd" d="M.049-.28h.009v.028h.017L.091-.28h.01l-.016.03.006.003.004.005.003.006v.006l-.002.012-.004.004-.004.004-.007.002-.007.001H.049zm.009.036v.029h.015l.008-.001.005-.003.002-.005.001-.006-.001-.005L.086-.24.081-.243.073-.244zm.068 0 .001-.01.004-.01.004-.007.007-.005L.15-.28l.009-.001.008.001.008.004.007.005.005.007.003.01.001.01-.001.011-.003.009-.005.008-.007.005-.008.004-.008.001L.15-.207.142-.211.135-.216.131-.224.127-.233zm.009 0 .001.009.002.007.004.006.005.004.005.002.007.001.006-.001.005-.002.005-.004.004-.006.002-.007.001-.009-.001-.008-.002-.007-.004-.006L.17-.269.165-.272H.152l-.005.003-.005.004-.004.006-.002.007zm.08-.036h.01l.007.02h.03L.27-.28h.009l-.026.073H.242zm.02.028.005.015.003.009.004.013.004-.013.003-.009.005-.015zm.068-.009.003-.008.005-.007.008-.004.011-.001h.008l.006.003.005.003.004.004.003.005v.006l-.002.008-.005.006-.007.004-.006.002-.008.002-.005.002-.006.004-.002.006.001.004.003.004.005.003.006.001.006-.001.005-.002.004-.004.001-.005h.009L.354-.22l-.002.004-.009.007-.012.003-.013-.003-.005-.003-.004-.004-.003-.005v-.006l.001-.006.003-.006.006-.004.008-.003.009-.002.007-.003.005-.003.002-.006-.002-.007-.006-.004L.33-.273l-.008.001-.006.004-.003.007zm.08.046h.023V-.28h.009v.065h.023v.008H.383zm.124 0H.53V-.28h.01v.065h.022v.008H.507zm.082-.029.001-.01.003-.01.005-.007.007-.005.008-.004.008-.001.009.001.008.004.007.005.005.007.003.01.001.01-.001.011-.003.009-.005.008-.007.005-.008.004-.009.001-.008-.001-.008-.004-.007-.005-.005-.008L.59-.233zm.009 0 .001.009.002.007.004.006.005.004.005.002.006.001.007-.001.005-.002.005-.004.004-.006.002-.007.001-.009-.001-.008-.002-.007-.004-.006-.005-.004-.005-.003H.615L.61-.269l-.005.004-.004.006-.002.007zM.684-.28h.01v.026h.015l.008.001.006.002.005.004.004.005.002.012-.002.011-.004.005-.005.004-.006.002-.008.001H.684zm.01.034v.031h.015l.007-.001.005-.004.003-.004.001-.006-.001-.006-.003-.005-.005-.003-.007-.002zm.067.002.002-.01.003-.01.005-.007.006-.005.008-.004.009-.001.009.001.007.004.007.005.005.007.003.01.001.01-.001.011-.003.009-.005.008-.007.005-.007.004-.009.001-.009-.001-.008-.004-.006-.005-.005-.008-.003-.009zm.01 0v.009l.003.007.003.006.005.004.006.002.006.001L.8-.216l.006-.002.004-.004.004-.006.002-.007.001-.009-.001-.008-.002-.007L.81-.265.806-.269.8-.272H.788l-.006.003-.005.004-.003.006-.003.007z"/></g></svg></figure>
+      </div>
+    </article>
+
+    <article data-asa-section="4" class="island asa-scroll-reveal" style="--asa-reveal-delay:120ms">
+      <div class="island-text">
+        <span class="weight">Kibingo Station · Burundi</span>
+        <h3>Washed Bourbon, 1730m</h3>
+        <p>A cooperative of 1,800 smallholders ferments this Bourbon for 36 hours in concrete tanks before washing. Bright, jasmine-forward, with a clean black-tea finish. We push the roast just past first crack to tame the acidity without muting the florals.</p>
+      </div>
+      <div class="island-fig">
+        <figure class="asa-illustration" style="margin:0;max-width:min(100%, 560px);display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="145.073 99.073 365.854 365.854"><path fill="none" d="M0 0h512v512H0z"/><g transform="matrix(256 0 0 -256 256 256)"><g id="grid"><path id="grid-v" stroke="#9a8474" stroke-width=".003" d="M.063-1v2" opacity=".25"/><g transform="scale(-1 1)"><path id="grid-v" stroke="#9a8474" stroke-width=".003" d="M.063-1v2" opacity=".25"/></g><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/><g transform="translate(0 .063)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .125)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .188)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .25)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .313)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .375)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .438)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .5)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .563)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .625)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .688)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .75)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .813)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .875)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 .938)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.063)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.125)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.188)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.25)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.313)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.375)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.438)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.5)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.563)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.625)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.688)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.75)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.813)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.875)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 1.938)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g><g transform="translate(0 2)"><path id="grid-h" stroke="#9a8474" stroke-width=".003" d="M-1-1h2" opacity=".25"/></g></g><g id="cross-section"><path id="basket-wall" fill="none" stroke="#3c2a14" stroke-width=".004" d="M.3.28.22-.08"/><path id="basket-base" fill="none" stroke="#3c2a14" stroke-width=".004" d="M.22-.08H0"/><path id="perf" fill="#9a8474" stroke="none" d="M0-.08h.012L.006-.12z"/><g transform="translate(.055)"><path id="perf" fill="#9a8474" stroke="none" d="M0-.08h.012L.006-.12z"/></g><g transform="translate(.11)"><path id="perf" fill="#9a8474" stroke="none" d="M0-.08h.012L.006-.12z"/></g><g transform="translate(.165)"><path id="perf" fill="#9a8474" stroke="none" d="M0-.08h.012L.006-.12z"/></g><path id="puck" fill="#d4883a" stroke="none" d="M0-.02h.25v.16H0z"/><path id="tamper" fill="#3c2a14" stroke="none" d="M0 .188h.25v.024H0z"/><path id="tamper-handle" fill="none" stroke="#3c2a14" stroke-width=".004" d="M.125.212V.32"/><g transform="scale(-1 1)"><path id="basket-wall" fill="none" stroke="#3c2a14" stroke-width=".004" d="M.3.28.22-.08"/><path id="basket-base" fill="none" stroke="#3c2a14" stroke-width=".004" d="M.22-.08H0"/><path id="perf" fill="#9a8474" stroke="none" d="M0-.08h.012L.006-.12z"/><g transform="translate(.055)"><path id="perf" fill="#9a8474" stroke="none" d="M0-.08h.012L.006-.12z"/></g><g transform="translate(.11)"><path id="perf" fill="#9a8474" stroke="none" d="M0-.08h.012L.006-.12z"/></g><g transform="translate(.165)"><path id="perf" fill="#9a8474" stroke="none" d="M0-.08h.012L.006-.12z"/></g><path id="puck" fill="#d4883a" stroke="none" d="M0-.02h.25v.16H0z"/><path id="tamper" fill="#3c2a14" stroke="none" d="M0 .188h.25v.024H0z"/><path id="tamper-handle" fill="none" stroke="#3c2a14" stroke-width=".004" d="M.125.212V.32"/></g></g><path id="wordmark" fill="#3c2a14" fill-rule="evenodd" d="M-.291-.52h.009v.026h.016l.007.001.007.002.004.004.004.005.002.012-.002.011-.004.005-.004.004-.007.002-.007.001h-.025zm.009.034v.031h.015l.008-.001.005-.004.002-.004.001-.006-.001-.006-.002-.005-.005-.003-.008-.002zm.102.002.001-.01.003-.01.005-.007.007-.005.007-.004.009-.001.009.001.008.004.006.005.005.007.003.01.001.01-.001.011-.003.009-.005.008-.006.005-.008.004-.009.001-.009-.001-.007-.004-.007-.005-.005-.008-.003-.009zm.009 0 .001.009.002.007.004.006.004.004.006.002.006.001.006-.001.006-.002.005-.004.003-.006.003-.007v-.017l-.003-.007-.003-.006-.005-.004-.006-.003h-.012l-.006.003-.004.004-.004.006-.002.007zm.12-.036h.009v.028h.018l.015-.028h.011l-.017.03.006.003.005.005.002.006.001.006-.003.012-.003.004-.005.004-.006.002-.008.001h-.025zm.009.036v.029h.016l.007-.001.005-.003.003-.005.001-.006-.001-.005-.003-.005-.005-.003-.007-.001zm.101.029h.023V-.52h.01v.065h.022v.008H.059zM.172-.52h.01l.007.02h.03l.007-.02h.01l-.027.073H.198zm.02.028.005.015.003.009.004.013.004-.013.002-.009.006-.015zM.297-.52h.009v.031h.032v.009H.306v.025h.035v.008H.297zm.109 0h.009v.073H.406zm.077 0h.043v.008H.492v.065H.483zm.102.065h.023V-.52h.01v.065H.64v.008H.585zM.704-.52h.045v.008H.713v.025h.033v.008H.713v.024h.035v.008H.704zm.11 0h.009v.028h.018L.856-.52h.011L.85-.49l.006.003.005.005.002.006.001.006-.003.012-.003.004-.005.004-.006.002-.008.001H.814zm.009.036v.029h.016l.007-.001.005-.003.003-.005.001-.006-.001-.005L.851-.48.846-.483.839-.484z"/></g></svg></figure>
+      </div>
+    </article>
+
+    <article data-asa-section="5" class="island asa-scroll-reveal" style="--asa-reveal-delay:240ms">
+      <div class="island-text">
+        <span class="weight">Suke Quto · Ethiopia</span>
+        <h3>Natural Guji, 1950m</h3>
+        <p>Gabisa Wakassa dries these heirloom varietals on mesh screens for 21 days. A natural process done patiently — no fermented funk, just blueberry jam and bergamot. Roasted light and fast to keep the aromatics volatile.</p>
+      </div>
+      <div class="island-fig">
+        <figure class="asa-illustration" style="margin:0;max-width:min(100%, 560px);display:inline-block"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="56.659 154.659 392.683 392.683"><path fill="none" d="M0 0h512v512H0z"/><g transform="matrix(256 0 0 -256 256 256)"><g id="mark" transform="translate(-.061 .05)"><g id="symmetric-parts"><g id="mirror"><g id="right-half" fill="none" stroke-linecap="square"><path id="body-right" stroke="#3c2a14" stroke-width=".004" d="M.28-.52v.64"/><path id="body-top-arc-r" stroke="#3c2a14" stroke-width=".004" d="M.28-.52.2-.56"/><path id="body-top-arc-r2" stroke="#3c2a14" stroke-width=".004" d="M.2-.56.1-.58"/><path id="body-top-arc-r3" stroke="#3c2a14" stroke-width=".004" d="M.1-.58 0-.59"/><path id="leg-right" stroke="#3c2a14" stroke-width=".004" d="M.24.12V.2"/><path id="leg-foot-right" stroke="#3c2a14" stroke-width=".004" d="M.2.2h.08"/><path id="rivet-r1" stroke="#9a8474" stroke-width=".003" d="M.26-.42h.02"/><path id="rivet-r2" stroke="#9a8474" stroke-width=".003" d="M.26-.28h.02"/><path id="rivet-r3" stroke="#9a8474" stroke-width=".003" d="M.26-.14h.02"/><path id="rivet-r4" stroke="#9a8474" stroke-width=".003" d="M.26 0h.02"/><path id="rivet-r5" stroke="#9a8474" stroke-width=".003" d="M.26.06h.02"/><path id="rivet-r6" stroke="#9a8474" stroke-width=".003" d="M.26-.49h.02"/><path id="rivet-r7" stroke="#9a8474" stroke-width=".003" d="M.26-.35h.02"/><path id="rivet-r8" stroke="#9a8474" stroke-width=".003" d="M.26-.21h.02"/><path id="rivet-r9" stroke="#9a8474" stroke-width=".003" d="M.26-.07h.02"/></g><g transform="scale(-1 1)"><g id="right-half" fill="none" stroke-linecap="square"><path id="body-right" stroke="#3c2a14" stroke-width=".004" d="M.28-.52v.64"/><path id="body-top-arc-r" stroke="#3c2a14" stroke-width=".004" d="M.28-.52.2-.56"/><path id="body-top-arc-r2" stroke="#3c2a14" stroke-width=".004" d="M.2-.56.1-.58"/><path id="body-top-arc-r3" stroke="#3c2a14" stroke-width=".004" d="M.1-.58 0-.59"/><path id="leg-right" stroke="#3c2a14" stroke-width=".004" d="M.24.12V.2"/><path id="leg-foot-right" stroke="#3c2a14" stroke-width=".004" d="M.2.2h.08"/><path id="rivet-r1" stroke="#9a8474" stroke-width=".003" d="M.26-.42h.02"/><path id="rivet-r2" stroke="#9a8474" stroke-width=".003" d="M.26-.28h.02"/><path id="rivet-r3" stroke="#9a8474" stroke-width=".003" d="M.26-.14h.02"/><path id="rivet-r4" stroke="#9a8474" stroke-width=".003" d="M.26 0h.02"/><path id="rivet-r5" stroke="#9a8474" stroke-width=".003" d="M.26.06h.02"/><path id="rivet-r6" stroke="#9a8474" stroke-width=".003" d="M.26-.49h.02"/><path id="rivet-r7" stroke="#9a8474" stroke-width=".003" d="M.26-.35h.02"/><path id="rivet-r8" stroke="#9a8474" stroke-width=".003" d="M.26-.21h.02"/><path id="rivet-r9" stroke="#9a8474" stroke-width=".003" d="M.26-.07h.02"/></g></g></g><path id="base-line" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".004" d="M-.28.2h.56"/><circle id="drum" cx="0" cy="-.35" r=".1" fill="none" stroke="#3c2a14" stroke-width=".004"/><path id="axle" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".003" d="M-.1-.35h.2"/><g id="drum-fins"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/><g transform="rotate(30 0 -.35)"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/></g><g transform="rotate(60 0 -.35)"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/></g><g transform="rotate(90 0 -.35)"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/></g><g transform="rotate(120 0 -.35)"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/></g><g transform="rotate(150 0 -.35)"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/></g><g transform="rotate(180 0 -.35)"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/></g><g transform="rotate(-150 0 -.35)"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/></g><g transform="rotate(-120 0 -.35)"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/></g><g transform="rotate(-90 0 -.35)"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/></g><g transform="rotate(-60 0 -.35)"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/></g><g transform="rotate(-30 0 -.35)"><path id="fin" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".002" d="M0-.35v.09"/></g></g><path id="crank-shaft" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".004" d="M.1-.35h.28"/><path id="crank-grip" fill="none" stroke="#3c2a14" stroke-linecap="square" stroke-width=".005" d="M.38-.42v.14"/><path id="chimney" fill="none" stroke="#3c2a14" stroke-width=".004" d="M-.03-.82h.06v.2h-.06z"/><path id="smoke-hood" fill="none" stroke="#3c2a14" stroke-width=".004" d="M-.06-.82h.12L.04-.86h-.08z"/><path id="smoke-wisp-1" fill="none" stroke="#9a8474" stroke-linecap="round" stroke-width=".002" d="M-.015-.86q0-.06.03-.06 0-.06-.03-.06"/><path id="smoke-wisp-2" fill="none" stroke="#9a8474" stroke-linecap="round" stroke-width=".002" d="M-.008-.98q0-.05.016-.05 0-.05-.016-.05"/><path id="firebox" fill="#d4883a" stroke="#3c2a14" stroke-width=".004" d="M-.06.01h.12v.06h-.12z"/><path id="catch-tray" fill="none" stroke="#9a8474" stroke-width=".003" d="M-.22.12h.44l.04.04h-.52z"/></g><g id="wordmark-group"><path id="rule" fill="none" stroke="#9a8474" stroke-linecap="square" stroke-width=".002" d="M-.28-.42h.346"/><path id="wordmark" fill="#3c2a14" fill-rule="evenodd" d="M-.275-.5h.012v.021h.01L-.242-.5h.013l-.013.023.005.002.003.004.002.005.001.005-.002.008-.004.006-.006.004-.009.001h-.023zm.012.03v.018h.014l.003-.002.002-.003v-.008l-.002-.002-.008-.003zm.055-.001.001-.009.003-.007.004-.006.006-.004.006-.003.007-.001.008.001.006.003.006.004.004.006.003.007.001.009-.001.009-.003.007-.004.006-.006.004-.006.003-.008.001-.007-.001-.006-.003L-.2-.449l-.004-.006-.003-.007zm.012 0 .001.008.003.006.005.004.006.001.006-.001.005-.004.003-.006.001-.008-.001-.008-.003-.006-.005-.004-.006-.001-.006.001-.005.004-.003.006zM-.132-.5h.013l.005.014h.02L-.089-.5h.013l-.02.058h-.016zm.021.023.001.005.003.01.003.011.003-.011.002-.01.002-.005zm.056-.005.002-.008.005-.006.007-.004.01-.001.009.001.007.004.004.005.002.008-.002.008-.007.005-.008.004-.006.001-.006.002-.002.002-.001.003.002.005.008.002.007-.002.003-.005h.011l-.003.009-.007.006-.011.002-.012-.002-.007-.006-.003-.005v-.005l.001-.005.003-.005.005-.003.007-.002.006-.002.007-.003.003-.004-.001-.003-.002-.003-.008-.002-.008.002-.002.003-.001.004zm.068.03h.018V-.5h.012v.048h.018v.01H.013zM.085-.5h.039v.01H.097v.015h.025v.009H.097v.014h.027v.01H.085zm.065 0h.011v.021h.01L.182-.5h.013l-.012.023.004.002.003.004.002.005.001.005-.001.008-.004.006-.007.004-.009.001H.15zm.011.03v.018h.014l.003-.002.002-.003.001-.004L.18-.465.178-.467.17-.47z"/></g></g></g></svg></figure>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ====== THE CRAFT ====== -->
+<section data-asa-section="6" class="section" id="craft">
+  <p class="section-label">the craft</p>
+  <h2 class="section-title">Small drums. Long rests. Real patience.</h2>
+  <div class="how">
+    <div class="how-grid">
+      <div class="how-step asa-scroll-reveal">
+        <span class="step-num">01</span>
+        <h4>We taste before we buy</h4>
+        <p>Every lot is cupped blind, three times, before it earns a place in the drum. No exceptions for fame or price.</p>
+      </div>
+      <div class="how-step asa-scroll-reveal" style="--asa-reveal-delay:120ms">
+        <span class="step-num">02</span>
+        <h4>Roast in 12 kg batches</h4>
+        <p>A small drum means we watch every curve. Development time, exhaust temp, bean temp — logged by hand, not just by software.</p>
+      </div>
+      <div class="how-step asa-scroll-reveal" style="--asa-reveal-delay:240ms">
+        <span class="step-num">03</span>
+        <h4>Rest five days, then ship</h4>
+        <p>Coffee needs to degas. We hold every batch for at least 120 hours before it leaves the roastery, so what lands in your kitchen is already at its best.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== HOW IT WORKS (subscription) ====== -->
+<section data-asa-section="7" class="section" id="how">
+  <p class="section-label">the subscription</p>
+  <h2 class="section-title">One bag a month. Your pace, your palate.</h2>
+  <div class="how">
+    <div class="how-grid">
+      <div class="how-step asa-scroll-reveal">
+        <span class="step-num">i</span>
+        <h4>Choose your weight</h4>
+        <p>250g for solo mornings, 500g for a household, or 1kg if the pot never stops. Skip or pause anytime — no penalties, no calls.</p>
+      </div>
+      <div class="how-step asa-scroll-reveal" style="--asa-reveal-delay:120ms">
+        <span class="step-num">ii</span>
+        <h4>Roast day is ship day</h4>
+        <p>We roast on the 14th of each month. Your bag goes out within 24 hours of the drum — rested, labeled with the roast date and origin story.</p>
+      </div>
+      <div class="how-step asa-scroll-reveal" style="--asa-reveal-delay:240ms">
+        <span class="step-num">iii</span>
+        <h4>Learn as you brew</h4>
+        <p>Each delivery comes with a brew card — suggested ratios, water temp, and notes from the cupping table. Slowly build your palate alongside ours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIAL ====== -->
+<section data-asa-section="8" class="section" id="voices">
+  <div class="testi asa-scroll-reveal">
+    <p class="testi-quote">"I've subscribed to four roasters over the years. Slowbloom is the only one where I actually read the card that comes with the bag — and where the coffee tastes like the card says it will."</p>
+    <div class="testi-author">
+      <img src="https://v3b.fal.media/files/b/0aa1bfa7/Slyqkin0ZsU9HUC8U0Ot6.jpg" alt="Portrait of Mara Chen">
+      <div class="who">
+        <strong>Mara Chen</strong>
+        <span>subscriber since 2021 · Brooklyn</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== DROPLET CTA / SUBSCRIBE ====== -->
+<section data-asa-section="9" class="section" id="subscribe">
+  <div class="droplet-cta asa-scroll-reveal">
+    <p class="section-label">join the slow bloom</p>
+    <h2 class="section-title">Your next bag is already resting.</h2>
+    <p style="color:#3c2a14b3;color:color-mix(in oklab,var(--asa-color-fg) 70%,transparent);max-width:38ch;margin:0 auto">Drop your email and we'll send this month's origin line-up. No spam — just coffee, once a month, when it's ready.</p>
+    <form class="droplet-form" id="subForm" novalidate>
+      <label for="emailInput" class="visually-hidden" style="position:absolute;left:-9999px">Email address</label>
+      <input type="email" id="emailInput" placeholder="you@kitchen.table" required>
+      <button type="submit" class="droplet-btn asa-magnetic" id="dropletBtn">
+        <span class="btn-label">Subscribe</span>
+        <span class="check" aria-hidden="true">✓</span>
+      </button>
+    </form>
+    <p class="form-msg" id="formMsg">Welcome to the slow bloom — check your inbox ♡</p>
+  </div>
+</section>
+</main>
+
+<!-- ====== FOOTER ====== -->
+<footer data-asa-section="10">
+  <div class="foot-logo"><img src="/vibes/_fanout/39bbcd77-ef98-4295-b006-ba872b46d5c4-5.svg" alt="Slowbloom Coffee Roasters logo"></div>
+  <div class="foot-links">
+    <a href="#origins">Origins</a>
+    <a href="#craft">The Craft</a>
+    <a href="#how">Subscription</a>
+    <a href="#subscribe">Contact</a>
+  </div>
+  <p class="foot-copy">Slowbloom Coffee Roasters · 147 Stewart Ave, Brooklyn NY · <span class="accent">roasted slow, shipped fresh</span></p>
+</footer>
+
+<script>
+// hero CTA pill → droplet absorb + checkmark exhale
+(function(){
+  var btn=document.getElementById('heroCta');
+  if(!btn)return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btn.addEventListener('click',function(){
+    if(btn.classList.contains('submitted'))return;
+    btn.classList.add('submitted');
+    if(reduce)return;
+    setTimeout(function(){btn.classList.remove('submitted');},2600);
+  });
+})();
+
+// subscribe form → droplet absorb + check exhale + message
+(function(){
+  var form=document.getElementById('subForm');
+  var btn=document.getElementById('dropletBtn');
+  var msg=document.getElementById('formMsg');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var input=document.getElementById('emailInput');
+    if(!input.value||!input.checkValidity()){input.focus();return;}
+    btn.classList.add('absorbed');
+    msg.classList.add('show');
+    setTimeout(function(){
+      btn.classList.remove('absorbed');
+      msg.classList.remove('show');
+      input.value='';
+    },4000);
+  });
+})();
+</script>
+
+<svg class="goo-defs" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+<filter id="goo" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+  <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo"/>
+  <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+</filter>
+<filter id="goo-island" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+  <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 14 -5" result="goo"/>
+  <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+</filter>
+</defs></svg>
+
+<script>(function(){function __asaInit(){
+var __asaIO=window.__asaIO||(window.__asaIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('asa-in');__asaIO.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.12}));
+(function(){
+if(!(window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches))return;
+if(document.querySelector('.asa-cursor-dot'))return;
+var dot=document.createElement('div');dot.className='asa-cursor-dot';
+var ring=document.createElement('div');ring.className='asa-cursor-ring';
+document.body.appendChild(dot);document.body.appendChild(ring);
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mx=0,my=0,rx=0,ry=0,shown=false;
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';if(reduce){ring.style.left=mx+'px';ring.style.top=my+'px';}if(!shown){shown=true;dot.style.opacity='1';ring.style.opacity='1';}},{passive:true});
+addEventListener('pointerdown',function(){ring.classList.add('asa-cursor-active');});
+addEventListener('pointerup',function(){ring.classList.remove('asa-cursor-active');});
+document.querySelectorAll('a,button,.asa-magnetic,[data-asa-magnetic]').forEach(function(t){
+t.addEventListener('pointerenter',function(){ring.classList.add('asa-cursor-active');});
+t.addEventListener('pointerleave',function(){ring.classList.remove('asa-cursor-active');});
+});
+if(!reduce){(function loop(){rx+=(mx-rx)*0.18;ry+=(my-ry)*0.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();}
+})();
+document.querySelectorAll('.asa-scroll-reveal').forEach(function(el){__asaIO.observe(el);});
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',__asaInit);else __asaInit();})();</script>
+<script>(function(){
+function __asaWarp(){
+var targets=[].slice.call(document.querySelectorAll('.asa-warp-in'));
+if(!targets.length)return;
+var reduce=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+if(reduce){targets.forEach(function(el){el.classList.add('asa-warp-done');});return;}
+var disp=document.querySelector('#asa-freeze-warp feDisplacementMap');
+var PEAK=48,DUR=950;
+targets.forEach(function(el){el.style.filter='url(#asa-freeze-warp)';});
+// force reflow so the from-state paints before we toggle the settle
+void document.body.offsetWidth;
+requestAnimationFrame(function(){targets.forEach(function(el){el.classList.add('asa-warp-done');});});
+var t0=null;
+function ramp(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/DUR);var e=1-Math.pow(1-k,3);
+if(disp)disp.setAttribute('scale',(PEAK*(1-e)).toFixed(2));
+if(k<1){requestAnimationFrame(ramp);}else{targets.forEach(function(el){el.style.filter='';});}}
+requestAnimationFrame(ramp);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',__asaWarp);else __asaWarp();
+})();</script>
+<style id="asa-reveal-failsafe">[data-asa-seen]{opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}</style>
+<script id="asa-reveal-failsafe-js">(function(){try{var SEL="[class*=\"reveal\" i],[class*=\"fade-in\" i],[class*=\"fade-up\" i],[class*=\"fadein\" i],[class*=\"animate-in\" i],[class*=\"slide-in\" i],[class*=\"scroll-in\" i],[class*=\"appear\" i],[data-reveal],[data-animate],[data-aos],[data-scroll]",ENT="[class*=\"warp\" i],[class*=\"entrance\" i]";var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;function q(s){try{return[].slice.call(document.querySelectorAll(s))}catch(e){return[]}}function see(el){try{el.setAttribute('data-asa-seen','')}catch(e){}}function seeAll(){q(SEL).forEach(see);q(ENT).forEach(see)}addEventListener('error',seeAll,true);addEventListener('unhandledrejection',seeAll);function start(){try{var els=q(SEL),ent=q(ENT);if(!els.length&&!ent.length)return;if(reduce||!('IntersectionObserver'in window)){seeAll();return}if(els.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){see(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -4% 0px',threshold:0.01});els.forEach(function(el){io.observe(el)})}setTimeout(seeAll,4500)}catch(e){seeAll()}}if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();}catch(e){try{document.documentElement.setAttribute('data-asa-failsafe-error','')}catch(_){}}})();</script>
+
+<!--asa-slop-report
+  P2 transition-all: transition: all — animates layout props (janky); transition specific properties.
+-->
+</body>
+</html>

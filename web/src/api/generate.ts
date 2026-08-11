@@ -45,6 +45,26 @@ export function startGeneration(body: {
   return postJson<{ jobId: string }>(`/generate`, body);
 }
 
+export interface V7GenerateResult {
+  status: "complete" | "rejected" | "skipped" | "failed" | "disabled";
+  designId?: string;
+  reason?: string;
+  error?: string;
+}
+
+/**
+ * The V7 engine path: one governed agent-authored page, synchronous — the response arrives when
+ * the agent finishes (or a gate refuses), so expect this to hold the connection for a while.
+ * A "rejected" result is a design worth opening: the gates say exactly what they refused.
+ */
+export function startV7Generation(body: {
+  prompt: string;
+  archetypeId?: string;
+  registerId?: string;
+}): Promise<V7GenerateResult> {
+  return postJson<V7GenerateResult>(`/v7/generate`, body);
+}
+
 /**
  * Grow an existing feed: append `count` more vibes by deepening the job's already-selected
  * directions (intra-archetype divergence). Returns the index range the server will emit, so the

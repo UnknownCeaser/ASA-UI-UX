@@ -26,6 +26,23 @@ export interface WorkbenchPage {
   html: string;
   /** OpenPencil node id (Phase 4) — null until the page is opened on the canvas. */
   docRef: string | null;
+  /** Active immutable V7 revision. Null preserves legacy HTML-only pages. */
+  activeV7RunId: string | null;
+  createdAt: Date;
+}
+
+/** Immutable, server-authoritative page history used by MCP and internal adapters. */
+export interface WorkbenchPageRevision {
+  runId: string;
+  systemId: string;
+  pageId: string;
+  parentRunId: string | null;
+  document: import("../v7/contracts.js").PageDocument;
+  renderedHtml: string;
+  documentDigest: string;
+  renderedDigest: string;
+  provenance: Record<string, unknown>;
+  clientIdentity: { name: string; version?: string };
   createdAt: Date;
 }
 

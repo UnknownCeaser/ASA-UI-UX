@@ -1,0 +1,28 @@
+{
+  "blindId": "8a1be53a0fee7471",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": ["broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A library journal reimagined as a foundry record: black ground with an amber accent, an orange-ruled ticker pinned under the nav, an orange-lit pour column standing over a slab in the scene register, a 'batch manifest' table for contents, and copy that sustains the conceit ('poured', 'run sheet', 'filed'). The ticker plus pour-column pairing is a genuinely memorable signature, and the two-column lead investigation with a full-measure pull quote is well set. Two things break the family in the middle of the page. The imagery is two enormous near-white silver-and-lime abstracts captioned as molten metal mid-pour - they read cool, not hot, they carry a green that exists nowhere else in the black-and-amber palette, and they stand in for the reading-room photo series the brief asked for, which never appears. The run sheet then switches to a completely different light grey typeface from every other heading on the page. Observed defects: figure_pour_field and figure_pour_plate at wide - both plates are near-white silver/lime abstracts captioned as molten metal, contradicting both the caption and the black-and-amber palette, and together they occupy roughly 1540px of page height | figure_pour_field and figure_pour_plate at wide - these abstracts are the page's only imagery, so the reading-room photo series named in the brief is not delivered | stories_main at wide - 'The run sheet' and all three item titles are set in a light, wide, low-contrast grey typeface unrelated to the bold grotesk used for every other heading, reading as an unintended fallback rather than a second voice | stories_main at wide - all three run-sheet rows end around the halfway point, leaving the right half of each row empty | masthead_main at wide - the white headline sits over a mid-grey liquid-metal photograph whose subject has no connection to a library, and contrast dips where the letterforms cross the lighter areas | article_main at wide - columns 02 and 04 end well short of 01 and 03, leaving a large empty region in the lower right | ticker_register at medium and narrow - the ticker degrades into a three-line stacked block and loses its running-strip character",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:ticker_register",
+    "section:masthead_main",
+    "section:scene_register",
+    "section:ledger_register",
+    "section:figure_pour_field",
+    "section:stories_main",
+    "section:figure_pour_plate",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

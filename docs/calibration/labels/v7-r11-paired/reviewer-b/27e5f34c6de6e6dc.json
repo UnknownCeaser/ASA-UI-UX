@@ -1,0 +1,13 @@
+{
+  "blindId": "27e5f34c6de6e6dc",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "weak-hierarchy", "copy-quality"],
+  "confidence": 4,
+  "rationale": "A regional rail operator ('Meridian Transit') presented as a polished-mercury exhibit. The material commitment is real — detail-05-wide is a full-bleed liquid-metal hero with a tight mono eyebrow over 'The regional network, cast in mercury.', and detail-07-wide splits into lit spheres beside an Origin/Field/Threshold label rail, which is the one compositional move I'd call deliberate. Beyond that it comes apart at wide. In detail-01-wide the 'Across the network' section is a narrow inset column floating in the middle of the 1440 viewport with wide black gutters on both sides while every other section runs full-bleed; detail-09-wide confirms the section box is only ~670px. Inside it, the three rows put the number, the title and the description each centered in their own cell, so 'Routes', 'Live Service Status' and 'Season Tickets' start at three different left edges and nothing scans down the column. The CTA band in detail-13-wide has the same alignment confusion: 'Reserve your season ticket for / the network.' is centre-set while the supporting line and the 'Reserve a Pass' button below it are hard left, inside a bar whose right half is empty. The bigger problem is delivery. The header CTA is 'View Live Status' and the hero CTA is 'View the Network', but nothing on the page is a network, a route or a status — detail-11-wide's 'Two views of the network' is two more plates of the same hero texture, captioned 'A mid-tone plate of liquid mercury, holding the network's routes and live status in one reflective line'. A rider arriving for live status leaves with nothing. Copy also doubles back on itself: the H1 and the very next section head are both 'cast in mercury', and 'this atelier stages its network as one lit, reflective exhibit' is the studio talking about itself on an operator's site. page-narrow and page-medium actually hold better than wide, since the inset column reads as intentional there.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 11}
+}

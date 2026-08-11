@@ -1,0 +1,13 @@
+{
+  "blindId": "0d0d5d515ee237c2",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["broken-layout"],
+  "confidence": 4,
+  "rationale": "A dark editorial 'issue' page ('Common Field, Edition 01') that commits hard to a liquid-mercury material identity and repeats it as an argument, not decoration: the hero in detail-05-wide is full-bleed rippled mercury under a heavy grotesk 'Durable reports / from public life.', and the same material returns as the two framed plates in detail-11-wide ('Surface, held' / 'Surface, in shadow') with mono captions. The signature move I can point to is the label/value rail in detail-07-wide — a split cover-event section, glowing spheres on the left, and a right column carrying a three-row mono-labelled ledger (Opening / Evidence / Return) whose hairline rules echo the double rules bracketing 'COMMON FIELD  EDITION 01' in the hero. Typography is deliberately two-voiced throughout (mono eyebrows, geometric grotesk display), which is what keeps it from reading as a stock dark landing page. It also delivers what it promises: detail-09-wide indexes three items and each one exists further down (lead report, gallery, masthead), and detail-13-wide really is a complete article rather than a teaser. The real flaw is in that same detail-13-wide: the two-column body is badly unbalanced — the right column stops after two short paragraphs while the left runs three sub-heads and a pull quote, leaving roughly a third of the section as dead space with only a small mono footnote floating at the bottom right. detail-11-wide has a related rhythm problem, a large empty band between the 'Field evidence' title and the plates. detail-02-narrow shows the header degrading into three stacked rows (wordmark, then a right-floating 'Read the report' button, then the nav) which is loose but not broken, and page-narrow/page-medium otherwise hold the hero composition and centering well. Copy is genuinely written, no filler or template seams.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 15}
+}

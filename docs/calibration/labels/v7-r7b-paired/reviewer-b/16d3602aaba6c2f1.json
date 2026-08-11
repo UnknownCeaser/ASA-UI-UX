@@ -1,0 +1,26 @@
+{
+  "blindId": "16d3602aaba6c2f1",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A deep-navy harbour quarterly with a rule-bracketed masthead slug, an enormous ranged-left display headline, a roman-numeral 'atrium' contents, real credited archival ship photography, and a lead essay with a pull quote and a filing line. The photography is the page's biggest asset — it is genuinely on-brief and lifts the whole identity above assertion. What stops it shipping is that the page has no shared container: sections sit at four different widths and three different alignments at wide, and the archive plate bleeds off the right edge. The one loud colour moment on the page is also the one that fits it least. Observed defects: media_register 'Opening the Archive' card runs from roughly x=478 to the viewport edge at wide, its right border flush against x=1440 with no margin while it carries a large left margin — asymmetric and clipped | stories_main 'Three Movements Through the Harbor' is confined to the left ~970px at wide, leaving roughly 470px of dead ground down the right side | container widths wander at wide across masthead (full bleed), media card (~962px flush right), stories (~970px left), photo gallery (~1270px centred) and lead essay (~967px centred) | masthead leaves a large empty rectangle below 'Remembers' and to the left of the standfirst, with the byline stranded alone at the bottom-left, wide and medium | media_register plate is an acid-yellow and lime striped abstraction that clashes with the navy/cyan palette and carries no harbour meaning, all viewports | scene_register illustration is three barely-visible outlined rectangles on near-black filling half the viewport width, wide | at medium the byline breaks into two ragged two-line columns leaving orphaned 'DESK' and '1' | article_main section 02 column ends early, leaving a ~500px void at the right, wide",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:masthead_main",
+    "section:media_register",
+    "section:scene_register",
+    "section:stories_main",
+    "section:photo_feature_gallery",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "blindId": "7e214bd31b485f00",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 5,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "A dark editorial publication for Harbour Quarterly, built around a teal corrugated-ridge masthead texture (reading as ship-hull plating or container siding) behind the issue headline, a cyan 'Begin reading' CTA, and a near-black body with monospace eyebrows. The design commits to real, brief-specific content rather than filler: a single credited archival photograph of the tall ship Rickmer Rickmers at Hamburg Harbor ('Photograph by Wolfgang Weiser, via Pexels') anchors the photo feature, and that same photograph is referenced by name again in the lead essay copy ('including the Rickmer Rickmers at rest in Hamburg Harbor'), tying image and text together instead of leaving them disconnected. The lead essay itself is well-written and specific to the port-town brief ('Every port town is built twice: once by engineers, and again by the ships that keep returning to it'; 'Warehouses outlive the cargo they held. Quays outlive the crews that walked them'), with a numbered four-part structure and a pull-quote breaking up the columns. The abstract 'Atrium' graphic (three glowing rectangular planes receding in a dark box) is tied to its caption ('rise through three receding planes') so it reads as a deliberate architectural metaphor rather than arbitrary decoration. The page reflows cleanly across narrow, medium and wide — the hero's two-column headline/dek pairing stacks correctly, the photo feature's caption and credit line wrap without truncation, and the essay's four two-column entries collapse to single-column with the pull-quote staying in its correct reading position. No broken layout, missing assets, illegible text, or redundant content was observed at any viewport.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:nav_main", "section:masthead_main", "section:media_register", "section:scene_register", "section:stories_main", "section:article_main", "section:footer_main"]
+  }
+}

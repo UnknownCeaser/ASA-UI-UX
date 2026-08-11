@@ -24,7 +24,20 @@ const PROXIED_PATHS = [
 ];
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      // Node's http server defaults requestTimeout to 5 minutes, which severs a long synchronous
+      // /v7/generate held open through the proxy. The ASA API already clears its own; the dev
+      // server in front of it must match or the browser sees 502 while the run continues headless.
+      name: "asa-clear-request-timeout",
+      configureServer(server) {
+        server.httpServer?.on("listening", () => {
+          if (server.httpServer && "requestTimeout" in server.httpServer) server.httpServer.requestTimeout = 0;
+        });
+      },
+    },
+  ],
   resolve: {
     alias: { "@": path.resolve(__dirname, "src") },
   },
@@ -36,6 +49,11 @@ export default defineConfig({
         {
           target: ASA_SERVER,
           changeOrigin: true,
+          // POST /v7/generate is synchronous and can hold the connection for many minutes; the
+          // dev proxy must never be the thing that severs a healthy run (it was, at Node's
+          // 5-minute default — the browser saw 502 while the API kept composing into the void).
+          timeout: 0,
+          proxyTimeout: 0,
           // SSE: disable response buffering so chunks stream through.
           configure: (proxy) => {
             proxy.on("proxyRes", (proxyRes) => {

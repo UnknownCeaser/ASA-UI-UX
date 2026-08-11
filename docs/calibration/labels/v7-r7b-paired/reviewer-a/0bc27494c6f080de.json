@@ -1,0 +1,25 @@
+{
+  "blindId": "0bc27494c6f080de",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 5,
+  "rationale": "The visual language here is strong and specific - navy-black with a cyan accent, a bloomed left-set display headline, and a depth register that draws three translucent glowing rectangles receding into space beside a numbered index, which is a genuinely apt picture of tracing layers through a system. The feature ledger is tidy and the copy is on-brief. The layout, however, is broken in a way a client would spot immediately: at wide the navigation is a ~360px island floating at the top centre of a 1440px header, with the wordmark, one link and the trial button crammed together and a hairline underline only beneath that island. The rest of the page compounds it - six consecutive blocks are rendered at six different widths and offsets, so nothing shares a left edge. Observed defects: nav_main at wide - the header collapses to a ~360px centred island containing wordmark, 'Platform' and 'Start trial', floating in the middle of a 1440px bar with its underline only spanning the island | hero_main at wide - the hero card is 1292px while the sections above and below are 1440px, so its edges sit inboard of the full-bleed bands | media_register at wide - the 'One trace, every layer' card is 672px, floated right of centre, with roughly 630px of empty band to its left | features_main and cta_main at wide - 819px and 742px respectively, each at a different left offset, so the page's left edge wanders across five distinct positions from top to bottom | media_register at wide - the fluted-glass plate is white and lime-green, a colour pairing that appears nowhere else in the navy-and-cyan palette | hero_main at wide - the switchgear-hall photograph is warm-grey industrial stock with no evident link to distributed systems or the product",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:hero_main",
+    "section:media_register",
+    "section:scene_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

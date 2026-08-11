@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-a",
+  "blindId": "160299dc39e6185f",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [
+    "weak-hierarchy"
+  ],
+  "confidence": 4,
+  "rationale": "Center-aligned atelier composition with a monochrome silver/vignette palette clearly differentiates this register from its siblings, not just by accent color but by structural layout choice. Gallery and details sections read cleanly, placeholders are expected. Wide CTA section has an odd alignment mismatch: the wrapped headline centers under itself while the subhead below sits left-aligned, a small polish inconsistency.",
+  "judgedAt": "2026-07-24T19:09:20.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:07505a93b6adf863d30ff91bb5e27dd93481d69f943fd32ca8ed1aae500cf860",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:gallery_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:09:20.000Z"
+  }
+}

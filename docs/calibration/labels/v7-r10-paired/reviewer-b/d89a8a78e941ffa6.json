@@ -1,0 +1,13 @@
+{
+  "blindId": "d89a8a78e941ffa6",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy"],
+  "confidence": 4,
+  "rationale": "The same black marbled-ink hero texture and vertical-bar/glowing-column illustration seen elsewhere in this set is reapplied here with a genuine domain fit: the ink reads as molten solder/chassis metal, and the bar illustration doubles credibly as an EQ/bench-light motif ('The bench, lit — chassis metal, solder, and glass catching the same light'). Copy is specific and trade-literate (recapping, rewiring, calibration to factory spec, tubes/capacitors/transformer/wiring) and the three-tier structure (Diagnostic / Full restoration / Concierge rebuild) with its paired 'Turnaround manifest' table gives a buyer a clear, scannable service ladder — exactly what the brief asked for (service tiers, turnaround times, booking). Section rhythm and nav labels ('The Works') stay consistent narrow to wide, and the CTA band's dark button against the warm marbled photo is a deliberate, legible variant rather than a broken state. What keeps this from being client-ready is that a repair shop whose whole pitch is trust in physical craftsmanship shows zero photography of an actual amplifier, chassis, or workbench anywhere on the page — every visual is the same abstract ink/bar motif reused from unrelated briefs in this set, so there is no concrete evidence of the work itself, which matters more here than it would for an editorial or SaaS brief. Observed defects: weak-hierarchy — section_hero_main, section_scene_register, and section_cta_main at wide contain no photograph of an amplifier, tube, chassis, or bench; the entire page relies on the same abstract marbled-ink and glowing-bar graphics used for unrelated briefs elsewhere, leaving the core trust claim (skilled physical restoration) with no visual proof.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:ledger_register", "section:features_main", "section:cta_main", "section:footer_main", "section:ticker_register", "section:scene_register"] }
+}

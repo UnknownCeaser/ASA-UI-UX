@@ -1,0 +1,25 @@
+{
+  "blindId": "057a5724aef2ccee",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 2,
+  "genericity": 4,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "generic-composition", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A near-black rail-operator page built almost entirely from centred bands: centred masthead-style hero, centred three-row feature table, centred two-up gallery, centred CTA card, centred footer. There is a consistent silvered-chrome-and-glow surface treatment, but it lives only on the surface — the composition underneath is the default stacked-centre template, so almost nothing here is particular to a regional rail brand. The most serious problem is structural: at wide the hero's panel background stops short of the viewport, leaving a full-height column of a different, darker value along the right edge. Content-wise the brief asks for routes, live service status and season tickets, and the page answers with three one-line table rows and three near-identical abstract liquid-chrome renders captioned as a departure board — no map, no status indicator, no fares. Observed defects: hero_main background panel terminates at roughly x=1228 of 1440 at wide, leaving a ~210px vertical strip of darker ground down the right edge from the nav to the scene register | features_main row titles sit at three different indents (Routes ~x=328, Live Status ~x=308, Season Tickets ~x=287) because the title column is centred while the descriptions are right-ranged, producing ragged left edges in a comparison table, wide | cta_main is a ~740px centred island in a 1440 field with small filled squares clipped at its top-left and bottom-right corners that read as rendering artefacts, wide | gallery_register presents two near-identical abstract chrome renders as 'two views of the same line' — no route, train, map or platform appears anywhere on the page | scene_register list items are right-ranged so their left edges are ragged against the rule above them, wide | at narrow and medium the page is a single undifferentiated centred column with no medium-specific arrangement",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:hero_main",
+    "section:scene_register",
+    "section:features_main",
+    "section:gallery_register",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

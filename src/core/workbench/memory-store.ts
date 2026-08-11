@@ -80,8 +80,9 @@ export function createMemoryWorkbenchStore(): WorkbenchStore {
         idx: page.idx,
         title: page.title ?? null,
         html: page.html,
-        docRef: page.docRef ?? null,
-        createdAt: new Date(),
+      docRef: page.docRef ?? null,
+      activeV7RunId: null,
+      createdAt: new Date(),
       };
       list.push(saved);
       return { ...clone(saved), createdAt: saved.createdAt };

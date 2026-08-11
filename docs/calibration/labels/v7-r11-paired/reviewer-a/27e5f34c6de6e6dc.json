@@ -1,0 +1,13 @@
+{
+  "blindId": "27e5f34c6de6e6dc",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 2,
+  "defects": ["broken-layout", "copy-quality", "generic-composition"],
+  "confidence": 4,
+  "rationale": "A marketing page for \"Meridian Transit\", a regional rail operator, dressed entirely in the same polished-mercury material. The hero in page-wide.png / detail-05-wide.png is genuinely handsome - full-bleed rippled metal, tight display grotesk stack \"The regional network, cast in / mercury.\", a single light CTA chip \"View the Network\" - and detail-07-wide.png repeats the split-panel move (soft orb render left, Origin/Field/Threshold ledger right) competently. The problem is that the look never becomes the subject's identity: nothing on this page is about rail. The \"Two views of the network\" gallery in detail-11-wide.png is two abstract mercury plates captioned \"A mid-tone plate of liquid mercury, holding the network's routes and live status in one reflective line\" and \"A darker cast of the same field\" - no map, no line diagram, no timetable, no status indicator anywhere, while the header promises \"View Live Status\" and the CTA band in detail-13-wide.png sells season tickets. The copy also narrates its own styling (\"this atelier stages its network as one lit, reflective exhibit\") rather than telling a rider anything. Hard layout defect at wide: detail-09-wide.png shows the \"Across the network\" section rendering into a clamped ~670px column while every neighbouring section is full-bleed 1440 - in detail-01-wide.png it reads as a narrow strip stranded in the middle of the page, and inside it each row squeezes the number, title and body into three cramped centred cells with the description wrapping to three lines. detail-11-wide.png also leaves roughly 180px of dead space between the \"Two views of the network\" heading and the plates. Narrow (detail-04/06/08/10/12/14-narrow.png) actually reflows cleanly, so the incoherence is specifically wide-viewport. The three numbered rows, 2-up image gallery and full-width outlined CTA band are stock section shapes.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 13}
+}

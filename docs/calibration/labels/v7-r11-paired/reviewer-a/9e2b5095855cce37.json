@@ -1,0 +1,13 @@
+{
+  "blindId": "9e2b5095855cce37",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 4,
+  "defects": ["copy-quality", "weak-hierarchy", "generic-composition"],
+  "confidence": 4,
+  "rationale": "Another \"Halcyon Audio\" amplifier-bench page, black with safety orange, and it is well made at the surface - page-wide.png opens on a full-bleed dark liquid-metal render with the H1 \"Vintage amplifiers restored on a lit bench.\" set in heavy grotesk, the orange-keylined ticker (\"VINTAGE AMPLIFIER INTAKE OPEN. THREE TIERS, ONE MANIFEST. RESERVE DIRECTLY FOR A BENCH SLOT.\") sitting tight under the nav, and detail-13-wide.png lays out three tiers cleanly. But it does not deliver what it promises. The hero says work is \"logged against the turnaround you choose at booking\", and detail-11-wide.png then presents a table literally headed \"Tier / Turnaround\" in which the turnaround column contains no times at all: \"Scoped and quoted before the chassis is opened.\", \"Tracked bench-side against the shop's open queue.\", \"Held to the date set at booking.\" A reader who came to find out how long a rebuild takes leaves with nothing, and the table is two thin columns stranded in the left half of a 1440 canvas. The primary conversion element is also compromised: in detail-15-wide.png and detail-14-narrow.png the \"Reserve directly\" button in the closing band is dark brown on a dark brown liquid ground and nearly disappears, where the same brand elsewhere uses a solid orange band with a black button. The H1 in detail-07-wide.png sits over bright specular caustics that cut through the letterforms in places. Structurally it is thin and conventional: hero, image/list split panel, two-column table, three numbered rows, CTA band, footer - and the nav rail carries a single item (\"01 THE WORKS\") with a hanging divider beside it, while detail-17-wide.png puts a column headed \"THE WORKS\" above a link also called \"THE WORKS\" with two thirds of the footer empty. The \"One volume: bench, chassis, and burn-in\" artwork in detail-09-wide.png is an abstract arrangement of orange bars and soft circles that does not read as a bench or a chassis. Responsive is the one clear strength: detail-10/12/14/16-narrow.png all reflow correctly, with the table becoming a readable two-column stack at 390px.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 11}
+}

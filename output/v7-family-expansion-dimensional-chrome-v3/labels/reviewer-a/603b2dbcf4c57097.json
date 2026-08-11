@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v3",
+  "reviewerId": "reviewer-a",
+  "blindId": "603b2dbcf4c57097",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Parallax-atrium framing and nested depth scene carried consistently into the editorial register, including a boxed 'Inside the Issue' card cluster nested inside the outer atrium frame. Hierarchy and responsive recomposition are clean across all viewports; no broken layout, overflow, or illegible text observed.",
+  "judgedAt": "2026-07-24T21:10:27.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:83058d44d862504dfb408bf82e53df5cee6e0d28fb420f2d476929e72bc90a1a",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:media_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:10:27.000Z"
+  }
+}

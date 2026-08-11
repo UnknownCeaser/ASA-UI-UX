@@ -28,6 +28,7 @@ function harness(extra: Partial<StandaloneV7Deps> = {}) {
   const deps: StandaloneV7Deps = {
     mode: "direct",
     registerMode: "active",
+    createIdentityTake: async () => null,
     chooseArchetype: async () => "swiss-modernist",
     runGeneration: (async (input: unknown) => {
       calls.generated.push(input);
@@ -82,6 +83,38 @@ test("the same prompt and seed resolve the same identity; a different seed diver
   const tokensOf = (index: number) => JSON.stringify((runs[index] as { designSystem: { tokens: unknown } }).designSystem.tokens);
   assert.equal(tokensOf(0), tokensOf(1), "same seed must resolve the same identity");
   assert.notEqual(tokensOf(0), tokensOf(2), "a different seed must diverge");
+});
+
+test("the creative-director take is locked into the standalone V7 design system", async () => {
+  const { deps, calls } = harness({
+    createIdentityTake: async () => ({
+      name: "Telemetry in Red",
+      concept: "One signal line cuts through the field",
+      techniques: ["Offset evidence rail", "Overscale trace labels"],
+      palette: { bg: "#ffffff", fg: "#111111", accent: "#cc0000", muted: "#555555", surface: "#f4f4f4" },
+      displayFace: "Arial",
+      voice: { tone: "precise and terse" },
+      antiPatterns: ["generic dashboard cards"],
+      layoutVariant: 1,
+    }),
+  });
+  const result = await runStandaloneV7Generation({ prompt: "p", archetypeId: "swiss-modernist", designId: "authored" }, deps);
+  assert.equal(result.status, "complete");
+  const generated = calls.generated[0] as { designSystem: {
+    meta: { name: string };
+    brief: string;
+    tokens: { color: { accent: { hex: string } }; typography: { displayFamily: { family: string[] } } };
+    voice?: { tone?: string };
+    antiPatterns?: string[];
+    layout?: { variantId?: string };
+  } };
+  assert.equal(generated.designSystem.meta.name, "Telemetry in Red");
+  assert.match(generated.designSystem.brief, /One signal line cuts through the field/);
+  assert.equal(generated.designSystem.tokens.color.accent.hex, "#cc0000");
+  assert.equal(generated.designSystem.tokens.typography.displayFamily.family[0], "Arial");
+  assert.equal(generated.designSystem.voice?.tone, "precise and terse");
+  assert.deepEqual(generated.designSystem.antiPatterns, ["generic dashboard cards"]);
+  assert.ok(generated.designSystem.layout?.variantId);
 });
 
 test("an unknown archetype is refused before any generation", async () => {

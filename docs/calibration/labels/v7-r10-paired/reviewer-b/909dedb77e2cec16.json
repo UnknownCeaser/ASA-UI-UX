@@ -1,0 +1,13 @@
+{
+  "blindId": "909dedb77e2cec16",
+  "releaseWorthy": false,
+  "archetypeFidelity": 2,
+  "signatureLegibility": 3,
+  "genericity": 4,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy", "generic-composition"],
+  "confidence": 4,
+  "rationale": "The same liquid-mercury identity and 'atelier' self-description as its counterpart ('Meridian Transit is staged like an atelier: routes drawn in polished chrome, live service status held in constant light, and season ticket options set within reach'), with somewhat more structured copy — a three-item value table (The regional map / Live service status / Season ticket options) with fuller one-line descriptions, and clearer nav labels (Routes, Live Status, Season Tickets) that match the footer's Network/Fares grouping. But the core problem is unchanged: for a regional rail operator whose brief is routes, live service status, and season tickets, there is still no route map, no line diagram, no live-status indicator, and no ticket/fare table anywhere on the page — 'Routes, in one plate' and 'Status, held in light' are each illustrated with the same abstract poured-mercury texture, captioned as material studies rather than functional transit information. A prospective rider cannot see which lines exist, where they run, or what a season ticket costs. The page is polished and internally consistent, and reflows cleanly across narrow, medium, and wide, but it stages the brand as gallery art rather than as a transit utility, which is a genuine mismatch for what this brief needs to communicate. Observed defects: weak-hierarchy — section_features_main ('Three views of the network') and section_gallery_register at wide describe routes, live status, and tickets entirely in prose with no map, schedule, or status UI anywhere on the page | generic-composition — section_hero_main's 'staged like an atelier' framing and the repeated mercury-plate imagery are the same device used for an unrelated editorial-magazine brief in this set, unadapted to what a transit rider needs to see.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:footer_main", "section:gallery_register"] }
+}

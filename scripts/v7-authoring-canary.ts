@@ -1,5 +1,6 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
+import type { V7SeedMode } from "../src/config.js";
 import { getArchetype } from "../src/core/archetypes/index.js";
 import { resolveDesignSystem } from "../src/core/design-system/index.js";
 import { JobCostMeter, type CostSnapshot } from "../src/core/generation/cost-meter.js";
@@ -15,6 +16,11 @@ import { createFallbackIntentPlan } from "../src/core/v7/intent.js";
 import { ARCHETYPE_PROFILES } from "../src/core/v7/profiles.js";
 import { CANONICAL_REGISTER_BY_ARCHETYPE } from "../src/core/v7/registers.js";
 import { renderCompiledPage } from "../src/core/v7/renderer-preact.js";
+import {
+  measureRegisterDivergence,
+  summarizeDivergence,
+  type RegisterDivergence,
+} from "../src/core/v7/register-divergence.js";
 import type { DavinciBenchCapability, PageNode, StyleMediaMode, V7MediaTreatment } from "../src/core/v7/contracts.js";
 
 function option(name: string): string | undefined {
@@ -32,7 +38,13 @@ if (matrixMode !== "canonical" && matrixMode !== "register-panel" && matrixMode 
 }
 const matrixSize = matrixMode === "register-panel" ? 24 : matrixMode === "media-treatment" ? 10 : 6;
 const limit = Math.max(1, Math.min(matrixSize, Number(option("limit") ?? matrixSize)));
-const maxToolCalls = Math.max(2, Math.min(24, Number(option("max-tool-calls") ?? 8)));
+// Ceiling matches the product's own ASA_V7_MAX_TOOL_CALLS (1..64). The old 24 was stricter than
+// what deployment permits, so a live run could not reproduce production behaviour: r8/r9 authors
+// spent 17-22 operations with NO recovery attempts, and a live agent additionally pays for every
+// rejection it reads and retries. Capping below the product's limit measures a starved agent.
+const maxToolCalls = Math.max(2, Math.min(64, Number(option("max-tool-calls") ?? 8)));
+const seedMode = (option("seed-mode") ?? "blueprint") as V7SeedMode;
+if (seedMode !== "blueprint" && seedMode !== "brief") throw new Error("--seed-mode must be blueprint or brief.");
 const outputDirectory = resolve(option("output") ?? `output/calibration/${batchId}`);
 const ledgerPath = join(outputDirectory, "authoring-spend-ledger.json");
 const reportPath = join(outputDirectory, "authoring-canary-report.json");
@@ -124,6 +136,7 @@ if (!execute) {
     ceilingUsd: maxCostUsd,
     reservePerRunUsd,
     maxToolCalls,
+    seedMode,
     plan: plan.map(({ prompt: _prompt, ...item }) => item),
   }, null, 2));
   process.exit(0);
@@ -143,6 +156,9 @@ interface CanaryRun {
   documentDigest?: string;
   htmlDigest?: string;
   compositionFingerprint?: string;
+  divergence?: RegisterDivergence;
+  escapeHatch?: "none" | "approved" | "authored";
+  durationMs?: number;
   mediaTreatment?: V7MediaTreatment;
   creativeCapability?: DavinciBenchCapability;
   generatedAssetCount?: number;
@@ -158,6 +174,7 @@ interface CanaryLedger {
   ceilingUsd: number;
   reservePerRunUsd: number;
   maxToolCalls: number;
+  seedMode?: V7SeedMode;
   spentUsd: number;
   runs: CanaryRun[];
 }
@@ -167,6 +184,7 @@ async function readLedger(provider: string, modelId: string): Promise<CanaryLedg
     const parsed = JSON.parse(await readFile(ledgerPath, "utf8")) as CanaryLedger;
     if (parsed.batchId !== batchId || parsed.provider !== provider || parsed.modelId !== modelId ||
         parsed.ceilingUsd !== maxCostUsd || parsed.maxToolCalls !== maxToolCalls ||
+        (parsed.seedMode ?? "blueprint") !== seedMode ||
         (parsed.matrix ?? "canonical") !== matrixMode) {
       throw new Error("Existing authoring ledger does not match this immutable batch/model/ceiling.");
     }
@@ -182,6 +200,7 @@ async function readLedger(provider: string, modelId: string): Promise<CanaryLedg
       ceilingUsd: maxCostUsd,
       reservePerRunUsd,
       maxToolCalls,
+      seedMode,
       spentUsd: 0,
       runs: [],
     };
@@ -219,6 +238,7 @@ for (const item of plan.slice(0, limit)) {
     break;
   }
   const meter = new JobCostMeter();
+  const startedAt = performance.now();
   let authored: AuthoredPageResult | undefined;
   try {
     const archetype = getArchetype(item.archetypeId);
@@ -245,6 +265,7 @@ for (const item of plan.slice(0, limit)) {
       styleSelectionSource: "bias",
       authorshipRequirements: item.authorshipRequirements,
       maxToolCalls,
+      seedMode,
       meter,
       ...(creativeSurface ? { creativeAssetGenerator: creativeSurface.generator } : {}),
     });
@@ -267,6 +288,8 @@ for (const item of plan.slice(0, limit)) {
     const compiled = compilePageDocument(authored.document, { layoutStructure: designSystem.layout });
     if (!compiled.ok || !compiled.page) throw new Error(compiled.diagnostics.map((diagnostic) => diagnostic.message).join("; "));
     const rendered = renderCompiledPage(compiled.page, designSystem, creativeSurface?.assets ?? []);
+    const divergence = measureRegisterDivergence(authored.document);
+    if (!divergence) throw new Error(`Unable to measure register divergence for ${item.registerId}.`);
     const cellDirectory = join(outputDirectory, "cells", item.legacyDesignId);
     await mkdir(cellDirectory, { recursive: true });
     await writeFile(join(cellDirectory, "document.json"), canonicalV7Json(authored.document), "utf8");
@@ -290,6 +313,9 @@ for (const item of plan.slice(0, limit)) {
       documentDigest: v7Sha256(canonicalV7Json(authored.document)),
       htmlDigest: v7Sha256(rendered.html),
       compositionFingerprint: compiled.page.distinctiveness.compositionFingerprint,
+      divergence,
+      escapeHatch: compiled.page.distinctiveness.escapeHatch?.status ?? "none",
+      durationMs: Math.round(performance.now() - startedAt),
       ...(item.mediaTreatment ? { mediaTreatment: item.mediaTreatment } : {}),
       ...(item.creativeCapability ? { creativeCapability: item.creativeCapability } : {}),
       ...(creativeSurface ? {
@@ -309,6 +335,7 @@ for (const item of plan.slice(0, limit)) {
       status: "failed",
       cost,
       error: error instanceof Error ? error.message : String(error),
+      durationMs: Math.round(performance.now() - startedAt),
       ...(authored ? { summary: authored.summary, toolCalls: authored.toolCalls, authorship: authored.authorship } : {}),
       ...(item.mediaTreatment ? { mediaTreatment: item.mediaTreatment } : {}),
       ...(item.creativeCapability ? { creativeCapability: item.creativeCapability } : {}),
@@ -336,6 +363,12 @@ const report = {
   spentUsd: ledger.spentUsd,
   ceilingUsd: maxCostUsd,
   maxToolCalls,
+  seedMode,
+  divergence: summarizeDivergence(finalRuns.flatMap((run) => run.divergence ? [run.divergence] : [])),
+  escapeUsage: {
+    approved: finalRuns.filter((run) => run.escapeHatch === "approved").length,
+    authored: finalRuns.filter((run) => run.escapeHatch === "authored").length,
+  },
   decision: passed === matrixSize ? "pass" : "incomplete-or-failed",
   runs: finalRuns,
 };

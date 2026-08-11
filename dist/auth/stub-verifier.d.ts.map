@@ -1,0 +1,1 @@
+{"version":3,"file":"stub-verifier.d.ts","sourceRoot":"","sources":["../../src/auth/stub-verifier.ts"],"names":[],"mappings":"AAAA;;;;;GAKG;AAGH,OAAO,KAAK,EAAE,WAAW,EAAE,WAAW,EAAE,YAAY,EAAE,MAAM,YAAY,CAAC;AAEzE,qBAAa,gBAAiB,YAAW,YAAY;IAC7C,MAAM,CAAC,GAAG,EAAE,WAAW,GAAG,OAAO,CAAC,WAAW,GAAG,IAAI,CAAC;CAK5D"}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v4",
+  "reviewerId": "reviewer-a",
+  "blindId": "9ef85875e389c969",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Chrome-foundry's orange ticker bar and forge-glow scene carry through consistently on the editorial masthead layout; ledger and stories sections read clearly; no broken layout across viewports.",
+  "judgedAt": "2026-07-24T21:51:30.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:e809431dd874411870c4667acd0e5a9b65921b4f8e7c6c8b0903b0093bdff0ba",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:ticker_register",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:51:30.000Z"
+  }
+}

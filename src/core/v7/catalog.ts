@@ -1,4 +1,6 @@
 import { Type } from "@sinclair/typebox";
+import { V7_ICON_GLYPH_NAMES } from "./icon-glyphs.js";
+import { V7_DRAWING_TOKENS } from "./drawing.js";
 import type { CatalogLockfile, ComponentDefinition, PageProps } from "./contracts.js";
 import {
   BACKGROUND_MEDIA_ASSET_SLOT,
@@ -8,6 +10,8 @@ import {
 } from "./asset-policy.js";
 
 const Text = (maxLength = 2_000) => Type.String({ minLength: 1, maxLength });
+/** Same shape as `schemas.ts`'s node Id: these become SVG element ids and edge endpoints. */
+const Id = Type.String({ minLength: 1, maxLength: 128, pattern: "^[A-Za-z][A-Za-z0-9_-]*$" });
 const Href = Type.String({
   minLength: 1,
   maxLength: 2_048,
@@ -16,7 +20,50 @@ const Href = Type.String({
 const Action = Type.Object({ label: Text(120), href: Href }, { additionalProperties: false });
 const Link = Type.Object({ label: Text(120), href: Href }, { additionalProperties: false });
 
-const ALL_COMPONENTS = [
+/** The authored drawing vocabulary — see drawing.ts for why each exclusion is an exclusion. */
+const DrawingToken = Type.Union(V7_DRAWING_TOKENS.map((token) => Type.Literal(token)));
+const Coord = Type.Number({ minimum: -4, maximum: 4 });
+const DrawingPoint = Type.Tuple([Coord, Coord]);
+const DrawingPaint = Type.Object({
+  fill: Type.Optional(DrawingToken),
+  stroke: Type.Optional(DrawingToken),
+  strokeWidth: Type.Optional(Type.Number({ minimum: 0, maximum: 0.5 })),
+  opacity: Type.Optional(Type.Number({ minimum: 0, maximum: 1 })),
+}, { additionalProperties: false });
+const DrawingTransform = Type.Object({
+  translate: Type.Optional(DrawingPoint),
+  rotate: Type.Optional(Type.Number({ minimum: -360, maximum: 360 })),
+  scale: Type.Optional(Type.Number({ minimum: 0.01, maximum: 8 })),
+}, { additionalProperties: false });
+const drawingBase = {
+  id: Type.Optional(Id),
+  paint: Type.Optional(DrawingPaint),
+  transform: Type.Optional(DrawingTransform),
+  jitter: Type.Optional(Type.Number({ minimum: 0, maximum: 0.25 })),
+};
+/** Arcs are absent on purpose: no flag-parsing ambiguity is allowed to reach the DOM. */
+const DrawingCommand = Type.Union([
+  Type.Object({ op: Type.Literal("M"), to: DrawingPoint }, { additionalProperties: false }),
+  Type.Object({ op: Type.Literal("L"), to: DrawingPoint }, { additionalProperties: false }),
+  Type.Object({ op: Type.Literal("Q"), control: DrawingPoint, to: DrawingPoint }, { additionalProperties: false }),
+  Type.Object({ op: Type.Literal("C"), control1: DrawingPoint, control2: DrawingPoint, to: DrawingPoint }, { additionalProperties: false }),
+  Type.Object({ op: Type.Literal("Z") }, { additionalProperties: false }),
+]);
+const DrawingShape = Type.Recursive((Self) => Type.Union([
+  Type.Object({ kind: Type.Literal("group"), children: Type.Array(Self, { minItems: 1, maxItems: 64 }), ...drawingBase }, { additionalProperties: false }),
+  Type.Object({ kind: Type.Literal("rect"), x: Coord, y: Coord, width: Coord, height: Coord, radius: Type.Optional(Type.Number({ minimum: 0, maximum: 2 })), ...drawingBase }, { additionalProperties: false }),
+  Type.Object({ kind: Type.Literal("circle"), cx: Coord, cy: Coord, r: Coord, ...drawingBase }, { additionalProperties: false }),
+  Type.Object({ kind: Type.Literal("ellipse"), cx: Coord, cy: Coord, rx: Coord, ry: Coord, ...drawingBase }, { additionalProperties: false }),
+  Type.Object({ kind: Type.Literal("line"), x1: Coord, y1: Coord, x2: Coord, y2: Coord, ...drawingBase }, { additionalProperties: false }),
+  Type.Object({ kind: Type.Literal("polyline"), points: Type.Array(DrawingPoint, { minItems: 2, maxItems: 64 }), ...drawingBase }, { additionalProperties: false }),
+  Type.Object({ kind: Type.Literal("polygon"), points: Type.Array(DrawingPoint, { minItems: 3, maxItems: 64 }), ...drawingBase }, { additionalProperties: false }),
+  Type.Object({ kind: Type.Literal("path"), commands: Type.Array(DrawingCommand, { minItems: 1, maxItems: 120 }), ...drawingBase }, { additionalProperties: false }),
+]));
+
+/** The nesting allow-list for Stack/Grid/Field child slots. Hand-maintained; the NESTING table in
+ *  capability-parity.test.ts forces every catalog component to declare its membership explicitly —
+ *  before that ratchet, Diagram was silently absent and nobody had decided it should be. */
+export const ALL_COMPONENTS = [
   "Stack",
   "Grid",
   "Field",
@@ -24,6 +71,7 @@ const ALL_COMPONENTS = [
   "Text",
   "Button",
   "Link",
+  "Icon",
   "Image",
   "Navbar",
   "Hero",
@@ -45,6 +93,7 @@ const ALL_COMPONENTS = [
   "SignalFrame",
   "DioramaStage",
   "InstrumentPanel",
+  "Plate",
 ] as const;
 
 const primitive = (
@@ -219,6 +268,29 @@ export const COMPONENT_DEFINITIONS: readonly ComponentDefinition[] = [
     story: { group: "Primitives/Actions", examples: [{ label: "Read the field report", href: "#report" }] },
   }),
   primitive({
+    name: "Icon",
+    description: "A governed vector glyph from the closed 48-name vocabulary, drawn in the register's own ink and stroke discipline.",
+    useWhen: "A compact visual mark genuinely aids scanning — a wayfinding cue beside a label, a status mark beside a reading.",
+    avoidWhen: "The icon would be the only meaning, or every sibling in a grid would carry one — matched icon rows are the template tell this catalog exists to avoid.",
+    // The union over the vendored vocabulary is the governance: an invalid name is a schema
+    // rejection at the tool boundary, never a blank box at render.
+    propsSchema: Type.Object({
+      glyph: Type.Union(V7_ICON_GLYPH_NAMES.map((name) => Type.Literal(name))),
+    }, { additionalProperties: false }),
+    defaults: {},
+    slots: {},
+    variants: [
+      { id: "inline", description: "Text-height mark riding beside adjacent copy." },
+      { id: "marker", description: "Standalone wayfinding mark at 1.75em." },
+      { id: "plate", description: "Glyph seated on a token-drawn chip: the register's surface, radius, and border speak." },
+    ],
+    defaultVariant: "inline",
+    tokenDependencies: ["color.*", "space.*", "radius.*"],
+    accessibility: ["Decorative by contract: aria-hidden, never the only carrier of meaning.", "Adjacent text names what the glyph marks."],
+    responsive: ["Sizes in em, so the glyph scales with the text it accompanies."],
+    story: { group: "Primitives/Marks", examples: [{ glyph: "map-pin" }] },
+  }),
+  primitive({
     name: "Image",
     description: "A governed informative foreground image with durable provenance, focal treatment, caption, and credit.",
     useWhen: "Photography or illustration is visitor-facing evidence rather than decorative atmosphere.",
@@ -292,6 +364,80 @@ export const COMPONENT_DEFINITIONS: readonly ComponentDefinition[] = [
     story: { group: "Patterns/Data", examples: [{ heading: "System manifest", columns: ["Item", "Status"], rows: [["Schema", "Valid"], ["Renderer", "Ready"]] }] },
   }),
   pattern({
+    name: "Diagram",
+    /**
+     * The catalog's answer to a spatial deliverable.
+     *
+     * Round 10's reviewers named four missing deliverables and two were spatial — "no floor map, no
+     * route map". Nothing in the catalog could honestly render either: SceneField is a generative
+     * field with a semantic seed, not a diagram, and binding a raster would leave the page asserting
+     * a plan it cannot show. So a brief promising a floor plan had no truthful destination, and the
+     * author's only remaining move was to describe one in prose.
+     *
+     * Geometry is authored, not generated: nodes carry normalized 0-100 coordinates and render as
+     * deterministic SVG, so the same document always yields the same drawing and every mark in it is
+     * editable text — the same commitment the rest of the engine makes about its output.
+     */
+    description: "An authored schematic — floor plans, routes, networks, and flows — drawn from normalized coordinates.",
+    useWhen: "The brief promises a spatial or relational artifact: a map, a floor plan, a route, a topology.",
+    avoidWhen: "The relationship is tabular (use DataLedger) or the geometry would have to be invented.",
+    propsSchema: Type.Object({
+      heading: Text(300),
+      kind: Type.Union([Type.Literal("floorplan"), Type.Literal("route"), Type.Literal("network"), Type.Literal("flow")]),
+      // Three is the floor for a drawing that reads as a plan rather than a label: two points are a
+      // caption with a line through it. The artifact obligation gate reads the same number.
+      nodes: Type.Array(Type.Object({
+        id: Id,
+        label: Text(120),
+        x: Type.Number({ minimum: 0, maximum: 100 }),
+        y: Type.Number({ minimum: 0, maximum: 100 }),
+      }, { additionalProperties: false }), { minItems: 3, maxItems: 24 }),
+      edges: Type.Optional(Type.Array(Type.Object({
+        from: Id,
+        to: Id,
+        label: Type.Optional(Text(80)),
+      }, { additionalProperties: false }), { maxItems: 40 })),
+      regions: Type.Optional(Type.Array(Type.Object({
+        id: Id,
+        label: Text(120),
+        x: Type.Number({ minimum: 0, maximum: 100 }),
+        y: Type.Number({ minimum: 0, maximum: 100 }),
+        w: Type.Number({ minimum: 1, maximum: 100 }),
+        h: Type.Number({ minimum: 1, maximum: 100 }),
+      }, { additionalProperties: false }), { maxItems: 12 })),
+      legend: Type.Optional(Type.Array(Type.Object({ label: Text(80), marker: Text(24) }, { additionalProperties: false }), { maxItems: 8 })),
+      caption: Type.Optional(Text(500)),
+    }, { additionalProperties: false }),
+    defaults: {},
+    slots: {},
+    variants: [
+      { id: "schematic", description: "Neutral engineering schematic; hairline strokes and plotted nodes." },
+      { id: "blueprint", description: "Drafting-table plan: inverted field, ruled grid, dimension ticks." },
+      { id: "wayfinding", description: "Transit-map clarity; heavy strokes and named interchanges." },
+      { id: "isometric", description: "Projected volumes for spatial plans read at an angle." },
+    ],
+    defaultVariant: "schematic",
+    tokenDependencies: ["color.*", "typography.*", "space.*", "grid.*"],
+    accessibility: [
+      "The SVG carries role=img and an accessible name from the heading.",
+      "An SVG <desc> names the places in reading order, because role=img hides the inner text from assistive tech.",
+    ],
+    responsive: ["Scales by viewBox; labels keep a floor size so a plan stays readable at narrow widths."],
+    story: {
+      group: "Patterns/Data",
+      examples: [{
+        heading: "Ground floor",
+        kind: "floorplan",
+        nodes: [
+          { id: "n_desk", label: "Desks 1-12", x: 20, y: 30 },
+          { id: "n_quiet", label: "Quiet room", x: 70, y: 25 },
+          { id: "n_entry", label: "Entry", x: 45, y: 85 },
+        ],
+        edges: [{ from: "n_entry", to: "n_desk" }, { from: "n_entry", to: "n_quiet" }],
+      }],
+    },
+  }),
+  pattern({
     name: "StatBand",
     description: "A concise field of truthful metrics with register-governed hierarchy.",
     useWhen: "Two to six real values strengthen the narrative.",
@@ -357,7 +503,9 @@ export const COMPONENT_DEFINITIONS: readonly ComponentDefinition[] = [
       seed: Text(80),
       interactionHint: Type.Optional(Text(180)),
       chapters: Type.Array(Type.Object({
-        label: Text(80),
+        // Optional: the label is the chapter's index and only registers whose information model is an
+        // enumeration carry one. The title is the content and stays required.
+        label: Type.Optional(Text(80)),
         title: Text(180),
       }, { additionalProperties: false }), { minItems: 2, maxItems: 5 }),
     }, { additionalProperties: false }),
@@ -602,7 +750,16 @@ export const COMPONENT_DEFINITIONS: readonly ComponentDefinition[] = [
       {
         brand: Text(120),
         homeHref: Type.Optional(Href),
-        links: Type.Array(Link, { minItems: 1, maxItems: 8 }),
+        // glyph is additive and optional (persisted documents stay valid) and drawn from the
+        // closed vocabulary — the V6 "icon spine" registers are Navbar-driven, and this is the
+        // governed vector answer to a promise the old prose notes could never render. The V6 ban
+        // is on EMOJI nav icons; a register-conditioned glyph beside a visible label is the
+        // archetype speaking.
+        links: Type.Array(Type.Object({
+          label: Text(120),
+          href: Href,
+          glyph: Type.Optional(Type.Union(V7_ICON_GLYPH_NAMES.map((name) => Type.Literal(name)))),
+        }, { additionalProperties: false }), { minItems: 1, maxItems: 8 }),
         action: Type.Optional(Action),
       },
       { additionalProperties: false },
@@ -667,7 +824,10 @@ export const COMPONENT_DEFINITIONS: readonly ComponentDefinition[] = [
         heading: Type.Optional(Text(300)),
         items: Type.Array(
           Type.Object(
-            { title: Text(200), body: Text(1_200), badge: Type.Optional(Text(80)) },
+            // glyph renders INLINE WITH the title, never icon-top: the "identical icon-top
+            // feature-card triplet" is a named template cliché in both ASA's V6 bans and
+            // Impeccable's battery, and the layout choice makes it structurally inexpressible.
+            { title: Text(200), body: Text(1_200), badge: Type.Optional(Text(80)), glyph: Type.Optional(Type.Union(V7_ICON_GLYPH_NAMES.map((name) => Type.Literal(name)))) },
             { additionalProperties: false },
           ),
           { minItems: 2, maxItems: 6 },
@@ -869,6 +1029,71 @@ export const COMPONENT_DEFINITIONS: readonly ComponentDefinition[] = [
     story: {
       group: "Patterns/Navigation",
       examples: [{ brand: "ASA", columns: [{ heading: "Product", links: [{ label: "Overview", href: "/" }] }], legal: "© ASA" }],
+    },
+  }),
+  pattern({
+    name: "Plate",
+    /**
+     * The catalog's answer to "make a picture" — Rung 3 of docs/ASA_V8_LADDER.md.
+     *
+     * Nineteen archived V5 pages made their own textures with 512 SVG filter primitives between
+     * them; a V7 author could express none of it, and the blinded human pass refused pages for
+     * "weak abstract asset" while both arms held byte-identical plates. Every visual primitive in
+     * the catalog until now BINDS a picture. This one MAKES one.
+     *
+     * Additive by construction, which is the whole design: the drawing lives in this component's
+     * props and renders inside the standard wrapper, so no existing `asa-v7-*` selector dies and
+     * the 353,840 bytes of register expression keep matching. Replacing a component's body with
+     * geometry is the substitutive form, and it is what disqualified the geometric-floor proposal.
+     *
+     * Paint can only name a governed token, which is governance and also the anti-sameness
+     * mechanism: a new component inherits no per-register CSS, so a primitive painted in literals
+     * would render identically across all 96 registers and reintroduce the sameness it exists to
+     * cure. Because 38 register scopes restate these tokens, a plate recolours per register with no
+     * rule written for it, and `seed` supplies the continuous axis a closed vocabulary cannot.
+     */
+    description: "An authored drawing — abstract plates, marks, and figures composed from governed geometry.",
+    useWhen: "The page needs a made image: a texture, an emblem, an abstract field, a constructed figure.",
+    avoidWhen: "The subject is a photograph or a generated asset (bind it), or the drawing is a schematic (use Diagram).",
+    propsSchema: Type.Object(
+      {
+        /** A drawing is content, so it owes the same account of itself an image does. */
+        alt: Text(300),
+        /** Seeds every jitter in document order. Absent means no jitter resolves at all. */
+        seed: Type.Optional(Type.Integer({ minimum: 0, maximum: 2147483647 })),
+        shapes: Type.Array(DrawingShape, { minItems: 1, maxItems: 120 }),
+      },
+      { additionalProperties: false },
+    ),
+    defaults: {},
+    slots: {},
+    variants: [
+      { id: "inset", description: "Held to the governing reading measure." },
+      { id: "panel", description: "Drawn on its own surface with governed padding." },
+      { id: "field", description: "Fills its box edge to edge as a ground." },
+    ],
+    defaultVariant: "inset",
+    // Granted by the catalog, not by a register: drawing is a capability every archetype owns, and
+    // gating it on 24 profiles opting in would hand the register the decision this returns.
+    defaultRecipe: { defaultVariant: "inset", allowedVariants: ["inset", "panel", "field"], density: "balanced", emphasis: "graphic" },
+    tokenDependencies: ["color.accent", "color.fg", "color.bg", "color.surface", "color.muted", "color.on-accent"],
+    accessibility: [
+      "Renders as role=img with the authored alt as its accessible name.",
+      "Carries no text, so it never competes with the page's own type.",
+    ],
+    responsive: [
+      "Drawn in a normalized [-1,1] field, so it scales with its box rather than reflowing.",
+      "Deterministic: the same document and seed always render the same bytes.",
+    ],
+    story: {
+      group: "Patterns/Visual",
+      examples: [
+        {
+          alt: "Three poured bars cooling on an iron field.",
+          seed: 7,
+          shapes: [{ kind: "rect", x: -0.6, y: -0.2, width: 1.2, height: 0.4, paint: { fill: "accent" } }],
+        },
+      ],
     },
   }),
 ] as const;

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v3",
+  "reviewerId": "reviewer-b",
+  "blindId": "32a7783fa2c813ce",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 5,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": [
+    "weak-hierarchy"
+  ],
+  "confidence": 5,
+  "rationale": "Reuses the fog-observatory portal scene and teal accent consistently and legibly, but on the wide viewport the 'Details' ruled-list splits each item's description below the row divider, visually detaching it from its heading and hurting scanability; the narrow layout stacks correctly.",
+  "judgedAt": "2026-07-24T21:11:03.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:00133023ccfa9ec01105a741212413b8f8a2631c8e1c26e1c236eaffa18873ce",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:scene_register",
+      "section:hero_main",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:11:03.000Z"
+  }
+}

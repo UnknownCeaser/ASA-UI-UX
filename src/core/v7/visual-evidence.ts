@@ -12,6 +12,7 @@ import { inspectV7GlyphBounds, type V7GlyphBoundsReport } from "./glyph-bounds.j
 import { inspectV7LayoutAlignment, type V7LayoutAlignmentReport } from "./layout-alignment.js";
 import { inspectV7ScrollAffordance } from "./scroll-affordance.js";
 import { inspectV7TextMeasure } from "./text-measure.js";
+import { inspectV7BackdropContrast } from "./backdrop-contrast.js";
 
 export type V7VisualViewportId = "narrow" | "medium" | "wide";
 
@@ -161,6 +162,8 @@ export interface V7RenderedDistinctivenessReport {
   acceptedCandidateIds: readonly string[];
   eliminatedCandidateIds: readonly string[];
   pendingCandidateIds: readonly string[];
+  /** Comparison foils whose reprojection could not be captured; they lose by absence. */
+  forfeitedCandidates?: readonly { candidateId: string; reason: string }[];
 }
 
 const SHA256_DIGEST = /^sha256:[a-f0-9]{64}$/;
@@ -388,6 +391,16 @@ async function assertLocalRenderSmoke(
   if (measureFinding) {
     throw new Error(`${candidate.candidateId}/${viewport.id}: ${measureFinding.kind} for ${measureFinding.owner} (${JSON.stringify(measureFinding.text)} wraps to ${measureFinding.lineCount} lines in a ${measureFinding.measureEm}em measure).`);
   }
+  // Round 10: the atrium hero shipped white copy near 2:1 over pale chrome behind a correctly
+  // rendered scrim. Scrim presence was enforced; sufficiency is only decidable from pixels.
+  const backdropContrast = await page.evaluate(inspectV7BackdropContrast, {});
+  const backdropFinding = backdropContrast.findings[0];
+  if (backdropFinding) {
+    const against = backdropFinding.kind === "surface-contrast"
+      ? `against its composed surface (${backdropFinding.scrim}), under the ${backdropFinding.minimumContrast}:1 floor — choose a surface whose ink clears the floor, or drop the mark`
+      : `against its background image over ${Math.round(backdropFinding.shortfallShare * 100)}% of its footprint, under the ${backdropFinding.minimumContrast}:1 floor with scrim "${backdropFinding.scrim}" — raise the scrim or move the copy off the image`;
+    throw new Error(`${candidate.candidateId}/${viewport.id}: ${backdropFinding.kind} for ${backdropFinding.owner} (${JSON.stringify(backdropFinding.text)} reads at ${backdropFinding.contrast}:1 ${against}).`);
+  }
   const result = await page.evaluate(({ archetypeId, evidenceNodeIds }) => {
     const visible = (element: HTMLElement): boolean => {
       const style = getComputedStyle(element);
@@ -414,14 +427,24 @@ async function assertLocalRenderSmoke(
       const values = [luminance(left), luminance(right)].sort((a, b) => b - a);
       return (values[0]! + .05) / (values[1]! + .05);
     };
-    const background = (element: HTMLElement): [number, number, number, number] | undefined => {
+    // Returns the surface AND its owner, because the failure message must print what the ratio
+    // actually used. r13's mercury refusal printed the element's own transparent backgroundColor,
+    // which sent the whole investigation hunting a missing background while the real defect was an
+    // opaque fg-colored ancestor three levels up. A gate that misreports its own measurement costs
+    // more than the defect it caught.
+    const background = (element: HTMLElement): { rgb: [number, number, number, number]; css: string; owner: string } | undefined => {
       let current: HTMLElement | null = element;
       while (current) {
-        const parsed = parseRgb(getComputedStyle(current).backgroundColor);
-        if (parsed && parsed[3] >= .95) return parsed;
+        const css = getComputedStyle(current).backgroundColor;
+        const parsed = parseRgb(css);
+        if (parsed && parsed[3] >= .95) {
+          return { rgb: parsed, css, owner: [current.tagName.toLowerCase(), ...current.classList].join(".") };
+        }
         current = current.parentElement;
       }
-      return parseRgb(getComputedStyle(document.body).backgroundColor);
+      const bodyCss = getComputedStyle(document.body).backgroundColor;
+      const parsed = parseRgb(bodyCss);
+      return parsed ? { rgb: parsed, css: bodyCss, owner: "body" } : undefined;
     };
     const criticalSelector = [
       ".asa-v7-nav-links a", ".asa-v7-editorial-folio > *", ".asa-v7-hero h1", ".asa-v7-lede",
@@ -445,10 +468,10 @@ async function assertLocalRenderSmoke(
         const style = getComputedStyle(element);
         const large = Number.parseFloat(style.fontSize) >= 24 || (Number.parseFloat(style.fontSize) >= 18 && Number(style.fontWeight) >= 700);
         const required = large ? 3 : 4.5;
-        const actual = contrastRatio(foreground, surface);
+        const actual = contrastRatio(foreground, surface.rgb);
         if (actual + .01 < required) {
           const identity = [element.tagName.toLowerCase(), ...element.classList].join(".");
-          return { error: `${identity} contrast ${actual.toFixed(2)} < ${required} (${style.color} on ${getComputedStyle(element).backgroundColor})` };
+          return { error: `${identity} contrast ${actual.toFixed(2)} < ${required} (${style.color} on ${surface.css} from ${surface.owner})` };
         }
       }
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
@@ -523,8 +546,8 @@ async function assertLocalRenderSmoke(
       const foreground = parseRgb(getComputedStyle(element).color);
       const surface = background(element);
       if (foreground && surface) {
-        const actual = contrastRatio(foreground, surface);
-        if (actual + .01 < 4.5) return { error: `navigation index contrast ${actual.toFixed(2)} < 4.5` };
+        const actual = contrastRatio(foreground, surface.rgb);
+        if (actual + .01 < 4.5) return { error: `navigation index contrast ${actual.toFixed(2)} < 4.5 (${getComputedStyle(element).color} on ${surface.css} from ${surface.owner})` };
       }
     }
     for (const heading of [...document.querySelectorAll<HTMLElement>(".asa-v7-hero h1,.asa-v7-editorialmasthead h1")].filter(visible)) {
@@ -739,12 +762,36 @@ async function assertLocalRenderSmoke(
   return { glyphBounds: glyphReport, layoutAlignment };
 }
 
+export interface V7CandidateCaptureOptions {
+  /**
+   * Permit hatched authored-fallback media in an ONLINE capture. Only for deliberate
+   * authoring-stage captures; release captures must never set this.
+   */
+  allowUnboundMedia?: boolean;
+  /**
+   * Decide what a candidate's capture failure means. The default rethrows — the historical
+   * fail-closed contract, right for packets and smokes where every candidate is a real page. The
+   * distinctiveness tournament passes a handler that forfeits comparison FOILS instead: a
+   * reprojection that cannot render cleanly loses by absence, it does not abort the authored page's
+   * run. Twenty-six standalone runs failed to complete before this distinction existed.
+   */
+  onCandidateError?: (candidateId: string, error: Error) => "forfeit" | "rethrow";
+}
+
 async function captureCandidates(
   candidates: readonly V7VisualCandidate[],
   viewports: readonly V7VisualViewport[],
   offline: boolean,
   fullEvidence = true,
+  options: V7CandidateCaptureOptions = {},
 ): Promise<readonly V7CapturedCandidate[]> {
+  // This gate once exempted offline capture, on the premise that provider-free pages could not bind
+  // media at all. The deterministic asset catalog ended that: offline packets bind lumen plates and
+  // dump-captured photography, so an offline placeholder is an authoring miss, not scaffolding. Round
+  // r5 proved the cost — a MediaSection whose caption named two photographs shipped as a hatched box
+  // and BOTH blinded reviewers failed the page. The check is DOM-only, so network mode is irrelevant
+  // to it: every capture requires bound media, with an explicit opt-out for authoring-stage captures.
+  const requireBoundMedia = options.allowUnboundMedia !== true;
   const browser = await chromium.launch();
   const context = await browser.newContext({
     deviceScaleFactor: 1,
@@ -801,6 +848,15 @@ async function captureCandidates(
             throw new Error(`${candidate.candidateId}/${viewport.id}: page error: ${pageErrors[0]}.`);
           }
           const { glyphBounds, layoutAlignment } = await assertLocalRenderSmoke(page, candidate, viewport);
+          if (requireBoundMedia) {
+            const unbound = await page.evaluate(() => {
+              const placeholder = [...document.querySelectorAll<HTMLElement>("[data-asa-media-state=authored-fallback], .asa-v7-media-fallback")]
+                .find((node) => { const box = node.getBoundingClientRect(); return box.width > 8 && box.height > 8; });
+              if (!placeholder) return null;
+              return placeholder.closest<HTMLElement>("[data-asa-node]")?.getAttribute("data-asa-node") ?? placeholder.className;
+            });
+            if (unbound) throw new Error(`${candidate.candidateId}/${viewport.id}: unbound media placeholder at release capture (${unbound}) — bind an asset or remove the section.`);
+          }
           const png = await page.screenshot({ type: "png", animations: "disabled", fullPage: false });
           const image = await loadImage(png);
           if (image.width !== viewport.width || image.height !== viewport.height || png.length < 100) {
@@ -858,6 +914,9 @@ async function captureCandidates(
             layoutAlignment,
           });
         }
+      } catch (error) {
+        if (options.onCandidateError?.(candidate.candidateId, error instanceof Error ? error : new Error(String(error))) !== "forfeit") throw error;
+        continue;
       } finally {
         await page.close();
       }
@@ -874,24 +933,27 @@ async function captureCandidates(
 export async function captureVisualCandidates(
   candidates: readonly V7VisualCandidate[],
   viewports: readonly V7VisualViewport[] = V7_VISUAL_VIEWPORTS,
+  options: V7CandidateCaptureOptions = {},
 ): Promise<readonly V7CapturedCandidate[]> {
-  return captureCandidates(candidates, viewports, false);
+  return captureCandidates(candidates, viewports, false, true, options);
 }
 
 /** Strict localhost smoke capturer: any HTTP(S) attempt fails before a screenshot can be accepted. */
 export async function captureVisualCandidatesOffline(
   candidates: readonly V7VisualCandidate[],
   viewports: readonly V7VisualViewport[] = V7_VISUAL_VIEWPORTS,
+  options: V7CandidateCaptureOptions = {},
 ): Promise<readonly V7CapturedCandidate[]> {
-  return captureCandidates(candidates, viewports, true);
+  return captureCandidates(candidates, viewports, true, true, options);
 }
 
 /** Provider-free mechanical sweep without materializing full-page and per-section review evidence. */
 export async function inspectVisualCandidatesOffline(
   candidates: readonly V7VisualCandidate[],
   viewports: readonly V7VisualViewport[] = V7_VISUAL_VIEWPORTS,
+  options: V7CandidateCaptureOptions = {},
 ): Promise<readonly V7CapturedCandidate[]> {
-  return captureCandidates(candidates, viewports, true, false);
+  return captureCandidates(candidates, viewports, true, false, options);
 }
 
 export function isV7VisualFinding(finding: unknown): finding is V7VisualFinding {
@@ -970,6 +1032,13 @@ export async function evaluateRenderedDistinctiveness(
     capture?: V7CandidateCapturer;
     judge?: V7VisualJudge;
     onCaptured?: (captured: readonly V7CapturedCandidate[]) => void | Promise<void>;
+    /**
+     * The authored candidate's id. When set, a comparison foil whose capture fails FORFEITS the
+     * tournament (it is dropped from the field and recorded) instead of aborting the run; the
+     * authored candidate itself stays fail-closed. Without it, every capture failure rethrows —
+     * the packet/smoke contract, where every candidate is a real page.
+     */
+    requiredCandidateId?: string;
   } = {},
 ): Promise<V7RenderedDistinctivenessReport> {
   if (candidates.length < 3 || candidates.length > 24) {
@@ -978,8 +1047,24 @@ export async function evaluateRenderedDistinctiveness(
   if (new Set(candidates.map((candidate) => candidate.candidateId)).size !== candidates.length) {
     throw new Error("Rendered distinctiveness candidate IDs must be unique.");
   }
-  const captured = await (options.capture ?? captureVisualCandidates)(candidates, V7_VISUAL_VIEWPORTS);
+  const forfeited: { candidateId: string; reason: string }[] = [];
+  const captured = options.capture
+    ? await options.capture(candidates, V7_VISUAL_VIEWPORTS)
+    : await captureVisualCandidates(candidates, V7_VISUAL_VIEWPORTS, options.requiredCandidateId === undefined ? {} : {
+        onCandidateError: (candidateId, error) => {
+          if (candidateId === options.requiredCandidateId) return "rethrow";
+          forfeited.push({ candidateId, reason: error.message });
+          return "forfeit";
+        },
+      });
   await options.onCaptured?.(captured);
+  if (forfeited.length > 0) {
+    const survivingIds = new Set(captured.map((candidate) => candidate.candidateId));
+    candidates = candidates.filter((candidate) => survivingIds.has(candidate.candidateId));
+    if (candidates.length < 3) {
+      throw new Error(`Distinctiveness field collapsed: ${forfeited.length} foils forfeited capture (${forfeited[0]?.reason}), fewer than 3 candidates remain.`);
+    }
+  }
   const byCandidate = captureMap(captured);
   const featureDistances = new Map<string, number>();
   const distanceFor = async (leftId: string, rightId: string, viewport: V7VisualViewportId): Promise<number> => {
@@ -1039,15 +1124,23 @@ export async function evaluateRenderedDistinctiveness(
   }
 
   if (options.judge) {
-    const batched = options.judge.batch
-      ? await options.judge.batch(judgementInputs)
+    // Tournament mode judges ONLY the authored candidate: the foils' whole contribution is the
+    // mechanical pairwise distance already computed above, and sending the full field's screenshots
+    // to a multimodal judge multiplied the request by the field size — the payload that erred at
+    // the provider on every large batch. Foils stay pending; nothing downstream gates on them.
+    const judged = options.requiredCandidateId === undefined
+      ? judgementInputs
+      : judgementInputs.filter((input) => input.candidate.candidateId === options.requiredCandidateId);
+    const batched = options.judge.batch && judged.length > 1
+      ? await options.judge.batch(judged)
       : undefined;
-    if (batched && (batched.size !== judgementInputs.length ||
-        judgementInputs.some((input) => !batched.has(input.candidate.candidateId)))) {
+    if (batched && (batched.size !== judged.length ||
+        judged.some((input) => !batched.has(input.candidate.candidateId)))) {
       throw new Error("Batched visual judge must return exactly one judgement for every candidate ID.");
     }
-    for (const [index, input] of judgementInputs.entries()) {
+    for (const input of judged) {
       const candidate = input.candidate;
+      const index = results.findIndex((item) => item.candidateId === candidate.candidateId);
       const judgement = batched?.get(candidate.candidateId) ?? await options.judge(input);
     validateJudgement(judgement, candidate);
     const evidence: VisualDistinctivenessEvidence = {
@@ -1072,7 +1165,7 @@ export async function evaluateRenderedDistinctiveness(
   const hasCompleteCaptureEvidence = results.every((candidate) => candidate.captures.every((capture) =>
     capture.fullPage && capture.evidenceNodes?.length === candidate.staticAssessment.evidenceNodeIds.length
   ));
-  const hasProvenance = !options.judge || results.every((candidate) => candidate.judgement?.provenance);
+  const hasProvenance = !options.judge || results.every((candidate) => candidate.status === "pending_judgement" || candidate.judgement?.provenance);
   return {
     schemaVersion: hasCompleteCaptureEvidence && hasProvenance ? 3 : 2,
     algorithm: "asa-structural-distance-v1",
@@ -1081,6 +1174,7 @@ export async function evaluateRenderedDistinctiveness(
     acceptedCandidateIds: results.filter((item) => item.status === "accepted").map((item) => item.candidateId),
     eliminatedCandidateIds: results.filter((item) => item.status === "eliminated").map((item) => item.candidateId),
     pendingCandidateIds: results.filter((item) => item.status === "pending_judgement").map((item) => item.candidateId),
+    ...(forfeited.length > 0 ? { forfeitedCandidates: forfeited } : {}),
   };
 }
 

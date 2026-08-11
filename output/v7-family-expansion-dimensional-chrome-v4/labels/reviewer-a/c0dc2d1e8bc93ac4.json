@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v4",
+  "reviewerId": "reviewer-a",
+  "blindId": "c0dc2d1e8bc93ac4",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Mercury-atelier's liquid-metal sphere scene and centered symmetric typography are unmistakable and consistent across the page; recomposes cleanly at all viewports with no defects.",
+  "judgedAt": "2026-07-24T21:51:30.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:5c4657071c2f69747fe675f2e832b5b2e0f507a855fb35fa4d55a86ad0a30c5f",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:gallery_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:51:30.000Z"
+  }
+}

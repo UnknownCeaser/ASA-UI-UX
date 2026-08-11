@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-b",
+  "blindId": "100cce25005ae343",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Parallax-atrium editorial edition adds a distinctive pale lavender band framing the very top and bottom of the page (an atrium/skylight motif) around the same masthead/deterministic-scene/story-index/lead-article skeleton, plus a cyan-tinted wireframe scene and a Visual-essay placeholder block in place of the ledger table. That framing band is a clear, unmistakable register cue distinguishing it from the fog-observatory ledger variant. One 2-col story grid again leaves an empty third cell but nothing clips or breaks; stacks cleanly narrow to wide.",
+  "judgedAt": "2026-07-24T19:18:14.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:4babb618418953ad2800d4d3f4d862b23030a2a1a0ed1a588a4cef5cb1b6425b",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:media_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:18:14.000Z"
+  }
+}

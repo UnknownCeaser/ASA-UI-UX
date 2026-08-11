@@ -257,6 +257,26 @@ function lensSvg(subject: string, colors: CreativePalette): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="${xml(subject)}"><rect width="1200" height="720" fill="${bg}"/>${motif}<rect x="50" y="620" width="1100" height="66" fill="${bg}" opacity=".92"/>${boundedText(label, { x: 70, y: 664, fontSize: 27, maxWidth: 1060, fill: fg })}</svg>`;
 }
 
+/**
+ * In-world nouns for capability ids. Authors quote manifest descriptions into visible captions —
+ * round 10's board read a caption paraphrasing catalog language as the system describing itself —
+ * so a description must never lead with harness vocabulary like "generate_illustration".
+ */
+const CAPABILITY_DESCRIPTION_NOUNS: Record<string, string> = {
+  generate_illustration: "Flat editorial illustration",
+  generate_ascii_art: "Typographic character-grid artwork",
+  generate_ascii_motion: "Typographic character-grid animation",
+  generate_cinemagraph: "Still scene with one living element",
+  add_lens: "Optical lens accent",
+  add_interactive_character: "Character figure",
+  add_mirror_hero: "Mirrored hero treatment",
+  add_screen_fx: "Screen-texture treatment",
+};
+
+function capabilityNoun(capability: string): string {
+  return CAPABILITY_DESCRIPTION_NOUNS[capability] ?? capability.replace(/_/g, " ");
+}
+
 function benchFallbackSvg(request: CreativeAssetRequest, subject: string, colors: CreativePalette): string {
   const [bg, fg, accent, muted] = colors;
   const label = subject.toUpperCase();
@@ -325,7 +345,7 @@ export function createLocalCreativeAssetSurface(designSystem: DesignSystem, maxA
           mimeType: "image/svg+xml",
           width: 1200,
           height: 720,
-          description: `${request.capability} for ${subject}`,
+          description: `${capabilityNoun(request.capability)} for ${subject}`,
           altRequired: true,
           semantics: creativeCapabilitySemantics(request.capability),
           lifecycle: "authored-fallback",
@@ -405,7 +425,7 @@ export function createDavinciBenchAssetSurface(
             width: animation.poster.width,
             height: animation.poster.height,
             lifecycle: animation.lifecycle,
-            description: `Poster for ${request.capability} for ${subject}`,
+            description: `Poster frame — ${capabilityNoun(request.capability)} for ${subject}`,
             altRequired: false,
             semantics: creativeCapabilitySemantics(request.capability),
             provenance: {
@@ -423,7 +443,7 @@ export function createDavinciBenchAssetSurface(
           ...(output.width ? { width: output.width } : {}),
           ...(output.height ? { height: output.height } : {}),
           lifecycle: output.lifecycle,
-          description: `${request.capability} for ${subject}`,
+          description: `${capabilityNoun(request.capability)} for ${subject}`,
           altRequired: true,
           semantics: creativeCapabilitySemantics(request.capability),
           ...(animation && posterId ? { animation: {

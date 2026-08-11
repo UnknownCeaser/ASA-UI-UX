@@ -1,0 +1,25 @@
+{
+  "blindId": "8a4f00e6807bcf4c",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["broken-or-missing-asset", "broken-layout"],
+  "confidence": 4,
+  "rationale": "This is a dark editorial magazine built on a single committed material idea: a near-black blue-grey field with headline type that carries a soft luminous bloom, hairline mono registers for eyebrows and colophons, and a full-bleed lit-sphere plate paired against a numbered chapter index. The identity is carried all the way through - masthead, contents, article heads, footer all speak the same language, and the two-column lead article with a full-measure pull quote reads as real editorial rather than a marketing spine. What costs it is the imagery: the two gallery plates are near-white silver-and-lime liquid abstracts captioned 'The RB-40, Newly Poured' and 'The Reading Room at Closing', so neither depicts what its caption claims, and the lime-green cast appears nowhere else in the navy-black palette. Composition slips in three specific places as well. It is close to shippable but not as-is. Observed defects: gallery_register at wide - both plates are silver/lime abstracts that do not depict the subjects their captions name, and their lime cast breaks the otherwise cool navy-black palette | gallery_register at wide - roughly 180px of empty band sits between the 'Two Views from the Field' heading and the top of the first plate, and the two plates are framed inconsistently (one carries a hairline border, the other does not) | stories_main at wide - card 03 spans the full 1440 measure while its dek is confined to the left ~40%, leaving the right half of the row empty | article_main at wide - column 02 terminates roughly 300px above column 01, leaving a large void in the lower right with only the floating colophon in it | nav_main at narrow - the 'Read the issue' button drops onto its own row right-aligned between the wordmark and the link row, leaving dead space to its left",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:masthead_main",
+    "section:scene_register",
+    "section:stories_main",
+    "section:gallery_register",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

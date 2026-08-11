@@ -1,0 +1,13 @@
+{
+  "blindId": "81e7bc49fc963d5a",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 2,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "'Halcyon Audio', a vintage amplifier repair bench, in orange-on-near-black with mono spec labels. The strongest thing on the page is that it behaves like a workshop rather than a brand: detail-09-wide is a genuine four-column service table (TIER / SCOPE OF WORK / LEAVES THE BENCH AS / TURNAROUND) with the turnaround values set in orange mono — '3-5 DAYS' through '8-12 WEEKS' — and detail-13-wide's 'What happens on the bench' backs each promise with specifics ('Nothing is ordered and nothing is soldered until the written report and its costed plan come back to you'). The signature move is the orange-ruled ticker strip pinned under the nav in page-wide carrying three plain terms of business, which sets the whole page's tone before the headline does. Three problems stop me sending it. First, detail-13-wide's 'Bench readings' block is a broken grid at wide: a full-bleed bordered card holds a giant '4' with roughly 85% of its width empty, and the two supporting cells ('SHORTEST BENCH TIME... 3-5 days', 'LONGEST BENCH TIME... 8-12 weeks') sit below and outside that border, hanging off the left with the rest of the row empty — they read as having fallen out of the container. detail-12-narrow shows the same three facts stacking correctly, so it is a wide-only failure. Second, detail-10-narrow squeezes the table's intro into a ~90px column, one or two words per line: 'Turnaround / is bench / time from / the day the / amplifier / arrives;'. Third, the hero's centrepiece asset in detail-07-wide is a large abstract oil-slick plate, uncaptioned, that has nothing to do with amplifiers — on a page whose whole claim is that you can see the work, the one image shows none of it, and the '4 bench tiers' stat is then repeated verbatim in Bench readings. The orange CTA band in detail-17-wide is confident and unmissable, and page-medium holds well.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 8}
+}

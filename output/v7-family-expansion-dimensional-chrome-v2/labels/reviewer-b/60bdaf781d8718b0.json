@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-b",
+  "blindId": "60bdaf781d8718b0",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Mercury-atelier register carries its centered-text convention and blue-gray wireframe scene into the Common Field editorial content, staying consistent with the technical-brand version. Of the four registers reviewed it is the least distinctive signature move (relies on centered alignment + palette rather than a structural device like the foundry ticker or atrium nesting), so it reads closer to a familiar composition. Footer copyright line centers oddly under an otherwise split wordmark/nav layout at wide, a minor cosmetic quirk, not a defect. No release-blocking issues.",
+  "judgedAt": "2026-07-24T20:28:23.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:c8eea353ace13229fd0e865863872ea796798158a205ab2d1f8994aed8d4c665",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:gallery_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T20:28:23.000Z"
+  }
+}

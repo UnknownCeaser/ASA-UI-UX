@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-a",
+  "blindId": "3353020268fdc06c",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Mercury-atelier register adapts convincingly to editorial content: bordered masthead with edition number, asymmetric current-issue headline, byline, mercury-sphere deterministic scene, gallery of field placeholders, a 2+1 story grid, and a lead-report layout with context/what-follows rows. Reads unmistakably as a governed editorial publication rather than generic SaaS marketing. No overflow or illegible text; layout recomposes cleanly across viewports.",
+  "judgedAt": "2026-07-24T20:07:01.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:c8eea353ace13229fd0e865863872ea796798158a205ab2d1f8994aed8d4c665",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:gallery_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T20:07:01.000Z"
+  }
+}

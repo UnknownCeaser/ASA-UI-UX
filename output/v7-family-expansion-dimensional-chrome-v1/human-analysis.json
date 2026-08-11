@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "analyzedAt": "2026-07-24T19:39:14.204Z",
+  "receivedReviews": 16,
+  "requiredReviews": 16,
+  "carriedForwardReviews": 0,
+  "freshReviews": 16,
+  "complete": true,
+  "missingItemIds": [],
+  "consensusMechanicalDefectItemIds": [],
+  "archetypes": [
+    {
+      "archetypeId": "dimensional-chrome",
+      "reviews": 16,
+      "releaseWorthyRate": 1,
+      "meanArchetypeFidelity": 4.125,
+      "meanSignatureLegibility": 3.9375,
+      "meanGenericity": 2.1875,
+      "meanHierarchyUsability": 4,
+      "meanResponsiveCoherence": 3.75,
+      "passed": false
+    }
+  ],
+  "passed": false
+}

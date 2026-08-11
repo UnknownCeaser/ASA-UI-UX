@@ -1,0 +1,15 @@
+{
+  "blindId": "9671ba1b0fd21183",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 3,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 5,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "This is a dark navy editorial page for Common Field, Issue 14 ('The Durability Issue'), built around a single sustained metaphor: public infrastructure as poured, cast metal. The masthead uses a swirling liquid-mercury texture behind 'Common Field — The Durability Issue'; a 'The Casting' scene panel renders soft-lit metallic spheres captioned 'The pour / The set / The show'; a dedicated 'Two plates from the casting floor' gallery displays two more mercury-surface stills with captions ('Poured mercury, lit low across the surface — the material this issue keeps returning to' and 'The same field, turned dark — proof the light rig never fully lets it go') that explicitly name and justify the material motif rather than leaving it unexplained; and the footer tagline ('Filed for readers who expect it to still be standing next season') closes the loop on the durability theme. The 'Inside Issue 14' contents section gives three genuinely distinct, concrete-sounding pieces ('The Bench That Outlasted Its Budget,' 'Who Keeps the Library Open,' and the lead article 'The Commons, Built to Outlast Their Budgets') rather than repeating one phrase, and the lead article itself delivers real, specific prose — three named sections, a strong pull quote ('The infrastructure that survives is the infrastructure someone kept showing up for'), and a closing line that ties back to the issue's thesis. Typography (a rounded grotesk for headlines/subheads, a tighter grotesk for the giant masthead type, monospace numerals and eyebrows) is held consistently from nav to footer, and the page reflows cleanly at narrow, medium and wide: the casting panel's two columns stack, the two-plate gallery goes single-column, and the TOC cards keep their number/eyebrow/title/dek grouping at every width with no overlap or truncation. The one soft spot is that the visual system stays entirely abstract (spheres, poured-metal texture) while the copy is vivid and concrete (a steel bench, a defunded park, off-the-clock librarians) — the imagery illustrates the concept of durability rather than any of the specific public spaces the writing describes, and a similar dark swirling-metal/glass hero texture recurs as a go-to move for moody editorial mastheads, so on its own the base texture is not unique to this brief. Observed defects: none — no broken layout, illegible text, missing assets, or responsive failures were found across narrow, medium, wide, or the full-page capture.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:nav_main", "section:masthead_main", "section:scene_register", "section:stories_main", "section:gallery_register", "section:article_main", "section:footer_main"]
+  }
+}

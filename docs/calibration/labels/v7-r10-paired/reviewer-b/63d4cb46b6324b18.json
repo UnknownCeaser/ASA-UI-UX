@@ -1,0 +1,13 @@
+{
+  "blindId": "63d4cb46b6324b18",
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 5,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "A distinct 'liquid mercury' identity, and the only entry in this set to commit to a centered, symmetrical layout rather than the left-aligned convention used elsewhere — hero copy, contents cards, and the masthead all center on the page axis, which reads as a deliberate, considered choice rather than a default. The mercury-sphere illustration ('Common Field, cast in mercury') and the two 'Field evidence' stills ('Surface, held' / 'Surface, in shadow') are honestly captioned as material studies of the same texture rather than pretending to be documentary photography, which is more self-aware than most entries in this set. The 'Issue contents' cards (lead article / gallery / masthead) are cleanly bordered and legible. Where this falls short of its strongest siblings is content specificity: the brief calls for 'durable public-life reports,' but the single lead article is a meta-essay about what makes a report durable ('A public record, not a private archive,' 'Built to hold, not just to publish') rather than an actual report on a public-life subject — it argues for the concept of durability without ever naming an event, institution, or claim it is reporting on, which is thinner and more abstract than comparable entries that ground their lead story in a specific investigation. Layout holds up cleanly across narrow, medium, and wide, with the centered hero text reflowing without awkward line breaks. Observed defects: none rising to a hard defect — the lead article's self-referential subject matter is a content-specificity weakness rather than a structural or visual one.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:gallery_register", "section:stories_main", "section:article_main", "section:masthead_main", "section:footer_main"] }
+}

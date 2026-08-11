@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-a",
+  "blindId": "24e5a6db142177a1",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 3,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Trace North marketing page in the fog-observatory register: teal/mint accent, subtle horizontal scanline banding behind the deterministic scene, and a 4-row system-manifest ledger consistent with the register signature seen on its editorial sibling. Clear hierarchy, workable details/CTA sections. Medium viewport has the same large blank gap between ticker/nav and hero copy seen across this family, which is odd but not breaking.",
+  "judgedAt": "2026-07-24T19:23:27.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:d49370046f103b3a6bea65a3a127c434e6872847852e7d63281508d7ce241f63",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:23:27.000Z"
+  }
+}

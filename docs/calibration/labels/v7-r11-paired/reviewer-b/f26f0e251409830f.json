@@ -1,0 +1,13 @@
+{
+  "blindId": "f26f0e251409830f",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "'Common Field, Edition One' is carried by its lead article, and it is the best-written thing in the batch. detail-13-wide sets 'Everything a town builds, it builds twice' as a left label rail — 'The first pour', 'The second payment', 'The branch that stayed open', 'What lasts is what is written down' — against a narrow body measure, with full-width pull quotes stepping out between movements ('A failure is a story. A thing that did not fail is a habit.'; 'Public life is durable to the extent that its maintenance is legible.'). That rail-plus-step is a real compositional signature, and the piece is genuinely complete rather than teased: the contents card promises 'Printed complete' and detail-13-wide delivers four full sections closing on a mono provenance line, 'Edition One of Common Field. Reported and edited by the Common Field desk.' The identity holds everywhere — hairline masthead rules in page-wide, roman numerals in the cover-plate rail (detail-07-wide), mono captions under the plates. It is also honest about its imagery: detail-11-wide labels the two mercury crops 'Plate I' and 'Plate II' and explains them as the same pour at two distances lit from opposite sides, and the contents even pre-empts the question ('Why Edition One opens on a poured metal plate rather than a photograph of a building'). What holds it back is typesetting rather than structure. The contents grid in detail-09-wide centres every title and description while leaving the eyebrow labels left-aligned, which produces orphaned centred lines — 'it was cut from', 'builds twice', and the single word 'pour' stranded on its own under 'Two plates from the same'. detail-07-wide does the same thing to the three-item rail, centring 'The water main / The branch library / The meeting room' against left-set numerals so nothing shares an edge. And detail-11-wide leaves roughly 200px of empty band between the 'Plates from the pour' title and 'Plate I'. None of that is broken, and detail-08-narrow and detail-12-narrow reflow cleanly at 390px with no collapsed text, so I would send this — after a typographic pass.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 8}
+}

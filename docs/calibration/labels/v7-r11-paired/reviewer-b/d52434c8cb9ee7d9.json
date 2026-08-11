@@ -1,0 +1,13 @@
+{
+  "blindId": "d52434c8cb9ee7d9",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 4,
+  "defects": ["broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "'Meridian Transit' is the rare page that keeps its own promise literally. The hero in page-wide says 'Here is the route map, the fare zone each station sits in, the current state of the service, and what a season on it costs' — and the page then delivers those four things, in that order. detail-09-wide is a drawn schematic with nine named stations, three lines, nested Zone A/B/C rectangles and scheduled running times on each link (14 min, 17 min, 9 min...), plus a legend naming the Northern line, Coast line and Vale spur and flagging Meridian Central as a step-free interchange. detail-11-wide is the signature move: a mono live-service board, 'LIVE SERVICE STATUS, BOARD REFRESHED 07:12', showing five real states including 'Delays UP TO 8 MIN', 'Step-free lifts, Meridian Central 4 of 5 IN SERVICE' and 'Eastgate Works Platform 2 Closed ENGINEERING' — it is honest enough to show a degraded network rather than five greens, which is what makes it read as an operator rather than a brochure. detail-13-wide then gives actual prices ($96/$960 city core through $212/$2,120 regional, plus off-peak and under-25), and detail-17-wide is upfront that its two mercury plates are 'Finish studies' of coach steel and canopy alloy rather than passing them off as photographs. The defect is in the most important asset: the route map has label collisions. In detail-09-wide '11 min' overprints the 'Zone A' label and '14 min' sits on the Zone B border; detail-08-narrow is worse, with '11 min', 'Zone A' and 'Meridian Central' stacking into each other and '16 min' running into 'Kestrel Bay'. Secondary weakness: detail-15-wide centres the body copy inside each bordered row of 'How the network is run', so three multi-line paragraphs have ragged edges on both sides and nothing scans down a column; the page leans on centring generally. page-medium and page-narrow otherwise hold, including the status board's reflow to a two-column grid.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 8}
+}

@@ -1,0 +1,13 @@
+{
+  "blindId": "9e2b5095855cce37",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 4,
+  "defects": ["copy-quality", "weak-hierarchy", "generic-composition"],
+  "confidence": 4,
+  "rationale": "'Halcyon Audio' again, in the same orange-on-black workshop dress: an orange-ruled ticker under the nav ('VINTAGE AMPLIFIER INTAKE OPEN. THREE TIERS, ONE MANIFEST.'), heavy grotesk hero in detail-07-wide, and a warm valve-glow illustration in detail-09-wide whose vertical fins and glowing bar read convincingly as a chassis under lamps. detail-13-wide's 'Three ways onto the bench' is clean and well-ruled, with mono TIER 01/02/03 labels against real scope copy. The failure is the piece the page names as its own centrepiece. detail-11-wide's 'Turnaround manifest' has a column headed 'Turnaround' that contains no turnaround: the three cells read 'Scoped and quoted before the chassis is opened.', 'Tracked bench-side against the shop's open queue.' and 'Held to the date set at booking.' The one question the reader came with — how long will my amplifier be gone — is asked in the column header and then dodged in every row, and the ticker had already promised 'THREE TIERS, ONE MANIFEST'. That block is also the weakest typography on the page: 'Turnaround manifest' is set small and grey, quieter than the body text under it. The page is thin besides — hero, one split, two three-row lists, one CTA — and the numbered-nav conceit is undercut by there being exactly one nav item, '01 THE WORKS', which the footer then links to alongside a link to itself. Assets repeat rather than inform: the hero plate and the CTA band in detail-15-wide are the same abstract liquid texture in two tints, and no amplifier appears anywhere. In that CTA band the 'Reserve directly' button is dark brown on a dark texture at the far right, far weaker than the solid orange buttons used everywhere else — the same inconsistency shows in detail-14-narrow. page-medium and page-narrow reflow without breaking.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 8}
+}

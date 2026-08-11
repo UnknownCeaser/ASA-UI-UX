@@ -44,5 +44,30 @@ export const v7ArtifactPrefix = (tenantId: string, runId: string): string =>
 export const v7MediaAsset = (tenantId: string, assetId: string): string =>
   `${base(tenantId)}/v7/media/${assetId}.json`;
 
+/** Immutable rendered bytes for one editable Workbench asset source revision. */
+export const assetRevisionArtifact = (
+  tenantId: string,
+  systemId: string,
+  assetId: string,
+  digest: string,
+  extension: string,
+): string => {
+  const segment = (value: string): string => encodeURIComponent(value);
+  const contentId = digest.replace(/^sha256:/, "");
+  return `${base(segment(tenantId))}/workbench/systems/${segment(systemId)}/assets/${segment(assetId)}/${contentId}.${extension}`;
+};
+
+/** Immutable product-level benchmark/control evidence. The `_asa` namespace is reserved for
+ * server-owned evidence and is never derived from a caller-supplied tenant. */
+export const controlStudyArtifact = (batchId: string, sourceTreeDigest: string, file: string): string => {
+  const segment = (value: string): string => encodeURIComponent(value);
+  const contentId = sourceTreeDigest.replace(/^sha256:/, "");
+  const safeFile = file.split("/").map(segment).join("/");
+  return `${base("_asa")}/control-studies/${segment(batchId)}/${contentId}/${safeFile}`;
+};
+
+export const controlStudyPrefix = (batchId: string, sourceTreeDigest: string): string =>
+  `${base("_asa")}/control-studies/${encodeURIComponent(batchId)}/${sourceTreeDigest.replace(/^sha256:/, "")}/`;
+
 /** The prefix covering everything a tenant owns (for bulk list/delete). */
 export const tenantPrefix = (tenantId: string): string => `${base(tenantId)}/`;

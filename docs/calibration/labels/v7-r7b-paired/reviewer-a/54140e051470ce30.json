@@ -1,0 +1,25 @@
+{
+  "blindId": "54140e051470ce30",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "broken-or-missing-asset", "generic-composition"],
+  "confidence": 5,
+  "rationale": "A rail-operator marketing page in a dark lit-volume idiom, with a bloomed centred headline, a lit-sphere scene register paired with a hairline index, and a feature table for routes, live status and season tickets. There is one unmissable structural fault: the hero band is only 1239px wide on a 1440px viewport, so a darker vertical strip roughly 200px wide runs down the right edge of the first screen while the nav and every following band go full bleed - and because the hero's content is centred on that narrower panel, the eyebrow and headline sit visibly left of the true page centre. Beyond that, the page leans almost entirely on centred stacks and the imagery does not serve the brief. Observed defects: hero_main at wide - the hero band terminates at x=1239 of 1440, leaving a ~200px darker vertical strip down the right edge while every adjacent section is full-bleed | hero_main at wide - hero content is centred on the 1239px panel rather than the viewport, so the 'REGIONAL RAIL, LIVE' eyebrow and headline sit about 100px left of true page centre | gallery_register at wide - the three large plates are silver/lime liquid abstracts captioned as departure boards and rail views; none depict routes, a map or a train, and the lime cast exists nowhere else in the palette | gallery_register at wide - roughly 200px of empty band separates the 'Two views of the same line' heading from the plates | cta_main at wide - small stray light squares sit at the card's top-left and bottom-right corners, reading as broken corner ornaments | features_main at wide - the label, title and description cells are each independently centred, so the column left edges are ragged against one another | full page at wide - hero, gallery title, CTA and footer are all centre-set, producing an undifferentiated centred rhythm from top to bottom",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:hero_main",
+    "section:scene_register",
+    "section:features_main",
+    "section:gallery_register",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

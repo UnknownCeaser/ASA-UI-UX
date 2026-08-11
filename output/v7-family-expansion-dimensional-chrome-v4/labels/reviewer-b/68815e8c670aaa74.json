@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v4",
+  "reviewerId": "reviewer-b",
+  "blindId": "68815e8c670aaa74",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Fog-observatory register reproduced consistently on a different content page: glowing teal ring over fog-bank lines, faint grid-paper hero background, teal-bordered ledger table, and teal CTA buttons throughout. Very legible, coherent register even though the archetype's chrome/dimensional quality reads more atmospheric than metallic here. Clean hierarchy, no overflow or clipping across viewports.",
+  "judgedAt": "2026-07-24T21:34:13.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:367d1300151882987da9edf68d5db0876502f49524c2b64bf5d429ca6a743fcc",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:scene_register",
+      "section:hero_main",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:34:13.000Z"
+  }
+}

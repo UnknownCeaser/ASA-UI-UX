@@ -1,0 +1,25 @@
+{
+  "blindId": "6aa5728ec6271125",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A cool-navy magazine issue with a rule-bracketed slug over a glowing centred masthead, a cast-light scene register carrying a three-chapter list, a 2+1 bordered contents grid, a two-plate gallery and a strong lead article. The article genuinely earns its place: real reported copy, a pull quote, a records credit and a clean two-column grid. Everything above it, though, is loose — the third contents card lays its body copy into only the left portion of a full-width card, the two gallery plates are framed differently from each other, and the page mixes centred body text with edge-aligned labels almost everywhere, so no block has a single governing alignment. The imagery is abstract mercury throughout, captioned as a bench and a reading room, so the pictures never deliver the subject the magazine is about. Observed defects: stories_main card 03 centres its body copy within roughly the left 40% of a full-width card while the title is centred across the whole card, leaving the entire right half empty, wide | gallery_register plates are mismatched — the left image fills its box edge to edge while the right image sits inset inside a visible black frame, and their bottoms do not align, wide | gallery_register captions differ in line count and treatment while the 'Studio plate' credits are left-ranged beneath centred captions, wide | both gallery plates are near-identical abstract mercury renders labelled 'The RB-40, Newly Poured' and 'The Reading Room at Closing'; neither subject is depicted | scene_register chapter list items are right-ranged, leaving ragged left edges under a full-width rule, wide | article_main section 02 column ends early, leaving a roughly 500px void in the right column, wide | footer link columns are centred while the brand block is left-ranged and its dek centred, wide",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:masthead_main",
+    "section:scene_register",
+    "section:stories_main",
+    "section:gallery_register",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

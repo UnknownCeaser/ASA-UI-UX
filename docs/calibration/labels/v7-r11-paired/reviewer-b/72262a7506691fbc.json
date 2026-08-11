@@ -1,0 +1,13 @@
+{
+  "blindId": "72262a7506691fbc",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["copy-quality"],
+  "confidence": 4,
+  "rationale": "'Night Shift, Edition 01' is the most fully realised page I have looked at so far. It knows it is a night publication and every layer carries that: the masthead band in detail-07-wide sets 'The city keeps its lights on after midnight' over a diagonal ribbed dark texture with hairline rules and a mono slug 'NIGHT SHIFT ... EDITION 01' left/right, and the accent mint is reserved for the log and the one CTA. The signature move is detail-09-wide, an 'Observation log' rendered as a real timestamped table — 23:00 Site perimeter / CREW SIGNS ON; LIGHTS CONFIRMED, through 05:50 East gate / SHIFT CLOSES; PROFILE SUBJECT CLOCKS OUT — with the note column set in mint monospace so the log reads like a document rather than a feature list, and the timestamps line up with the sections the page then delivers. It also uses genuine documentary photography rather than abstraction: detail-13-wide and detail-15-wide are real night roadwork frames, credited in mono at the right ('Pexels / Peter BK', 'Pexels / limoo') and captioned as sequence frames. detail-17-wide delivers the promised long-form profile in four numbered movements with a properly set pull quote, 'The log is the only proof anyone was here.' Two things hold it back. detail-11-wide says 'Six interviews, recorded between the first walk-through and the final signature on the log' and then lists three (The gate crew, The loading dock, The overpass deck) — a flat contradiction a client would catch on first read. And the split hero in page-wide leads with an abstract glowing ellipse, easily the weakest asset on a page that proves further down it has real photographs to lead with. Minor inconsistencies: the two photo plates are not the same width, and the meta row alignment differs between the two-up cards and the full-width third card. page-narrow and page-medium reflow cleanly, including the log and the interview list.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 9}
+}

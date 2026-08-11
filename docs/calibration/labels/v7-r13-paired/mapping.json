@@ -1,0 +1,122 @@
+[
+  {
+    "reviewerId": "reviewer-a",
+    "blindId": "839a31b5363fec81",
+    "itemId": "chrome-foundry-marketing",
+    "arm": "treatment"
+  },
+  {
+    "reviewerId": "reviewer-b",
+    "blindId": "839a31b5363fec81",
+    "itemId": "chrome-foundry-marketing",
+    "arm": "treatment"
+  },
+  {
+    "reviewerId": "reviewer-a",
+    "blindId": "37e78f77a01dd1c7",
+    "itemId": "chrome-foundry-editorial",
+    "arm": "treatment"
+  },
+  {
+    "reviewerId": "reviewer-b",
+    "blindId": "37e78f77a01dd1c7",
+    "itemId": "chrome-foundry-editorial",
+    "arm": "treatment"
+  },
+  {
+    "reviewerId": "reviewer-a",
+    "blindId": "84a8fe4417ca95e6",
+    "itemId": "parallax-atrium-marketing",
+    "arm": "control"
+  },
+  {
+    "reviewerId": "reviewer-b",
+    "blindId": "84a8fe4417ca95e6",
+    "itemId": "parallax-atrium-marketing",
+    "arm": "control"
+  },
+  {
+    "reviewerId": "reviewer-a",
+    "blindId": "a0fc93eab52508c6",
+    "itemId": "fog-observatory-editorial",
+    "arm": "treatment"
+  },
+  {
+    "reviewerId": "reviewer-b",
+    "blindId": "a0fc93eab52508c6",
+    "itemId": "fog-observatory-editorial",
+    "arm": "treatment"
+  },
+  {
+    "reviewerId": "reviewer-a",
+    "blindId": "95319b58bdc6dd8b",
+    "itemId": "parallax-atrium-editorial",
+    "arm": "treatment"
+  },
+  {
+    "reviewerId": "reviewer-b",
+    "blindId": "95319b58bdc6dd8b",
+    "itemId": "parallax-atrium-editorial",
+    "arm": "treatment"
+  },
+  {
+    "reviewerId": "reviewer-a",
+    "blindId": "1b1b7068e893be3c",
+    "itemId": "fog-observatory-editorial",
+    "arm": "control"
+  },
+  {
+    "reviewerId": "reviewer-b",
+    "blindId": "1b1b7068e893be3c",
+    "itemId": "fog-observatory-editorial",
+    "arm": "control"
+  },
+  {
+    "reviewerId": "reviewer-a",
+    "blindId": "b5d0ad3b26d02796",
+    "itemId": "parallax-atrium-editorial",
+    "arm": "control"
+  },
+  {
+    "reviewerId": "reviewer-b",
+    "blindId": "b5d0ad3b26d02796",
+    "itemId": "parallax-atrium-editorial",
+    "arm": "control"
+  },
+  {
+    "reviewerId": "reviewer-a",
+    "blindId": "56f6c3c627ff811a",
+    "itemId": "chrome-foundry-editorial",
+    "arm": "control"
+  },
+  {
+    "reviewerId": "reviewer-b",
+    "blindId": "56f6c3c627ff811a",
+    "itemId": "chrome-foundry-editorial",
+    "arm": "control"
+  },
+  {
+    "reviewerId": "reviewer-a",
+    "blindId": "53b1004ca4fb6239",
+    "itemId": "parallax-atrium-marketing",
+    "arm": "treatment"
+  },
+  {
+    "reviewerId": "reviewer-b",
+    "blindId": "53b1004ca4fb6239",
+    "itemId": "parallax-atrium-marketing",
+    "arm": "treatment"
+  },
+  {
+    "reviewerId": "reviewer-a",
+    "blindId": "4e55edd2ec0e34fa",
+    "itemId": "chrome-foundry-marketing",
+    "arm": "control"
+  },
+  {
+    "reviewerId": "reviewer-b",
+    "blindId": "4e55edd2ec0e34fa",
+    "itemId": "chrome-foundry-marketing",
+    "arm": "control"
+  }
+]

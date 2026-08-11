@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-a",
+  "blindId": "29dceda565a18d2f",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Parallax-atrium register reads clearly: cyan accent, centered atrium-like nav on wide, and a nested concentric glowing-rectangle scene that genuinely conveys layered depth (dimensional-chrome fit). Field-evidence panel uses an intentional diagonal-hatch placeholder for absent imagery, expected in this corpus. Detail cards/CTA banner are template-shaped but the scene and field-evidence panel are bespoke. No overflow or illegible text; layout recomposes cleanly narrow to wide.",
+  "judgedAt": "2026-07-24T19:58:51.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:c76ad0e38fdcf7218f1cd429932421ac543b44bee967eb020955db46afab4bad",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:media_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:58:51.000Z"
+  }
+}

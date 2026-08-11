@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-b",
+  "blindId": "0fda3f67dba9eba3",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Fog-observatory marketing page reuses the same hero/scene/ledger/details/cta/footer skeleton seen in the mercury-atelier marketing item, distinguished mainly by the teal accent token and a System-manifest ledger table in place of the gallery block. The wireframe scene and teal button read clearly but the register move is closer to a palette swap than a novel structural signature here. Stacks cleanly narrow to wide; medium viewport again shows a large empty gap above the hero copy (whitespace, not breakage). Same minor lowercase copy nit in ledger row 03.",
+  "judgedAt": "2026-07-24T19:13:57.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:d49370046f103b3a6bea65a3a127c434e6872847852e7d63281508d7ce241f63",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:13:57.000Z"
+  }
+}

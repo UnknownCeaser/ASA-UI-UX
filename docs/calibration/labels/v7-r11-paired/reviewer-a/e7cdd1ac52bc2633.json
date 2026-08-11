@@ -1,0 +1,13 @@
+{
+  "blindId": "e7cdd1ac52bc2633",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "copy-quality", "generic-composition"],
+  "confidence": 4,
+  "rationale": "\"Common Hours\" again - black, amber accent, orange-keylined ticker, mono masthead rules - and the shell is handsome: page-wide.png opens with \"What the Library Poured This Year\" over a black liquid-metal field with a clean bracketed masthead line, and detail-15-wide.png's four-cell investigation with the display pull quote \"What leaves the building comes back - until, in one branch, it stopped.\" is well set. The problem is that the page is an index for an issue that is not here. The ticker promises \"A YEAR OF LENDING, CAST INTO A LEDGER\" and detail-13-wide.png calls piece 02 \"A lending-data study of one year of borrowing\", but the ledger itself, detail-11-wide.png, contains no data whatsoever: four rows reading \"Q1 Return lines lengthen after the holidays; audiobooks lead the queue.\", \"Q2 Study-room bookings climb as exam season opens the reading rooms.\", and so on - no counts, no shares, no comparisons. The three named pieces (\"Reading Rooms, Kept Open\", \"A Year on the Circulation Desk\", \"The Six PM That Never Came Back\") exist only as titles with one-line decks, and the sole body text on the page is four paragraphs describing what those pieces will do rather than doing it (\"Public-library essays open the edition: short, first-person accounts of...\"). Layout defect at wide: that ledger table renders in a clamped ~672px orange-bordered box which, in detail-01-wide.png, floats left of centre with dead space either side and aligns to no other section's margin - every neighbouring section starts flush at the page gutter. Other roughness: in detail-13-wide.png the run-sheet grid mixes border treatments, with the top two cells sharing a divider and no outer box while cell 03 gets a full outline and sits about 60 per cent empty; in detail-15-wide.png the left column empties out under \"The essays\" while the right column runs a pull quote, leaving the row visibly lopsided; the \"cover plate\" in detail-09-wide.png is the same abstract orange bars-and-circles render this batch reuses across unrelated brands. Narrow behaves - detail-10/12/14-narrow.png all reflow cleanly - though the footer link arrow in detail-16-narrow.png detaches from its two-line label.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 11}
+}

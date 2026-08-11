@@ -1,0 +1,15 @@
+{
+  "blindId": "5e278a58b38cbd43",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 5,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Same amber-on-black 'lit workshop bench' identity as its sibling, and equally content-complete: the 'Turnaround manifest' table (section_ledger_register_narrow) has real Tier/Turnaround rows (Diagnostic: 'Scoped and quoted before the chassis is opened'; Full restoration: 'Tracked bench-side against the shop's open queue'; Concierge rebuild: 'Held to the date set at booking'), and 'Three ways onto the bench' (section_features_main_wide) fills in genuinely specific scope copy per tier ('A full read of the chassis, tubes, capacitors, transformer, and wiring, with a written scope before anything is touched'). Hero, ticker bar, and CTA band all reflow correctly from viewport_wide to viewport_narrow with no clipping or overlap, and the amber vertical-bar/chassis graphic in the scene register and the liquid-metal photography stay visually consistent with the sibling variant's material language. The one soft spot is information architecture: the entire top nav and footer 'THE WORKS' column reduce to a single link labelled '01 THE WORKS' (section_nav_main_wide, section_footer_main_narrow) — a lone item carrying a '01' index implies a longer list that never arrives, which reads as slightly unfinished next to the richer three-item numbered nav used elsewhere in this design family, though it does not break navigation since 'Reserve directly' remains a clear, prominent second action throughout.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:ledger_register_narrow", "section:nav_main_narrow", "section:nav_main_wide", "section:footer_main_narrow", "section:features_main_wide"]
+  }
+}

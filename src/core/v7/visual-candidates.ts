@@ -186,7 +186,9 @@ function ensureGenerationProjectionSupplements(document: PageDocument): void {
       component: "Ticker",
       componentVersion: 1,
       variant: document.style.axes.motion === "expressive" ? "marquee" : "status",
-      props: { label: "Current status", items: [document.title, "Governed projection", "System online"] },
+      // Not document.title: the hero h1 is the product, and a strip that re-runs it trips the
+      // display-copy duplicate gate (the same defect the seeded Ticker had).
+      props: { label: "Current status", items: ["Sections indexed", "Governed projection", "System online"] },
     });
   }
   const intent = createDefaultArtistryIntent(document.identity.archetypeId, document.nodes, document.style.registerId);
@@ -235,33 +237,42 @@ export function prepareV7VisualCandidateSet(
   if (!getArchetypeProfile(currentArchetypeId)) {
     throw new Error(`No governed v7 profile exists for current archetype ${currentArchetypeId}.`);
   }
-  const candidates = ARCHETYPE_PROFILES.map((profile): PreparedV7VisualCandidate => {
+  const candidates = ARCHETYPE_PROFILES.flatMap((profile): PreparedV7VisualCandidate[] => {
     const isCurrent = profile.archetypeId === currentArchetypeId;
-    const candidateDocument = isCurrent ? structuredClone(document) : projectDocument(document, profile.archetypeId);
-    ensureGenerationProjectionSupplements(candidateDocument);
-    const archetype = getArchetype(profile.archetypeId);
-    if (!archetype) throw new Error(`Archetype library is missing ${profile.archetypeId}.`);
-    const designSystem = isCurrent
-      ? currentDesignSystem
-      : resolveDesignSystem(archetype, {
-          id: candidateDocument.identity.designSystemId,
-          prompt,
-        });
-    const compiled = compilePageDocument(candidateDocument);
-    if (!compiled.ok || !compiled.page) {
-      throw new Error(`Unable to compile ${profile.archetypeId} visual projection: ${compiled.diagnostics.map((item) => item.message).join("; ")}`);
+    try {
+      const candidateDocument = isCurrent ? structuredClone(document) : projectDocument(document, profile.archetypeId);
+      ensureGenerationProjectionSupplements(candidateDocument);
+      const archetype = getArchetype(profile.archetypeId);
+      if (!archetype) throw new Error(`Archetype library is missing ${profile.archetypeId}.`);
+      const designSystem = isCurrent
+        ? currentDesignSystem
+        : resolveDesignSystem(archetype, {
+            id: candidateDocument.identity.designSystemId,
+            prompt,
+          });
+      const compiled = compilePageDocument(candidateDocument);
+      if (!compiled.ok || !compiled.page) {
+        throw new Error(`Unable to compile ${profile.archetypeId} visual projection: ${compiled.diagnostics.map((item) => item.message).join("; ")}`);
+      }
+      const rendered = renderCompiledPage(compiled.page, designSystem, assets);
+      return [{
+        candidateId: `candidate_${safeId(document.id)}_${safeId(profile.archetypeId)}`,
+        archetypeId: profile.archetypeId,
+        registerId: candidateDocument.style.registerId,
+        html: rendered.html,
+        staticAssessment: compiled.page.distinctiveness,
+        verifierRubric: profile.registers.find((register) => register.id === candidateDocument.style.registerId)?.verifierRubric ?? profile.verifierRubric,
+        document: candidateDocument,
+        designSystem,
+      }];
+    } catch (error) {
+      // A comparison FOIL that cannot even be projected or compiled forfeits: it loses the
+      // tournament by absence. Only the authored page itself is load-bearing — its failure is the
+      // run's failure, so it keeps throwing. Before this distinction, one unprojectable family
+      // out of twenty-four aborted every standalone run it was merely a foil in.
+      if (isCurrent) throw error;
+      return [];
     }
-    const rendered = renderCompiledPage(compiled.page, designSystem, assets);
-    return {
-      candidateId: `candidate_${safeId(document.id)}_${safeId(profile.archetypeId)}`,
-      archetypeId: profile.archetypeId,
-      registerId: candidateDocument.style.registerId,
-      html: rendered.html,
-      staticAssessment: compiled.page.distinctiveness,
-      verifierRubric: profile.registers.find((register) => register.id === candidateDocument.style.registerId)?.verifierRubric ?? profile.verifierRubric,
-      document: candidateDocument,
-      designSystem,
-    };
   });
   const current = candidates.find((candidate) => candidate.archetypeId === currentArchetypeId);
   if (!current) throw new Error(`Current archetype ${currentArchetypeId} is not in the visual candidate set.`);

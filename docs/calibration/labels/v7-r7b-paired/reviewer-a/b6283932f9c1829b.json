@@ -1,0 +1,25 @@
+{
+  "blindId": "b6283932f9c1829b",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": ["broken-or-missing-asset", "broken-layout", "weak-hierarchy"],
+  "confidence": 4,
+  "rationale": "The page presents a desk-booking product through a cold near-black 'deck' idiom - faint horizon rules, a glowing vertical ellipse, monospace microlabels, a mint accent - and its three-column feature ledger is tight and scannable. The identity is only half-carried, though. At wide the decorative register block precedes the hero, so the reader meets a secondary index before the proposition. The hero figure is the page's worst element: a warm-brown stock photograph of a paper appointment diary beside a laptop, which depicts none of the floor maps or schedules the brief names, sits inside a hairline frame it does not fill, and pulls the palette in a direction nothing else on the page supports. The CTA band adds a green ribbon texture unrelated to the rest of the surface. Observed defects: hero_main at wide - the hero image is an off-brief warm-brown stock photo of a paper diary and laptop with no relation to desk booking or floor maps | hero_main at wide - the photo is pillarboxed within its hairline frame, leaving roughly 75px of black gutter inside the left and right borders | scene_register preceding hero_main at wide - the decorative register and its index sit above the proposition headline, so 'Reserve a desk with the floor in view' falls below the fold | cta_main at wide - the mint 'Reserve directly' button floats to the right at mid-height, vertically unaligned with the headline block, and its label breaks to two lines in a cramped box | ledger_register at wide - the dek is centred beneath a left-aligned 'Site log' heading | footer_main at wide - the entire right half is empty | scene_register at narrow - reduces to a tall, near-empty dark band containing only the ellipse",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:scene_register",
+    "section:hero_main",
+    "section:ledger_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

@@ -89,6 +89,7 @@ type PageRow = {
   title: string | null;
   html: string;
   doc_ref: string | null;
+  active_v7_run_id: string | null;
   created_at: Date;
 };
 type AssetRow = {
@@ -111,6 +112,7 @@ const toPage = (r: PageRow): WorkbenchPage => ({
   title: r.title,
   html: r.html,
   docRef: r.doc_ref,
+  activeV7RunId: r.active_v7_run_id ?? null,
   createdAt: r.created_at,
 });
 
@@ -223,10 +225,12 @@ export function createDbWorkbenchStore(): WorkbenchStore {
       const pool = getPool();
       const { rows } = await pool.query<PageRow>(
         `INSERT INTO workbench_pages (system_id, tenant_id, idx, title, html, doc_ref)
-         VALUES ($1, $2, $3, $4, $5, $6)
+         SELECT id, $2, $3, $4, $5, $6 FROM design_systems
+         WHERE id = $1 AND tenant_id = $2
          RETURNING *`,
         [systemId, currentTenant(), page.idx, page.title ?? null, page.html, page.docRef ?? null],
       );
+      if (!rows[0]) throw new Error(`system ${systemId} not found`);
       return toPage(rows[0]!);
     },
 
@@ -254,7 +258,8 @@ export function createDbWorkbenchStore(): WorkbenchStore {
       const pool = getPool();
       const { rows } = await pool.query<AssetRow>(
         `INSERT INTO asset_manifest (system_id, tenant_id, slot, tool, status, source, rendered_path, tokens_consumed, error)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+         SELECT id, $2, $3, $4, $5, $6, $7, $8, $9 FROM design_systems
+         WHERE id = $1 AND tenant_id = $2
          ON CONFLICT (system_id, slot) DO UPDATE SET
            tool = EXCLUDED.tool,
            status = EXCLUDED.status,
@@ -276,6 +281,7 @@ export function createDbWorkbenchStore(): WorkbenchStore {
           asset.error ?? null,
         ],
       );
+      if (!rows[0]) throw new Error(`system ${systemId} not found`);
       return toAsset(rows[0]!);
     },
   };

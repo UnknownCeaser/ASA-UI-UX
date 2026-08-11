@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v3",
+  "reviewerId": "reviewer-a",
+  "blindId": "16b16cb420fc5828",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Mercury-atelier register is the strongest chrome/dimensional expression seen: reflective mercury-sphere art scene plus a centered gallery-style typographic system reads as a bespoke atelier composition. Degrades cleanly across viewports; only a minor cosmetic headline-wrap quirk in the CTA band, not release-blocking.",
+  "judgedAt": "2026-07-24T21:10:27.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:7499c5fc3c9c14f6e14e5d5772fbb85c9b0087006b326231870d15589a578044",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:gallery_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:10:27.000Z"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v3",
+  "reviewerId": "reviewer-a",
+  "blindId": "734aca9a6116c4d2",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 4,
+  "defects": [
+    "weak-hierarchy"
+  ],
+  "confidence": 4,
+  "rationale": "Same fog/lens signature applied to the marketing register, reinforced by a subtle observatory grid texture behind the hero. At wide viewport the Details section's numbered items misalign: the description text drops to the far-left margin disconnected from its heading column, weakening (but not breaking) scanability. Text stays legible and nothing overflows or clips.",
+  "judgedAt": "2026-07-24T21:10:27.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:00133023ccfa9ec01105a741212413b8f8a2631c8e1c26e1c236eaffa18873ce",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:scene_register",
+      "section:hero_main",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:10:27.000Z"
+  }
+}

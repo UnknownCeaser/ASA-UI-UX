@@ -1,0 +1,25 @@
+{
+  "blindId": "3959f0da20d9782f",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 2,
+  "genericity": 4,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "generic-composition", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A near-black rail-operator marketing page assembled from centred bands — centred hero, centred gallery heading, centred CTA card, centred footer — with a silvered-chrome and glow surface laid over the top. The surface is consistent but the composition is a default stacked-centre template, so nothing about the arrangement is specific to a transit brand. Two things break it outright: the hero panel's background does not reach the right edge of the viewport at wide, leaving a full-height seam, and the feature table centres its titles so that the three rows a reader is meant to compare start at three different indents. On content, a rail operator's site here contains no map, no route list, no live status display and no fares — the entire picture layer is the same abstract chrome texture rendered three times. Observed defects: hero_main background panel stops at roughly x=1237 of 1440 at wide, leaving a ~200px vertical strip of darker ground down the right edge | features_main titles sit at three different indents (~x=328, ~308, ~287) with right-ranged descriptions, so both edges of the comparison table are ragged, wide | gallery_register 'Morning Line' and 'Evening Line' plates are framed inconsistently — both images sit inset inside black mattes at different insets and are near-identical abstract renders of the same texture, wide | cta_main is a ~736px centred island in a 1440 field with small filled squares clipped at its top-left and bottom-right corners reading as artefacts, wide | scene_register left illustration panel begins at x≈25 while the section's right border reaches x=1440, leaving an asymmetric strip, wide | no map, route list, timetable, status indicator or ticket price appears anywhere despite the brief, all viewports | nav at wide places the links flush left and the wordmark centred with nothing on the right, leaving the bar visually unbalanced",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:hero_main",
+    "section:scene_register",
+    "section:features_main",
+    "section:gallery_register",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

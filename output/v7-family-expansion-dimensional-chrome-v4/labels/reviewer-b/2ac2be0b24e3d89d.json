@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v4",
+  "reviewerId": "reviewer-b",
+  "blindId": "2ac2be0b24e3d89d",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Parallax-atrium register reproduced consistently on a different content page: nested layered rectangle scene, centered floating nav pill at wide viewport, cyan accent CTAs, and an offset floating 'Field evidence' card. The final CTA button wraps 'Start technical trial' onto two lines at wide width, a minor cosmetic quirk, but the box grows to fit and text stays fully legible, not clipped. Hierarchy and responsive behavior otherwise clean.",
+  "judgedAt": "2026-07-24T21:42:46.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:c76ad0e38fdcf7218f1cd429932421ac543b44bee967eb020955db46afab4bad",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:media_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:42:46.000Z"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "blindId": "548e6d34b11c5de6",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 2,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 3,
+  "defects": ["weak-hierarchy", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A near-black, mint-accented desk-booking page framed as an 'observation deck' — field notes, a site log whose status column reads LIVE / SYNCED / OPEN / DIRECT, a clean tracked-items table, and a full-bleed rippled CTA band. The conceit is consistent and the site log is a genuinely specific instrument rather than a generic feature grid, so the identity is real. The problem is ordering: the page leads with a large, almost empty atmospheric panel and a secondary heading, pushing the actual proposition and both calls to action entirely below the fold at wide and medium. A visitor's first screen therefore carries no product statement and no primary action. The hero photograph, when it does arrive, is generic desk stock that is also mis-fitted in its frame, and the floor map that the whole pitch rests on is never shown. Observed defects: the page opens with scene_register rather than the hero, so 'Reserve a desk with the floor in view' and both CTAs sit below the fold at wide and medium; the first screen carries only a secondary heading and a three-item list | scene_register left panel is roughly 960x610 at wide containing only a faint outlined ellipse and hairlines, reading as an empty or failed image region | hero photo is letterboxed inside its border at wide — the frame spans roughly x=30–1410 while the image occupies x=106–1342, leaving ~76px black bars on both sides | hero photo is a paper diary and laptop corner; no floor map, seat plan or schedule view appears anywhere on the page | features_main row 01 title wraps to two lines while its description stays on one, so the row's title and description baselines diverge, wide | ledger_register lede is centre-aligned beneath a left-aligned heading and table, wide | nav at narrow drops 'Reserve directly' onto its own right-ranged row with a large empty gap to its left",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:scene_register",
+    "section:hero_main",
+    "section:ledger_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

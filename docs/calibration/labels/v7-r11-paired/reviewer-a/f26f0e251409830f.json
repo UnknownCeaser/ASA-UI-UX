@@ -1,0 +1,13 @@
+{
+  "blindId": "f26f0e251409830f",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["broken-layout"],
+  "confidence": 4,
+  "rationale": "\"Common Field\", Edition One - the cleanest page in the batch. It promises a full lead report and actually prints one: detail-13-wide.png runs \"Everything a town builds, it builds twice\" as four sections (The first pour / The second payment / The branch that stayed open / What lasts is what is written down) of real essayistic prose with a genuine argument, punctuated by three display pull quotes set at a wider measure than the body (\"A fifty-year object maintained on a one-year appropriation.\", \"A failure is a story. A thing that did not fail is a habit.\"). That measure break is the signature move, and it pairs with a bracketed double-rule masthead in page-wide.png and a roman-numeral pass ledger (I The water main / II The branch library / III The meeting room) in detail-07-wide.png. It is also the only page here that confronts its own imagery honestly: the contents entry in detail-09-wide.png is titled \"The cover, and the surface it was cut from - Why Edition One opens on a poured metal plate rather than a photograph of a building\", and detail-11-wide.png's two plates are captioned as exactly what they are (\"Polished mercury at close range: one long highlight running the length of the pour\"). That turns an abstract asset into a stated editorial position rather than a bluff. Defects are all executional. In detail-09-wide.png the full-width Colophon card centres its heading on the card (around x=635) while centring its deck on the left half (around x=338), so the two lines are visibly centred on different axes. In detail-13-wide.png the article body sits in a roughly 575px column with the entire right third of the 1440 canvas empty, and the H1 block starts about 57px right of the body's left edge rather than sharing it. detail-11-wide.png leaves roughly 190px of dead space between the centred \"Plates from the pour\" title and the left-aligned plate headings. None of these is a data, asset or responsive failure - detail-08/10/12/14-narrow.png all reflow correctly at 390px, with the article's sidenote labels stacking above their bodies and the contents cards becoming a clean single column. I would send this with a short fix list.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 11}
+}

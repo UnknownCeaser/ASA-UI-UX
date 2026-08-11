@@ -1,0 +1,13 @@
+{
+  "blindId": "a0f68c0835416718",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 5,
+  "defects": ["copy-quality"],
+  "confidence": 4,
+  "rationale": "The same liquid-mercury identity as its counterpart, carried through the same centered, symmetrical layout, but with far more concrete content: named subjects ('The Bench That Outlasted Its Budget,' 'Who Keeps the Library Open') give the durability thesis actual evidence — a specific steel bench in a defunded park, the part-time clerks and volunteer boards holding library branches open — rather than staying purely conceptual. The lead article 'The Commons, Built to Outlast Their Budgets' still argues a thesis (durability as a design choice, not novelty) but grounds it in the named case studies from the two field reports, with a sharp pull-quote ('The infrastructure that survives is the infrastructure someone kept showing up for.'). The two 'plates from the casting floor' mercury stills are captioned with consistent, thoughtful copy matching the metal-casting conceit. Centered typography, section framing (numbered roman-numeral casting steps: pour / set / show), and footer all stay disciplined across narrow, medium, and wide. The one flaw is a numeric inconsistency: the hero declares 'Fourteen field reports on the parks, libraries, and squares' (apparently echoing 'Issue 14'), but the 'Inside Issue 14' contents section explicitly says 'three reports' and lists exactly two field reports plus one lead article — an order-of-magnitude mismatch between the headline claim and the visible content. Observed defects: copy-quality — section_hero_main at wide/narrow claims 'Fourteen field reports,' while section_stories_main's own subhead says 'three reports' and shows only two FIELD REPORT items (The Bench That Outlasted Its Budget, Who Keeps the Library Open) plus one LEAD ARTICLE — a 14-vs-3 contradiction within the same page.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:stories_main", "section:footer_main", "section:gallery_register"] }
+}

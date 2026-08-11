@@ -1,5 +1,9 @@
 import type { TSchema } from "@sinclair/typebox";
 import type { LayoutStructure } from "../design-system/types.js";
+import type { V7MarkAxis, V7NodeMarks } from "./marks.js";
+import type { V7StageBudget, V7StageGeometry } from "./stage.js";
+import type { V7Choreography, V7ChoreographyBudget } from "./choreography.js";
+import type { V7NodeComposition } from "./composition.js";
 
 export const PAGE_DOCUMENT_SCHEMA_VERSION = 3 as const;
 export const COMPONENT_DEFINITION_VERSION = 1 as const;
@@ -21,6 +25,10 @@ export type PageProps = Record<string, unknown>;
 export type AssetFit = "cover" | "contain";
 export type AssetScrim = "none" | "light" | "medium" | "strong";
 export type AssetBlendMode = "normal" | "multiply" | "screen" | "overlay" | "soft-light";
+export type AssetMask =
+  | { kind: "inset"; top: number; right: number; bottom: number; left: number }
+  | { kind: "ellipse"; cx: number; cy: number; rx: number; ry: number }
+  | { kind: "polygon"; points: Array<{ x: number; y: number }> };
 
 export interface AssetPresentation {
   fit?: AssetFit;
@@ -32,6 +40,8 @@ export interface AssetPresentation {
 
 export interface AssetBinding {
   assetId: string;
+  /** Immutable editable-source revision. Absent means the explicit legacy projection. */
+  revision?: number;
   alt?: string;
   presentation?: AssetPresentation;
 }
@@ -67,12 +77,40 @@ export interface PageNode {
   bindings?: PageNodeBindings;
   /** Spine placement. Valid only on top-level nodes — a slot child is placed by its parent. */
   placement?: V7Placement;
+  /** How the box presents itself at rest — see marks.ts. Absent means today's rendering exactly. */
+  marks?: V7NodeMarks;
+  /** Optional governed layout/layer capability. It augments this node; it never creates a second tree. */
+  composition?: V7NodeComposition;
+  /**
+   * A name this section can be linked to by, declared by the author and normalized by the engine.
+   * Authors reach for the topic (`#routes`), never the addressing handle (`#features_main`), and
+   * guessing which section they meant was measured wrong 2 times in 5 — so they declare it instead.
+   * See anchors.ts.
+   */
+  anchor?: string;
   slots?: Record<string, PageNode[]>;
 }
 
+/**
+ * The two ways a fragment ASA did not author reaches a governed page — Rung 4 of
+ * docs/ASA_V8_LADDER.md.
+ *
+ * `capabilityId` cites something already promoted into the catalog: pre-approval, and the only form
+ * that existed before. It means nothing genuinely new can be authored, only re-used, which is what
+ * made the escape hatch a ladder with a single rung nobody could reach from below.
+ *
+ * `authored` is the swizzle: the author writes the fragment and owns it. Verification moves AFTER
+ * the fact rather than before — the same fail-closed sanitizer runs, a fallback node is still
+ * mandatory, and every downstream gate reads the result exactly as it reads anything else, because
+ * checkability is a property of the artifact and never of who approved it. What changes is that a
+ * refusal now tells the AUTHOR what is wrong with their markup instead of telling them their
+ * capability was not on a list.
+ */
 export interface ArtistryEscapeHatchRef {
-  capabilityId: string;
-  capabilityVersion: number;
+  capabilityId?: string;
+  capabilityVersion?: number;
+  /** Markup and styles the author wrote. Mutually exclusive with `capabilityId`. */
+  authored?: { html: string; css: string };
   targetNodeId: string;
   fallbackNodeId: string;
   justification: string;
@@ -113,6 +151,56 @@ export interface PageStyleCommitment {
   axes: StyleAxes;
 }
 
+/**
+ * One fact the page owes its visitors, written down where a machine can hold the page to it.
+ *
+ * Round 10's boards failed pages for content the briefs promised and the pages never delivered —
+ * no dates, no artist names, no win record — and nothing upstream of the blinded reviewers could
+ * have caught it, because nothing in the document represented what the page owed. This is the
+ * anchor-resolution doctrine applied to content: WHAT a page owes stays a judgment (the author
+ * declares it, or declines it with a reason a reviewer can weigh), but once declared, payment is
+ * decidable — every `mustInclude` literal must appear in the covering node's copy.
+ */
+export interface ContentObligation {
+  id: string;
+  /** The fact in prose, e.g. "Two weeks pass between an order and the lamp shipping". */
+  fact: string;
+  /** Literal strings whose presence in the covering node makes payment checkable. */
+  mustInclude: readonly string[];
+  coverage: { nodeId: string } | { declined: string };
+  /**
+   * What kind of debt this is, and therefore what counts as paying it.
+   *
+   * `statement` (the default, and the behaviour of every obligation written before this existed) is
+   * paid by the literals appearing in the covering node's copy. That is the right bar for a fact —
+   * "two weeks from order to bench" is genuinely paid by saying so.
+   *
+   * `artifact` is for a debt the page owes as a THING: a floor map, a timetable, lending figures.
+   * Round 10 showed literals cannot carry that bar, because naming the deliverable pays them — a
+   * heading reading "Floor map" satisfies `mustInclude: ["floor map"]` with no floor map on the page.
+   * An artifact obligation additionally requires that the covering node is a component that renders
+   * evidence, and that it carries enough of a payload to be the thing rather than a label for it.
+   */
+  kind?: "statement" | "artifact";
+  /**
+   * Where an artifact's substance comes from — and therefore what a reader may believe about it.
+   *
+   * r11 exposed the gap: the payload floor demands three real-looking rows while the standing rule
+   * says "do not invent product facts", and briefs almost never supply the data they promise. The
+   * authors resolved that contradiction the only way left open — by inventing. A blinded reviewer
+   * then praised "a real route map with fares" whose every fare was fiction, and nothing in the
+   * document could have told them.
+   *
+   * `brief` claims every specific in the covering node traces to the brief, and the provenance
+   * audit holds it to that. `illustrative` is the design-comp tradition made machine-readable —
+   * FPO data, declared: the node is stamped `data-asa-provenance` in the DOM and listed in the
+   * compiled page's manifest, so tooling, reviewers, and any real client can tell scaffold from
+   * fact. Neither is enforced retroactively: documents authored before this existed compile
+   * unchanged, with a warning asking for the declaration.
+   */
+  provenance?: "brief" | "illustrative";
+}
+
 export interface PageDocument {
   schemaVersion: 3;
   id: string;
@@ -125,6 +213,12 @@ export interface PageDocument {
   direction?: "ltr" | "rtl";
   style: PageStyleCommitment;
   artistry: ArtistryIntent;
+  /** Absent on seeds and legacy documents: no obligations means no coverage checks. */
+  content?: { obligations: readonly ContentObligation[] };
+  /** Staged volumes over the spine — see stage.ts. Absent means a flat stack, as before. */
+  stage?: V7StageGeometry;
+  /** Scroll-scrubbed annotation over the geometry — see choreography.ts. Rest pose is the end state. */
+  choreography?: V7Choreography;
   nodes: PageNode[];
 }
 
@@ -136,15 +230,41 @@ export type DiagnosticCode =
   | "V7_DOCUMENT_LIMIT_EXCEEDED"
   | "V7_DOCUMENT_UNSAFE_VALUE"
   | "V7_FIELD_SPANS_INVALID"
+  | "V7_COMPOSITION_INVALID"
   | "V7_FIELD_SPAN_ILLEGIBLE"
   | "V7_FIELD_TOPOLOGY_INCOMPATIBLE"
   | "V7_DISPLAY_TEXT_INFEASIBLE"
+  | "V7_DIAGRAM_LABELS_INFEASIBLE"
+  | "V7_DRAWING_INVALID"
+  | "V7_MARK_SURFACE_OVERRIDDEN"
   | "V7_PLACEMENT_INVALID"
   | "V7_PLACEMENT_NOT_TOP_LEVEL"
   | "V7_PLACEMENT_TOPOLOGY_INCOMPATIBLE"
   | "V7_PLACEMENT_DISPLAY_TOO_NARROW"
+  | "V7_MARK_INVALID"
+  | "V7_MARK_UNSUPPORTED_COMPONENT"
+  | "V7_MARK_NOT_TOP_LEVEL"
+  | "V7_MARK_REGISTER_FORBIDS"
+  | "V7_STAGE_INVALID"
+  | "V7_STAGE_NODE_UNKNOWN"
+  | "V7_STAGE_NODE_NOT_TOP_LEVEL"
+  | "V7_STAGE_NODE_SHARED"
+  | "V7_STAGE_NOT_CONTIGUOUS"
+  | "V7_STAGE_REGISTER_FORBIDS"
+  | "V7_CHOREO_INVALID"
+  | "V7_CHOREO_TARGET_UNKNOWN"
+  | "V7_CHOREO_TRIGGER_UNKNOWN_REGION"
+  | "V7_CHOREO_PROPERTY_CONFLICT"
+  | "V7_CHOREO_OUT_OF_RANGE"
+  | "V7_CHOREO_REGISTER_FORBIDS"
   | "V7_CONTENT_ORCHESTRATION_LEAK"
   | "V7_CONTENT_HARNESS_LEAK"
+  | "V7_CONTENT_ANCHOR_UNRESOLVED"
+  | "V7_CONTENT_OBLIGATION_UNPAID"
+  | "V7_CONTENT_OBLIGATION_UNBUILT"
+  | "V7_CONTENT_PROVENANCE_UNDECLARED"
+  | "V7_CONTENT_OBLIGATION_UNKNOWN_NODE"
+  | "V7_CONTENT_OBLIGATION_INVALID"
   | "V7_CONTENT_DISPLAY_UNSAFE"
   | "V7_CONTENT_DUPLICATE_DISPLAY"
   | "V7_NODE_DUPLICATE_ID"
@@ -169,6 +289,7 @@ export type DiagnosticCode =
   | "V7_ARTISTRY_INTENT_INVALID"
   | "V7_DISTINCTIVENESS_GATE_FAILED"
   | "V7_ARTISTRY_ESCAPE_UNAPPROVED"
+  | "V7_ARTISTRY_ESCAPE_UNSAFE"
   | "V7_ARTISTRY_ESCAPE_FRAGMENT_REFUSED"
   | "V7_HARVEST_PROMOTION_REJECTED"
   | "V7_ARTIFACT_INVALID"
@@ -304,6 +425,14 @@ export interface ComponentDefinition {
   assetSlots?: Readonly<Record<string, ComponentAssetSlotDefinition>>;
   variants: readonly ComponentVariantDefinition[];
   defaultVariant: string;
+  /**
+   * A recipe the CATALOG grants, for capabilities that belong to every archetype rather than to a
+   * register's taste. Without one, a component is unreachable until each of 24 archetype profiles
+   * admits it — which would hand the register the very decision the capability exists to return to
+   * the author (docs/ASA_V8_LADDER.md). Registers may still narrow it; only the compiler's last
+   * fallback reads this.
+   */
+  defaultRecipe?: ArchetypeComponentRecipe;
   tokenDependencies: readonly string[];
   accessibility: readonly string[];
   responsive: readonly string[];
@@ -349,6 +478,42 @@ export interface ArchetypeRegisterLayout {
    *  so the register's signature asymmetry is part of its structure rather than per-register CSS.
    *  Omit it and the register keeps a flat, stacked spine — which is itself a differentiating choice. */
   sectionFields?: Readonly<Partial<Record<"marketing" | "editorial", readonly ArchetypeRegisterField[]>>>;
+  /**
+   * Whether this register indexes its lists — "01", "02" — as part of its identity.
+   *
+   * Derived from `paneTopology` for the topologies whose information model IS an enumeration (a
+   * ledger is a manifest, a broadsheet numbers its chapter turns), and set explicitly for the two
+   * registers whose signature prose commits to numbering while their topology does not imply it.
+   * Everywhere else it is off, because an index is only meaningful when the ORDER is meaningful: on
+   * an arbitrarily-ordered set of feature cells or story cards a positional number is decoration
+   * shaped like data, and it competes with the real figures the brief supplies.
+   */
+  enumerated?: boolean;
+}
+
+/**
+ * Per-register scaffold script. Voice is an archetype-level axis, so without this every register in
+ * a family reads one script ("Inside the issue" / "Lead report" / "Put X to work") — the blinded
+ * rounds scored that shared skeleton as genericity however different the registers looked. All slots
+ * are plain strings; `{product}` is substituted where a slot speaks about the subject. Unset slots
+ * fall back to the archetype voice family.
+ */
+export interface RegisterLexicon {
+  eyebrow?: string;
+  metricLabel?: string;
+  featuresHeading?: string;
+  mediaHeading?: Partial<Readonly<Record<"marketing" | "editorial", string>>>;
+  statsHeading?: Partial<Readonly<Record<"marketing" | "editorial", string>>>;
+  ctaHeadline?: string;
+  ctaBody?: string;
+  footerHeading?: string;
+  navLabels?: readonly [string, string];
+  mastheadCategory?: string;
+  storiesHeading?: string;
+  articleKicker?: string;
+  editionTagline?: string;
+  ledgerHeading?: string;
+  sceneHeading?: Partial<Readonly<Record<"marketing" | "editorial", string>>>;
 }
 
 export interface ArchetypeRegister {
@@ -368,6 +533,13 @@ export interface ArchetypeRegister {
   artistry: ArchetypeArtistryPolicy;
   verifierRubric: readonly string[];
   skillRefs: readonly string[];
+  lexicon?: RegisterLexicon;
+  /** The register's mark budget per axis — derived from its own axes, narrowable by its seed. */
+  allowedMarks: Readonly<Record<V7MarkAxis, readonly string[]>>;
+  /** The register's stage budget — derived from the topology it declared. */
+  allowedStage: V7StageBudget;
+  /** The register's motion budget — derived from the motion axis it declared. */
+  allowedChoreography: V7ChoreographyBudget;
 }
 
 export interface ArchetypeProfile {
@@ -408,7 +580,7 @@ export interface ArtistryCapabilityDefinition {
   id: string;
   version: number;
   status: "experimental" | "approved" | "retired";
-  source: "manual" | "harvest";
+  source: "manual" | "harvest" | "authored";
   compatibleArchetypeIds: readonly string[];
   compatibleRegisterIds?: readonly string[];
   allowedTargetComponents: readonly string[];
@@ -425,8 +597,10 @@ export interface ArtistryCapabilityDefinition {
  * and the required `fallbackNodeId` still carries the same information.
  */
 export interface CompiledEscapeFragment {
-  capabilityId: string;
-  capabilityVersion: number;
+  /** Absent when the author wrote the fragment themselves rather than citing a promoted capability. */
+  capabilityId?: string;
+  capabilityVersion?: number;
+  origin: "capability" | "authored";
   targetNodeId: string;
   fallbackNodeId: string;
   scope: string;
@@ -444,11 +618,24 @@ export interface DistinctivenessAssessment {
   compositionFingerprint: string;
   evidenceNodeIds: readonly string[];
   findings: readonly string[];
-  escapeHatch?: {
-    capabilityId: string;
-    capabilityVersion: number;
-    status: "approved";
+  /**
+   * What the register offered as this page kind's signature move, and what the author did with it.
+   * Absent for the page kinds a register makes no offer for. `departed` without `proved` is a gate
+   * failure; `departed` with `proved` is the page having earned a signature of its own.
+   */
+  signature?: {
+    offered: string;
+    departed: boolean;
+    proved: boolean;
   };
+  /**
+   * How this page left the system, if it did. Countable on purpose: thirteen calibration rounds
+   * counted refusals and never once counted ESCAPES, which is the number that would have shown the
+   * registers were too full long before a human pass had to say so.
+   */
+  escapeHatch?:
+    | { status: "approved"; capabilityId: string; capabilityVersion: number }
+    | { status: "authored"; digest: string };
 }
 
 export interface VisualDistinctivenessEvidence {
@@ -475,9 +662,39 @@ export interface CatalogLockfile {
   components: Readonly<Record<string, number>>;
 }
 
+/**
+ * Which groups of a node's resolved state the AUTHOR wrote, as against the register supplying them.
+ *
+ * Group granularity, after Penpot's `touched` attribute groups: per-field ownership is more
+ * bookkeeping than any gate can use, and per-node is too coarse to tell a variant choice from a
+ * mark. The distinction matters because gates divide in two — LEGALITY gates (contrast, fit,
+ * cardinality) must read the resolved document, since a visitor sees the resolution; TASTE gates
+ * (distinctiveness, sameness, slop) must read what was authored, or they end up scoring the register
+ * and returning identical verdicts for every page it produces.
+ *
+ * `"inherited"` is only ever written where the register genuinely supplies a value. Marks, placement
+ * and anchors have no register-supplied default — absent means the author declined them — so those
+ * groups read `"absent"` rather than pretending something was handed down.
+ */
+export interface CompiledNodeOrigin {
+  variant: "authored" | "inherited";
+  marks: "authored" | "absent";
+  placement: "authored" | "absent";
+  anchor: "authored" | "absent";
+  /** Omitted for legacy/absent composition so pre-capability compiled bytes remain stable. */
+  composition?: "authored";
+}
+
 export interface CompiledNode {
+  /** What the author decided here, as against what the register supplied. See CompiledNodeOrigin. */
+  origin: CompiledNodeOrigin;
   /** Resolved spine placement; absent for slot children and for `flow`. */
   placement?: V7Placement;
+  /** Resolved marks; absent when the node declared none, so the rendering is unchanged. */
+  marks?: V7NodeMarks;
+  composition?: V7NodeComposition;
+  /** Stamped when an artifact obligation declares this node's substance illustrative. */
+  provenance?: "illustrative";
   id: string;
   component: string;
   componentVersion: number;
@@ -491,6 +708,8 @@ export interface CompiledNode {
 export interface CompiledPage {
   compilerVersion: 1;
   documentId: string;
+  /** Nodes whose artifact substance is declared illustrative — the page's own FPO manifest. */
+  illustrativeNodeIds?: readonly string[];
   kind: PageKind;
   route: string;
   title: string;
@@ -506,6 +725,10 @@ export interface CompiledPage {
   distinctiveness: DistinctivenessAssessment;
   catalog: CatalogLockfile;
   nodes: readonly CompiledNode[];
+  /** Present only when the document declared a stage; the renderer emits it as node attributes. */
+  stage?: V7StageGeometry;
+  /** Every step the page will scrub, including those expanded from `scroll` marks. */
+  choreography?: V7Choreography;
   sourceMap: Readonly<Record<string, string>>;
   /** Present only when an approved capability resolved to a sanitized, renderable fragment. */
   escapeFragment?: CompiledEscapeFragment;

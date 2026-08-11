@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-b",
+  "blindId": "1f9dcfb23ad519a5",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Chrome-foundry register nails an industrial/molten-metal identity: bordered SYSTEM ONLINE ticker bar, orange wireframe scene, orange-bordered manifest table, full-bleed orange CTA block. Strongest signature legibility so far. Clean recomposition, no defects; minor lowercase inconsistency in one ledger row (start a technical trial) is cosmetic only.",
+  "judgedAt": "2026-07-24T20:03:20.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:71c6bf088b307d57e7d3a080d0ac83b851a6fbbba9d5f006d64f3df2b97e2ea4",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:ticker_register",
+      "section:hero_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T20:03:20.000Z"
+  }
+}

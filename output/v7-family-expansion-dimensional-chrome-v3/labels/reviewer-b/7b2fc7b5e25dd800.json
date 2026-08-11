@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v3",
+  "reviewerId": "reviewer-b",
+  "blindId": "7b2fc7b5e25dd800",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 3,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Liquid-chrome sphere scene delivers a vivid, unmistakable dimensional-chrome/mercury-atelier signature; surrounding hero, feature cards, CTA and footer are competent but fairly standard SaaS composition. Responsive reflow across narrow/medium/wide is clean with no clipping or illegible text.",
+  "judgedAt": "2026-07-24T21:11:03.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:7499c5fc3c9c14f6e14e5d5772fbb85c9b0087006b326231870d15589a578044",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:gallery_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:11:03.000Z"
+  }
+}

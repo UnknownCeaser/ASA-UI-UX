@@ -100,6 +100,21 @@ export type V7GenerationMode = "off" | "shadow" | "direct";
 export type V7AuthorMode = "agent" | "seed";
 export type V7DistinctivenessMode = "off" | "measure" | "gate";
 export type V7RegisterMode = "canonical" | "measure" | "active";
+/**
+ * How much of the page the ENGINE writes before the author arrives.
+ *
+ * `blueprint` (the default, and every run before this existed) seeds the register's whole
+ * `sectionBlueprint`: the author receives a complete spine and edits it. Measured over the r13c
+ * corpus, 80% of the nodes in a finished page came from that seed — and 0% of their props survived
+ * verbatim. The author rewrites every word and inherits every bone, which is exactly what "the agent
+ * just filled in a template" looks like from the outside, and it is a property of the seed rather
+ * than of the model.
+ *
+ * `brief` seeds the register's CHROME only — the first and last blueprint entries, so a register
+ * declaring `navModel: "none"` still gets what it asked for — and leaves the entire body to the
+ * author. It is the V5 condition held inside the V7 gates: compose the page, don't edit one.
+ */
+export type V7SeedMode = "blueprint" | "brief";
 
 export interface V7ShadowConfig {
   /** `direct` selects accepted v7 output; v6 is still retained as the fail-safe rollback source. */
@@ -109,9 +124,13 @@ export interface V7ShadowConfig {
   /** `measure` records browser evidence; `gate` additionally requires a passing visual judgement. */
   distinctivenessMode: V7DistinctivenessMode;
   registerMode: V7RegisterMode;
+  /** How much of the page the engine writes before the author arrives. */
+  seedMode: V7SeedMode;
   maxToolCalls: number;
   maxArtistryRepairs: number;
 }
+
+let warnedUngatedDirect = false;
 
 export function v7ShadowConfig(): V7ShadowConfig {
   const mode = oneOf("ASA_V7_MODE", ["off", "shadow", "direct"] as const, "off");
@@ -122,8 +141,17 @@ export function v7ShadowConfig(): V7ShadowConfig {
   // `measure` remains a publication blocker in publishing.ts; `active` still requires an explicit operator
   // choice and the governed rendered gate.
   const registerMode = oneOf("ASA_V7_REGISTER_MODE", ["canonical", "measure", "active"] as const, "measure");
-  if (mode === "direct" && distinctivenessMode !== "gate") {
-    throw new Error("ASA_V7_MODE=direct requires ASA_V7_DISTINCTIVENESS_MODE=gate");
+  // Default `blueprint` on purpose: this changes what the author is handed, so it is opt-in and every
+  // prior run stays reproducible.
+  const seedMode = oneOf("ASA_V7_SEED_MODE", ["blueprint", "brief"] as const, "blueprint");
+  if (mode === "direct" && distinctivenessMode !== "gate" && !warnedUngatedDirect) {
+    // Deliberately a warning, not a refusal: `measure` keeps every mechanical pixel gate (capture
+    // still fail-closes on the authored page) but skips the judge, repairs, and gate verdict —
+    // the right posture for local iteration, where a page you can open beats a verdict you cannot.
+    // Production serving should still run `gate`; the operator owns this dial. Warned once —
+    // this function runs per request and the repetition drowned the log it was meant to inform.
+    warnedUngatedDirect = true;
+    console.warn(`[asa] ASA_V7_MODE=direct with ASA_V7_DISTINCTIVENESS_MODE=${distinctivenessMode}: pages serve without the distinctiveness verdict.`);
   }
   if (mode === "direct" && designsOriginRouting() === "legacy-v6-edge") {
     throw new Error("ASA_V7_MODE=direct cannot use DESIGNS_ORIGIN_ROUTING=legacy-v6-edge; route /design-file through the API or a publication-aware edge");
@@ -138,7 +166,7 @@ export function v7ShadowConfig(): V7ShadowConfig {
   if (!Number.isInteger(parsedRepairs) || parsedRepairs < 0 || parsedRepairs > 4) {
     throw new Error(`ASA_V7_MAX_ARTISTRY_REPAIRS must be an integer from 0 to 4 — got "${rawRepairs}"`);
   }
-  return { mode, authorMode, distinctivenessMode, registerMode, maxToolCalls: parsedBudget, maxArtistryRepairs: parsedRepairs };
+  return { mode, authorMode, distinctivenessMode, registerMode, seedMode, maxToolCalls: parsedBudget, maxArtistryRepairs: parsedRepairs };
 }
 
 // ── auth + tenancy ──────────────────────────────────────────────────────────────

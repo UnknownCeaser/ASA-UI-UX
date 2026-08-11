@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v4",
+  "reviewerId": "reviewer-b",
+  "blindId": "c6caae68fb3f461f",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Unmistakable chrome/mercury sphere scene with precise mono-labeled framed cards (SEED code, numbered signals) reads as a coherent dimensional-chrome/mercury-atelier composition. Hero and gallery genuinely recompose at wider viewports rather than just reflowing. No overflow, clipping, or illegible text observed; gallery placeholders are expected absent imagery.",
+  "judgedAt": "2026-07-24T21:22:49.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:5c4657071c2f69747fe675f2e832b5b2e0f507a855fb35fa4d55a86ad0a30c5f",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:gallery_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:22:49.000Z"
+  }
+}

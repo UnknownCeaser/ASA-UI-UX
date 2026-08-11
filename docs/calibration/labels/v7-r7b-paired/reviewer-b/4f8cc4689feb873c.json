@@ -1,0 +1,26 @@
+{
+  "blindId": "4f8cc4689feb873c",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A deep-navy harbour quarterly: rule-bracketed masthead slug, a very large ranged-left display headline, a roman-numeral 'atrium' contents, two credited archival ship photographs, and a lead essay with a pull quote and a filing line. The photography is genuinely on-brief and does real work for the identity, and the essay is properly ranked. But the page never settles on a container — the navigation shrinks to a small centred cluster while the masthead runs full bleed, the archive plate is pushed flush against the right viewport edge, and the contents block is stranded in the left two-thirds with a large void beside it. The single loudest element on the page, an acid-yellow striped plate, is also the one furthest from the palette and the subject. Observed defects: nav_main collapses to a ~500px centred island at wide (wordmark, 'Issue', 'Stories' and 'Begin Reading' clustered around x=470–955 with a stub underline rule ending near x=970), leaving roughly 470px of empty bar on each side | media_register 'Opening the Archive' card runs from roughly x=481 to the viewport edge at wide with its right border flush against x=1440 and no matching left margin | stories_main 'Three Movements Through the Harbor' is confined to the left ~952px at wide, leaving roughly 490px of dead ground down the right side | container geometry wanders at wide across nav (~500px centred), masthead (full bleed), media card (flush right), stories (~952px left), gallery (~1300px) and essay (~972px centred) | masthead leaves a large empty rectangle below 'Remembers' and left of the standfirst with the byline stranded at the bottom-left, wide | media_register plate is an acid-yellow and lime fluted stripe field that clashes with the navy/cyan palette and carries no harbour meaning, all viewports | scene_register illustration is three barely-visible outlined rectangles on near-black filling two-thirds of the viewport width, wide | at medium the byline breaks into two ragged two-line columns leaving orphaned 'DESK' and '1'",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:masthead_main",
+    "section:media_register",
+    "section:scene_register",
+    "section:stories_main",
+    "section:photo_feature_gallery",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

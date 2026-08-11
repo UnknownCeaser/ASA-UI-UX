@@ -86,12 +86,19 @@ function operationCategory(operation: AuthoringOperation): V7AuthoringOperationC
     case "setArtistryIntent":
       return "style";
     case "setProps":
+    // The inventory declares what the page's copy owes; it is a content commitment like the copy itself.
+    case "setContentInventory":
       return "content";
     case "addNode":
     case "moveNode":
     case "setPlacement":
     // A variant changes how a section is composed internally, not what it says — structure, not content.
     case "setVariant":
+    // A mark changes how the box presents itself at rest — also structure, and never copy.
+    case "setMarks":
+    // Staging groups sections into a volume: the spine's own geometry.
+    case "setStage":
+    case "setComposition":
       return "structure";
     case "replaceNode":
       return "component";

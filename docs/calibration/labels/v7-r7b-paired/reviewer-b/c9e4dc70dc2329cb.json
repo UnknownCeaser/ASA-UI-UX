@@ -1,0 +1,26 @@
+{
+  "blindId": "c9e4dc70dc2329cb",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "An after-dark editorial journal that knows exactly what it is: near-black ground, a single sodium-mint accent reserved for status and action, a rule-bracketed slug over a rippled full-bleed masthead plate, an 'observation log' whose Filed column reads THIS EDITION / EDITION 02, an interviews register, and a long-form profile set in a proper reading measure with two pull quotes and a closing filing note. Crucially the documentary photo sequence is real, credited, on-brief night-work photography rather than abstract texture, which is what lets the whole night-shift identity land instead of being asserted by copy alone. The proposition, the contents and the article are all findable in one pass, and narrow and medium reflow into legible single columns without losing the slug rules or the log. The weakest moment is the opening scene register, whose left two-thirds is a very quiet field carrying only a faint outlined ellipse — atmospheric, but it does very little work for the space it takes. Nothing here rises to a shippable-blocking defect. Observed defects: scene_register left panel occupies roughly 960x600 at wide but contains only a faint outlined ellipse and hairlines, reading as near-empty ground | masthead headline's third line runs across lighter ridges of the plate, reducing mint-on-grey contrast at wide though remaining legible | ledger_register lede 'Logged for Night Shift, Edition 01.' is centre-aligned beneath a left-aligned heading and table, wide | article_main sets its section subheads centred inside an otherwise left-ranged 672px column, which reads slightly mobile-first at wide | stories_main interview title underlines cross the descenders of the link text, wide",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:scene_register",
+    "section:masthead_main",
+    "section:ledger_register",
+    "section:stories_main",
+    "section:photo_sequence_main",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "blindId": "1e2d98e5e4db11fd",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 5,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "A dark marketing site for Halcyon Audio, a vintage-amplifier repair shop, built on a black/amber palette: a swirling dark-chrome hero texture warmed with amber highlights, an orange-bordered scrolling ticker bar under the nav, and a glowing amber 'tube over amp chassis' illustration in the scene register. The content is genuinely specific to the brief rather than generic filler — the 'Service tiers and turnaround' table gives three real tiers (Standard Service, Full Restoration, Concours Restoration) each with concrete scope language ('Bias check, tube swap, filter cap inspection, safety test', 'Complete recap, transformer test, chassis reflow, alignment', 'Full rebuild to original spec with cosmetic refinish') and a turnaround column (Standard queue / Bench-scheduled / Reserved bench slot), which is exactly what the brief asked for (service tiers, turnaround times, booking). The ticker bar reinforces the same three facts ('Three service tiers, one bench.', 'Turnaround confirmed at intake.', 'Book directly — no waitlist call needed.'), and the hero, 'What happens on the bench' list, CTA, and footer all restate the same three-part structure without feeling padded, since each restatement adds new specificity (tier names, then scope detail, then a plain-language recap). It reflows correctly across all three breakpoints: the pricing table's three columns collapse to a stacked list on narrow without losing the tier/scope/turnaround pairing, the ticker bar's three clauses stack onto separate lines rather than truncating, and the hero CTAs remain full-width and tappable on narrow. Two clear CTAs ('Book a repair' / 'Compare tiers') anchor the page throughout. No broken layout, missing assets, or illegible text were observed at any viewport. The only mild reservation is that the hero's dark swirling chrome texture is a stock-feeling background treatment rather than photography of an actual amplifier or bench, but it is tinted and paired with specific enough copy and a genuinely useful pricing table that it does not read as a generic template.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:nav_main", "section:ticker_register", "section:hero_main", "section:scene_register", "section:ledger_register", "section:features_main", "section:cta_main", "section:footer_main"]
+  }
+}

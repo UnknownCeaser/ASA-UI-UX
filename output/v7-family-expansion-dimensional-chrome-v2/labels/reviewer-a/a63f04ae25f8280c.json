@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-a",
+  "blindId": "a63f04ae25f8280c",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Fog-observatory register applied to the SaaS/technical content: the deterministic scene is placed before the hero (a distinct structural choice from the sibling chrome-foundry variant), teal wireframe glow, and a faint atmospheric grid backdrop persists through hero, details, and CTA sections, giving a consistent observatory identity. System-manifest ledger reinforces the technical register. No overflow or illegible text; layout recomposes cleanly narrow to wide.",
+  "judgedAt": "2026-07-24T20:16:30.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:b09ec693858fcc5e92798f0342afa02494474d0173dc2a5f3e448c0f63d7477c",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:scene_register",
+      "section:hero_main",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T20:16:30.000Z"
+  }
+}

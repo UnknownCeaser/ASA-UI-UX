@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-b",
+  "blindId": "b50def31c86f1098",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Chrome-foundry editorial combines the ticker bar (Common Field / Edition 01 / Field Reports) with the masthead, orange wireframe scene, an orange-bordered System-manifest ledger, story index, and lead article -- the fullest, most distinctive section set of the set. Minor content nit: the ticker text duplicates the Common Field / Edition 01 line that immediately follows in the masthead rule, a small redundancy rather than a real hierarchy problem. Everything stacks cleanly narrow to wide with no clipping or illegible text.",
+  "judgedAt": "2026-07-24T19:28:16.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:b655b98c43cdc4edf264e8f7bd83555ea1927e31a8c50931e9a28c75e6c4d048",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:ticker_register",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:28:16.000Z"
+  }
+}

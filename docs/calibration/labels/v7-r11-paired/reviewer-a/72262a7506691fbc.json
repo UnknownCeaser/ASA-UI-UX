@@ -1,0 +1,13 @@
+{
+  "blindId": "72262a7506691fbc",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "\"Night Shift\", an editorial field volume about overnight work, and the only page so far whose imagery is genuinely about its subject. detail-13-wide.png and detail-15-wide.png are real documentary night photographs - a crew under a flood lamp behind hazard tape, a road crew in orange under blue site lights - each with a mono caption and a credit line (\"Pexels / Peter BK\", \"Pexels / limoo\"), which is exactly the kind of specificity the rest of this batch lacks. The identity is coherent throughout: near-black ground, one pale-mint accent used only on log values and the CTA, mono uppercase field labels, and a hairline masthead rule carrying \"NIGHT SHIFT ... EDITION 01\" over a raked ribbed texture in detail-07-wide.png. The signature move is the log itself - detail-09-wide.png is an \"Observation log\" table with real hours (23:00 Site perimeter / CREW SIGNS ON; LIGHTS CONFIRMED ... 05:50 East gate / SHIFT CLOSES) rendered in accent mono, and the profile in detail-17-wide.png pays it off with the rule-bracketed pull quote \"The log is the only proof anyone was here.\" Content delivers what the deck promises: three interviews indexed, two photographs, one four-part profile from sign-on to sign-off. The clear defect is the opening asset: detail-05-wide.png fills the left two thirds of the first screen with an almost entirely black panel containing one thin glowing ellipse over faint scanlines - it depicts nothing and reads as an unresolved placeholder under a heading about a rail yard. Smaller issues: in detail-13-wide.png the photo frame stops around x=1275 while its credit sits flush at 1440, so image and caption row do not share an edge; the interview grid in detail-11-wide.png mixes border treatments (the top two cells share a rule and a divider with no side borders, the third is a fully outlined box); detail-19-wide.png leaves two thirds of the footer empty. Responsive is the best in the batch so far - detail-08-narrow.png keeps the log readable as a three-column table at 390px, and detail-16-narrow.png reflows the profile cleanly.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 14}
+}

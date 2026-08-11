@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-b",
+  "blindId": "a2dd1192cc4e84bb",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Parallax-atrium register has a genuinely distinct scene: nested concentric glowing rectangles receding into depth (an atrium well) rather than the wireframe pyramid used elsewhere, plus an offset floating Visual essay card that reads as a parallax layer. Clean editorial hierarchy (masthead, ledger-style field, story grid, lead article), good recomposition, no defects.",
+  "judgedAt": "2026-07-24T20:11:49.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:83058d44d862504dfb408bf82e53df5cee6e0d28fb420f2d476929e72bc90a1a",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:media_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T20:11:49.000Z"
+  }
+}

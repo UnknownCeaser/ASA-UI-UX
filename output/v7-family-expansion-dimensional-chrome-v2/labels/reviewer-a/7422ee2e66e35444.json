@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-a",
+  "blindId": "7422ee2e66e35444",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "confidence": 5,
+  "defects": [],
+  "rationale": "Chrome-foundry register carries strongly into the editorial Common Field content: the orange-bordered ticker bar relabels itself Field Reports, the system-manifest table keeps its orange border, and the orange wireframe scene persists, giving a highly consistent, unmistakable register identity across both the SaaS and editorial prompt contexts (compare to sibling items). Masthead, stories grid, and lead-report layout read as a governed editorial publication. No overflow or illegible text; recomposes cleanly across viewports.",
+  "judgedAt": "2026-07-24T20:23:10.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:b655b98c43cdc4edf264e8f7bd83555ea1927e31a8c50931e9a28c75e6c4d048",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:ticker_register",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T20:23:10.000Z"
+  }
+}

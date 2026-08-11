@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-a",
+  "blindId": "31b937f237579762",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 3,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Dark technical dashboard with orange accent, industrial ticker bar, and a labeled deterministic seeded scene (3D wireframe geometry) that gives a distinctive register-specific signature. Clear hierarchy and CTA. Medium viewport has a large unexplained blank gap between the ticker and hero copy that is odd but not breaking.",
+  "judgedAt": "2026-07-24T19:01:25.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:c1ae0117b3f394f71990b7663190867a8ab6ac676ae3a9caa7ae922c745c5843",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:ticker_register",
+      "section:hero_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:01:25.000Z"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "blindId": "c9bfa4cac6f7f178",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy", "copy-quality"],
+  "confidence": 4,
+  "rationale": "A dark liquid-mercury/chrome atelier concept, identical in signature move to a sibling variant: full-bleed swirling metal texture behind glowing white display type in the hero, silver sphere renders in the scene register, and matching texture photography again in the gallery. The identity is held cleanly across viewport_narrow/medium/wide (hero headline reflows from 3 lines to a tighter stack, nav collapses to a stacked block at narrow with 'View Live Status' pinned above the two links) and typographic voice (small-caps eyebrows, bold condensed display, thin-rule label rows) is consistent throughout. Where it fails is content: the brief calls for routes, live service status, and season ticket options, but 'Two views of the network' (section_gallery_register_wide/narrow) shows only two abstract mercury-texture photographs captioned 'Routes & Status' and 'Season Tickets' — no map, no status indicator, no price. The footer's 'Routes / Live Status / Season Tickets' are bare text links with no supporting content anywhere on the page, and the CTA button reads 'Reserve a Pass' with no fare or tier ever shown. This variant is even thinner than its sibling (2 gallery panels instead of 3, no numbered feature list beyond generic Origin/Field/Threshold labels in section_scene_register_wide), so a rail traveler gets brand mood but no transit information. Observed defects: weak-hierarchy | section_gallery_register_wide — 'Routes & Status' and 'Season Tickets' panels are both unlabeled swirling-metal photographs, so the two most functionally important asks of the brief (a route view, a live status view) resolve to zero real content | copy-quality | hero_main and section_scene_register reuse 'cast in mercury / lit, reflective exhibit / polished mercury / darker cast of the same field' phrasing repeatedly without ever stating a route name, a status state, or a ticket price, reading as mood copy rather than functional marketing text.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:hero_main_narrow", "section:hero_main_wide", "section:scene_register_wide", "section:gallery_register_narrow", "section:gallery_register_wide", "section:footer_main_narrow", "section:nav_main_narrow"]
+  }
+}

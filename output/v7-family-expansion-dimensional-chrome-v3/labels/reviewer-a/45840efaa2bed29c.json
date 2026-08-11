@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v3",
+  "reviewerId": "reviewer-a",
+  "blindId": "45840efaa2bed29c",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Fog-observatory register has a distinct, unmistakable signature: horizontal fog/scan-line bands with a glowing lens oval, paired with a teal-bordered system-manifest ledger. Editorial hierarchy (masthead, stacked 'Inside the Issue' list, lead report) is clear and holds up across all viewports with no defects.",
+  "judgedAt": "2026-07-24T21:10:27.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:df66a2d1d2f640c24c31f93af1764da81c8c6df1e622bd677017964f842a0abf",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:10:27.000Z"
+  }
+}

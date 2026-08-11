@@ -1,0 +1,15 @@
+{
+  "blindId": "ee5ee147054aff48",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 3,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy", "copy-quality"],
+  "confidence": 4,
+  "rationale": "An editorial-journal page for Common Hours' library edition, built on the same dark liquid-metal hero and amber-glow 'scene' graphic used elsewhere in this design family. Structurally it is clean: a 01/02/03 nav (Essays / Lending Data / Investigation) that matches the ticker bar, the contents list, and the footer, and the design reflows without breakage from viewport_wide to viewport_narrow. The content underneath is thin relative to what the brief asks for. section_ledger_register_narrow ('Circulation manifest') is styled as a data table with 'Line / Record' columns, but the four rows only restate the page's own sections ('Public-library essays on the branches...', 'A lending-data study of one year of borrowing, branch by branch', 'The lead investigation, opened this edition') rather than containing any actual circulation record. section_article_main_narrow ('Inside the lead investigation') describes the essays, the data study, and the investigation entirely in the abstract — 'The lending-data study tracks every branch's circulation desk, week over week' — without ever stating a single number, date, branch name, book title, or finding; there is no chart, count, or data point anywhere on the page despite 'a lending-data study of one year of borrowing' being a named brief requirement. The amber vertical-bar-and-chassis graphic in section_scene_register_wide is reused verbatim from an unrelated repair-shop brief with no visual connection to a library, reinforcing that this is a reskinned template rather than content built for libraries specifically. Observed defects: weak-hierarchy | section_article_main_narrow and section_ledger_register_narrow — both are meta-descriptions of the edition's own contents rather than the essays, data, or investigation itself, so the three things the brief asks for (essays, a lending-data study, an investigation) are each only described, never delivered | copy-quality | repeated 'this edition / filed / cast in one volume' framing language across hero, scene register, and lead-investigation sections that talks about the journalism instead of presenting it.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "full-page:wide", "section:scene_register_wide", "section:ledger_register_narrow", "section:ticker_register_narrow", "section:stories_main_narrow", "section:article_main_narrow", "section:footer_main_narrow"]
+  }
+}

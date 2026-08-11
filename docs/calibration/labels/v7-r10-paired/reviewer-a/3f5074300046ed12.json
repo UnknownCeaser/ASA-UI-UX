@@ -1,0 +1,15 @@
+{
+  "blindId": "3f5074300046ed12",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy", "copy-quality"],
+  "confidence": 4,
+  "rationale": "This is a dark, industrial-elegant marketing site built around a single unmistakable move: full-bleed liquid-chrome/mercury texture photography paired with glowing white display type, repeated as hero background, gallery imagery, and decorative spheres in the scene register. The identity is genuinely held top to bottom (nav, hero, scene register, features, gallery, cta, footer all share the same navy ground plus mercury motif) and the typographic voice (bold condensed display face, small-caps eyebrow labels, numbered 01/02/03 list rows) is consistent narrow to wide. Visual craft is high: hero headline scales cleanly across viewport_narrow/medium/wide, the sphere renders in section_scene_register are well-lit, and CTA buttons keep good contrast throughout. Where it falls short is substance against the brief: a rail operator's site is asked to show routes, live service status, and season ticket options, but nowhere on the page is there an actual route map, a real status indicator, or a fare/price table. The 'Three views of the network' rows (section_features_main_narrow) and the gallery plates (section_gallery_register_wide) only redescribe the three offerings poetically over abstract mercury-texture photographs — a visitor gets zero concrete transit information. Observed defects: weak-hierarchy | section_gallery_register_wide — the two panels captioned 'Routes, in one plate' and 'Status, held in light' are both plain swirling metal-texture photographs with no map, line diagram, or status readout, so the two most functional promises of the brief (routes, live status) have no visual representation anywhere on the page | copy-quality | hero_main, section_scene_register, section_gallery_register all reuse the same 'cast in light / poured, polished mercury / lit and reflective' vocabulary with no concrete detail (no station names, no route count, no ticket price), so the copy reads as decorative mood-text rather than functional marketing copy for a transit rider.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:hero_main_narrow", "section:hero_main_wide", "section:features_main_narrow", "section:features_main_wide", "section:footer_main_narrow", "section:footer_main_wide", "section:gallery_register_narrow", "section:gallery_register_wide", "section:scene_register_narrow", "section:scene_register_wide", "section:nav_main_narrow", "section:nav_main_wide", "section:cta_main_narrow", "section:cta_main_wide"]
+  }
+}

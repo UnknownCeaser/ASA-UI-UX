@@ -1,0 +1,15 @@
+{
+  "blindId": "3e3972105b189c31",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 5,
+  "defects": ["weak-hierarchy"],
+  "confidence": 4,
+  "rationale": "This is a dark 'field notes' style editorial journal for Night Shift, built around an almost-black navy background, a glowing teal vertical-ellipse motif in the hero, and monospace ledger-style tables ('Contents, logged', 'NO. / FEATURE / FORMAT') that read like a filed report. It delivers real documentary content: two credited stock photographs of night road crews under floodlight and headlamp (photo_sequence_a/b), specific copy ('We sat with workers across three overnight trades — construction, transit, and warehouse logistics', 'The city empties out, but the work doesn't'), and a genuine three-part contents structure (interviews / photo sequence / profile) that is followed through consistently from the hero list to the ledger to the stories grid to the closing field-notes section. The teal glow accent, condensed display headline face, and monospace labels are held consistently from nav through footer. It reflows cleanly across narrow, medium and wide — the two-column hero, the four-quadrant field-notes grid, and the photo captions all restack into single-column without overlap or truncation. What holds it back from a top mark is a visual-balance lapse in the closing 'What the night shift actually looks like' section at wide: the four content blocks are meant to read as a matched grid, but quadrant 01 ('The interviews') is padded out with a large pull-quote to fill its cell while quadrant 02 ('The photo sequence') has no equivalent element and leaves a conspicuous band of empty space before the divider, so the grid reads as uneven rather than deliberately asymmetric. Observed defects: article_main at wide — quadrant 01 fills its cell with a bordered pull-quote ('\"The city empties out, but the work doesn't.\"') reaching to the divider at y≈730, while quadrant 02 ('A documentary photographer shadowed one road crew...') ends its text around y≈560 and leaves roughly 170px of unfilled dark space before the same divider, making the four-cell grid visually lopsided.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:nav_main", "section:scene_register", "section:masthead_main", "section:ledger_register", "section:photo_sequence_a", "section:photo_sequence_b", "section:stories_main", "section:article_main", "section:footer_main"]
+  }
+}

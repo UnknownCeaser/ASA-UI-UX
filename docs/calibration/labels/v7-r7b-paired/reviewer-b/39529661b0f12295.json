@@ -1,0 +1,28 @@
+{
+  "blindId": "39529661b0f12295",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "An editorial journal staged as a works log: a ticker band, a rule-bracketed slug over a full-bleed metallic masthead plate, a 'batch manifest' ledger whose status column reads Poured / Filed / In proof, a run sheet, and a properly written lead article with a standfirst, four numbered sections, a pull quote and a filing credit. That manifest-and-run-sheet framing is a real, describable signature and it is carried into structure rather than sitting on the surface. The article is the best-argued piece of the page and its two-column grid holds cleanly. What keeps it off a client deliverable is the picture layer: the brief's reading-room photo series is replaced by two near-identical abstract metal renders, both of which are also mis-fitted inside their frames, and the run sheet is set in type noticeably weaker than everything around it. Observed defects: figure_pour_field is letterboxed inside its frame at wide — the border spans roughly x=28–1410 while the image occupies x=114–1356, leaving ~85px black bars on both sides | figure_pour_plate is letterboxed more severely — frame roughly x=16–1425 with the image at x=177–1262, leaving ~160px black bars on both sides | both figures are near-identical abstract chrome renders standing in for the brief's reading-room photo series; no library imagery appears anywhere | stories_main run-sheet titles start at three different x positions (~110, ~113, ~128) because the label column widens for 'INVESTIGATION', breaking the left edge of a rule-based list, wide | stories_main heading and item titles are set in a thin light grey noticeably lower in contrast than the rest of the page, wide and medium | article_main section 04 column ends early, leaving a ~350px void in the right column beside the pull quote, wide",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:ticker_register",
+    "section:masthead_main",
+    "section:scene_register",
+    "section:ledger_register",
+    "section:figure_pour_field",
+    "section:stories_main",
+    "section:figure_pour_plate",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

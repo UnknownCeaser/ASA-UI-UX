@@ -1,0 +1,25 @@
+{
+  "blindId": "e7917063954e70d7",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 2,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 3,
+  "defects": ["weak-hierarchy", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A near-black, mint-accented desk-booking page framed as an observation deck, with field notes, a site log whose status column reads LIVE / SYNCED / OPEN / DIRECT, a clean three-row tracked-items table, and a full-bleed cable-ripple CTA band that is the boldest and best surface on the page. The site log is a genuinely specific instrument rather than a generic feature grid, so the identity is real rather than asserted. The failure is ordering: the page opens with a large, nearly empty atmospheric panel plus a secondary heading, so the actual proposition and both calls to action fall below the fold at wide and medium. When the hero does arrive its photograph is generic desk stock, mis-fitted in its frame, and the floor map the entire pitch rests on is never shown. Observed defects: the page opens with scene_register rather than the hero, so 'Reserve a desk with the floor in view' and both CTAs sit below the fold at wide and medium; the first screen carries only a secondary heading and a three-item list | scene_register left panel is roughly 960x610 at wide containing only a faint outlined ellipse and hairlines, reading as an empty image region | hero photo is letterboxed inside its border at wide — the frame spans roughly x=27–1412 while the image occupies x=105–1341, leaving ~78px black bars on both sides | hero photo is a paper diary and laptop corner; no floor map, seat plan or schedule view appears anywhere on the page | ledger_register lede 'A running record of what Foldspace keeps in view.' is centre-aligned beneath a left-aligned heading and above a left-aligned table, wide | features_main row 01 title wraps to two lines while its description stays on one, so the row's baselines diverge, wide | cta_main 'Reserve directly' button is a small two-line box marooned at the far right of the full-bleed band, vertically out of line with both the headline and the sub-copy, wide",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:scene_register",
+    "section:hero_main",
+    "section:ledger_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

@@ -1,0 +1,631 @@
+{
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "status": "passed",
+  "authority": "provider-free-register-render-smoke",
+  "scope": "review-packet",
+  "externalApiCalls": 0,
+  "documentCount": 8,
+  "captureCount": 24,
+  "archetypeCount": 1,
+  "registerCount": 4,
+  "mechanicalChecks": [
+    "glyph-bounds-v2",
+    "layout-alignment-v1",
+    "overflow",
+    "contrast",
+    "reduced-motion",
+    "whole-page-evidence"
+  ],
+  "compileReport": [
+    {
+      "id": "mercury-atelier-marketing",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "mercury-atelier",
+      "pageKind": "marketing",
+      "compositionFingerprint": "fnv1a64:c3da3cf67acde270"
+    },
+    {
+      "id": "mercury-atelier-editorial",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "mercury-atelier",
+      "pageKind": "editorial",
+      "compositionFingerprint": "fnv1a64:2c255b63cfc1d30b"
+    },
+    {
+      "id": "chrome-foundry-marketing",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "chrome-foundry",
+      "pageKind": "marketing",
+      "compositionFingerprint": "fnv1a64:d0c628d558aad8c1"
+    },
+    {
+      "id": "chrome-foundry-editorial",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "chrome-foundry",
+      "pageKind": "editorial",
+      "compositionFingerprint": "fnv1a64:9eba40560602cd6a"
+    },
+    {
+      "id": "parallax-atrium-marketing",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "parallax-atrium",
+      "pageKind": "marketing",
+      "compositionFingerprint": "fnv1a64:7acda8885ddc96c1"
+    },
+    {
+      "id": "parallax-atrium-editorial",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "parallax-atrium",
+      "pageKind": "editorial",
+      "compositionFingerprint": "fnv1a64:fa2c874c2cd57261"
+    },
+    {
+      "id": "fog-observatory-marketing",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "fog-observatory",
+      "pageKind": "marketing",
+      "compositionFingerprint": "fnv1a64:63600f35e5b8b7d3"
+    },
+    {
+      "id": "fog-observatory-editorial",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "fog-observatory",
+      "pageKind": "editorial",
+      "compositionFingerprint": "fnv1a64:8caaa954209b49bc"
+    }
+  ],
+  "captures": [
+    {
+      "candidateId": "mercury-atelier-marketing",
+      "viewport": "narrow",
+      "width": 390,
+      "height": 844,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 112,
+        "elementCount": 43,
+        "surfaceCount": 21,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "mercury-atelier-marketing",
+      "viewport": "medium",
+      "width": 768,
+      "height": 900,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 112,
+        "elementCount": 43,
+        "surfaceCount": 21,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "mercury-atelier-marketing",
+      "viewport": "wide",
+      "width": 1440,
+      "height": 1000,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 112,
+        "elementCount": 43,
+        "surfaceCount": 21,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "mercury-atelier-editorial",
+      "viewport": "narrow",
+      "width": 390,
+      "height": 844,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 187,
+        "elementCount": 55,
+        "surfaceCount": 18,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "mercury-atelier-editorial",
+      "viewport": "medium",
+      "width": 768,
+      "height": 900,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 188,
+        "elementCount": 55,
+        "surfaceCount": 18,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "mercury-atelier-editorial",
+      "viewport": "wide",
+      "width": 1440,
+      "height": 1000,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 188,
+        "elementCount": 55,
+        "surfaceCount": 18,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "chrome-foundry-marketing",
+      "viewport": "narrow",
+      "width": 390,
+      "height": 844,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 137,
+        "elementCount": 59,
+        "surfaceCount": 26,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "chrome-foundry-marketing",
+      "viewport": "medium",
+      "width": 768,
+      "height": 900,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 137,
+        "elementCount": 59,
+        "surfaceCount": 26,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "chrome-foundry-marketing",
+      "viewport": "wide",
+      "width": 1440,
+      "height": 1000,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 137,
+        "elementCount": 59,
+        "surfaceCount": 26,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "chrome-foundry-editorial",
+      "viewport": "narrow",
+      "width": 390,
+      "height": 844,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 202,
+        "elementCount": 65,
+        "surfaceCount": 19,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "chrome-foundry-editorial",
+      "viewport": "medium",
+      "width": 768,
+      "height": 900,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 203,
+        "elementCount": 65,
+        "surfaceCount": 19,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "chrome-foundry-editorial",
+      "viewport": "wide",
+      "width": 1440,
+      "height": 1000,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 203,
+        "elementCount": 65,
+        "surfaceCount": 19,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "parallax-atrium-marketing",
+      "viewport": "narrow",
+      "width": 390,
+      "height": 844,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 114,
+        "elementCount": 42,
+        "surfaceCount": 20,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "parallax-atrium-marketing",
+      "viewport": "medium",
+      "width": 768,
+      "height": 900,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 114,
+        "elementCount": 42,
+        "surfaceCount": 20,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "parallax-atrium-marketing",
+      "viewport": "wide",
+      "width": 1440,
+      "height": 1000,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 114,
+        "elementCount": 42,
+        "surfaceCount": 20,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "parallax-atrium-editorial",
+      "viewport": "narrow",
+      "width": 390,
+      "height": 844,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 188,
+        "elementCount": 54,
+        "surfaceCount": 13,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "parallax-atrium-editorial",
+      "viewport": "medium",
+      "width": 768,
+      "height": 900,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 189,
+        "elementCount": 54,
+        "surfaceCount": 13,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "parallax-atrium-editorial",
+      "viewport": "wide",
+      "width": 1440,
+      "height": 1000,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 189,
+        "elementCount": 54,
+        "surfaceCount": 13,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "fog-observatory-marketing",
+      "viewport": "narrow",
+      "width": 390,
+      "height": 844,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 130,
+        "elementCount": 56,
+        "surfaceCount": 19,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "fog-observatory-marketing",
+      "viewport": "medium",
+      "width": 768,
+      "height": 900,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 130,
+        "elementCount": 56,
+        "surfaceCount": 19,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "fog-observatory-marketing",
+      "viewport": "wide",
+      "width": 1440,
+      "height": 1000,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 130,
+        "elementCount": 56,
+        "surfaceCount": 19,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 0,
+        "overlapContainerCount": 2,
+        "sequenceCount": 0,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "fog-observatory-editorial",
+      "viewport": "narrow",
+      "width": 390,
+      "height": 844,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 196,
+        "elementCount": 62,
+        "surfaceCount": 12,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "fog-observatory-editorial",
+      "viewport": "medium",
+      "width": 768,
+      "height": 900,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 197,
+        "elementCount": 62,
+        "surfaceCount": 12,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    },
+    {
+      "candidateId": "fog-observatory-editorial",
+      "viewport": "wide",
+      "width": 1440,
+      "height": 1000,
+      "glyphBounds": {
+        "schemaVersion": 2,
+        "root": ".asa-v7-page",
+        "glyphCount": 197,
+        "elementCount": 62,
+        "surfaceCount": 12,
+        "ornamentCount": 0,
+        "findings": []
+      },
+      "layoutAlignment": {
+        "schemaVersion": 1,
+        "root": ".asa-v7-page",
+        "containerCount": 1,
+        "overlapContainerCount": 3,
+        "sequenceCount": 2,
+        "findings": []
+      }
+    }
+  ]
+}

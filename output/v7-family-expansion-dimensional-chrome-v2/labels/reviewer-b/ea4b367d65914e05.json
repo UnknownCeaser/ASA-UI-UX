@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-b",
+  "blindId": "ea4b367d65914e05",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Same distinctive parallax-atrium nested-rectangle scene and floating Field evidence card as the editorial variant, now on a cyan-accented technical Trace North brand; decorative top strip band is a consistent register signature across both branding contexts. CTA button label wraps to two lines at the section-crop width but stays fully legible and contained, no clipping. No defects.",
+  "judgedAt": "2026-07-24T20:16:44.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:c76ad0e38fdcf7218f1cd429932421ac543b44bee967eb020955db46afab4bad",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:media_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T20:16:44.000Z"
+  }
+}

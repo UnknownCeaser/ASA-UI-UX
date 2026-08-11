@@ -1,0 +1,13 @@
+{
+  "blindId": "1ecafc00e7115647",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 4,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy", "generic-composition"],
+  "confidence": 4,
+  "rationale": "Same 'survey deck' identity as its Foldspace counterpart: glowing vertical-ellipse portal over horizontal scan lines, monospace 'Observation log' table, dark navy ground with a mint-teal accent. This version is tighter on copy — the hero explicitly names the brief's terms ('Foldspace, sighted across the floor', 'A desk-booking tool with floor maps and team schedules') — and adds one genuine visual break: a light near-white 'Start your free pilot today' CTA band that inverts the palette instead of reusing the dark wave-metal texture seen elsewhere in this set. But it takes the missing-product-proof problem further than its counterpart: there is no image anywhere on the page — no hero photo, no floor-map screenshot, no schedule UI, nothing but headlines, an abstract ellipse graphic, and the observation-log table. For a SaaS pitch whose entire value proposition is 'see the floor map before you book,' a page with zero visual representation of a floor map is a serious gap; a visitor is asked to trust prose describing a spatial product with no spatial evidence. The repeated 'observation log' / 'survey deck' framing is again the same reused chrome as other unrelated briefs in this set, undercutting particularity to a desk-booking product. Layout itself reflows cleanly narrow to wide. Observed defects: weak-hierarchy — the page has no product visual at any viewport (section_hero_main, section_features_main, section_ledger_register, section_cta_main at both narrow and wide are 100% typographic/table content), leaving the two headline claims (floor maps, team schedules) with no supporting image; a buyer cannot see what the product looks like anywhere on the page | generic-composition — section_ledger_register at wide repeats the identical 'Observation log' READING/DETAIL table structure and monospace teal status text seen in unrelated briefs in this set, reading as reused chrome rather than something derived from this brief.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:hero_main", "section:cta_main", "section:footer_main", "section:features_main", "section:ledger_register"] }
+}

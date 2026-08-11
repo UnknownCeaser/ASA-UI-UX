@@ -2,6 +2,7 @@ import type { Diagnostic } from "./contracts.js";
 import { compilePageDocument } from "./compiler.js";
 import {
   renderCompiledPage,
+  v7BodyFontFamily,
   validateRenderableAssets,
   type RenderableDesignSystem,
   type RenderableV7Asset,
@@ -18,7 +19,7 @@ export function renderPageDocument(
   ds: RenderableDesignSystem,
   options: { assets?: readonly RenderableV7Asset[] } = {},
 ): RenderPageDocumentResult {
-  const compiled = compilePageDocument(input, { ...(ds.layout ? { layoutStructure: ds.layout } : {}) });
+  const compiled = compilePageDocument(input, { bodyFamily: v7BodyFontFamily(ds), ...(ds.layout ? { layoutStructure: ds.layout } : {}) });
   if (!compiled.ok || !compiled.page) return { ok: false, diagnostics: compiled.diagnostics };
   const assets = options.assets ?? [];
   const assetDiagnostics = validateRenderableAssets(compiled.page, assets);

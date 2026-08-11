@@ -1,0 +1,13 @@
+{
+  "blindId": "0d0d5d515ee237c2",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["copy-quality"],
+  "confidence": 4,
+  "rationale": "An editorial issue-cover page (\"Common Field\", Edition 01) that commits hard to one material: liquid mercury. page-wide.png shows a full-bleed rippled-metal hero with \"Durable reports / from public life.\" set in heavy grotesk, bracketed above by a thin double-rule running edge to edge with \"COMMON FIELD  EDITION 01\" centred inside it - that rule device is the clearest signature move and it recurs as the eyebrow rules in detail-13-wide.png. The same mercury material returns twice more: as the soft-focus orb split panel in detail-07-wide.png (image left, \"Common Field, cast in mercury\" plus a three-row Opening/Evidence/Return ledger right) and as the two framed plates in detail-11-wide.png. Nothing looks defaulted; the mono uppercase micro-labels against the geometric-sans display is a consistent, deliberate pairing. Weaknesses: in detail-13-wide.png the lead report runs two columns but the right column empties out after two paragraphs while the left runs on for roughly twice the height, leaving a large void with only the pinned mono note \"This is Common Field's complete lead article for Edition 01\" floating at its bottom - the section reads unbalanced rather than asymmetric by intent. detail-11-wide.png also opens with a centred \"Field evidence\" heading followed by ~180px of dead space before the plates. Content substance is the other issue: the \"Field evidence\" gallery is two abstract mercury textures whose own captions admit they are just \"the material this edition keeps returning to\", and the contents index in detail-09-wide.png lists only three entries that point back at the same page, so the promised \"issue's full contents\" is thinner than the hero claims. Responsive holds well - detail-04/06/08/10/12-narrow.png all reflow to single column with the ledger rows stacking legibly - though page-narrow.png shows the \"Read the report\" button orphaned on its own right-aligned line between the wordmark and the nav row, which is clumsy rather than broken.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 15}
+}

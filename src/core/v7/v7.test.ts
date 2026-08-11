@@ -18,7 +18,8 @@ function designSystem(archetypeId: string) {
 }
 
 test("v7 catalog exposes the governed expression set and a stable lockfile", () => {
-  assert.equal(V7_COMPONENT_CATALOG.list().length, 28);
+  assert.equal(V7_COMPONENT_CATALOG.list().length, 31);
+  assert.equal(V7_COMPONENT_CATALOG.get("Plate")?.role, "pattern");
   const a = V7_COMPONENT_CATALOG.lockfile();
   const b = V7_COMPONENT_CATALOG.lockfile();
   assert.deepEqual(a, b);
@@ -50,9 +51,36 @@ test("same semantic fixture resolves distinct archetype recipes", () => {
   assert.equal(brutalist.page?.nodes[2]?.variant, "ruled-list");
   assert.equal(deco.page?.nodes[1]?.variant, "symmetric");
   assert.equal(deco.page?.nodes[2]?.variant, "ornamental");
-  assert.notEqual(brutalist.page?.distinctiveness.compositionFingerprint, deco.page?.distinctiveness.compositionFingerprint);
+  // The recipes resolve differently — and the composition fingerprint deliberately does NOT follow
+  // them. This is the same document twice; its author named no variant either time, so the only
+  // difference between these two pages is which register was applied to them. Hashing the resolved
+  // variants reported that as two distinct compositions, which is how a cross-page-sameness metric
+  // came to measure the register instead of the page. Identical here is the correct reading.
+  assert.equal(
+    brutalist.page?.distinctiveness.compositionFingerprint,
+    deco.page?.distinctiveness.compositionFingerprint,
+  );
   assert.equal(brutalist.page?.distinctiveness.passed, true);
   assert.ok((brutalist.page?.distinctiveness.score ?? 0) >= 80);
+  // …and the range finding now fires, because neither page chose a variant.
+  assert.ok(
+    brutalist.page?.distinctiveness.findings.some((item) => item.includes("authored variant range")),
+  );
+});
+
+test("authored variants separate two pages the register would have collapsed", () => {
+  const brutalist = marketingFixture("brutalist-maximalist");
+  const deco = marketingFixture("art-deco-luxe");
+  // One page decides for itself; the other takes what it is given.
+  brutalist.nodes[1]!.variant = "poster";
+  const authored = compilePageDocument(brutalist);
+  const inherited = compilePageDocument(deco);
+  assert.equal(authored.page?.nodes[1]?.origin.variant, "authored");
+  assert.equal(inherited.page?.nodes[1]?.origin.variant, "inherited");
+  assert.notEqual(
+    authored.page?.distinctiveness.compositionFingerprint,
+    inherited.page?.distinctiveness.compositionFingerprint,
+  );
 });
 
 test("rendered CSS keeps generic font-family fallbacks as CSS keywords", () => {
@@ -131,7 +159,9 @@ test("artistry escape hatches require an approved, archetype-compatible capabili
   }]);
   const accepted = compilePageDocument(document, { artistryCapabilities: capabilities });
   assert.equal(accepted.ok, true, JSON.stringify(accepted.diagnostics));
-  assert.equal(accepted.page?.distinctiveness.escapeHatch?.capabilityId, "harvest_proof_sheet");
+  const approved = accepted.page?.distinctiveness.escapeHatch;
+  assert.equal(approved?.status, "approved");
+  assert.equal(approved?.status === "approved" ? approved.capabilityId : undefined, "harvest_proof_sheet");
 });
 
 test("Phase 3 visual distinctiveness requires cross-archetype separation at all three viewports", () => {
@@ -298,4 +328,57 @@ test("renderer refuses a DesignSystem from a different archetype", () => {
 test("accent text selects the stronger identity contrast role", () => {
   assert.equal(onAccentColor("#e21b23", "#f5f4ef", "#111111"), "#ffffff");
   assert.equal(onAccentColor("#c5a253", "#0b0a09", "#f4ecd8"), "#0b0a09");
+});
+
+test("a hero with neither metric nor media declares the solo plan so the split grid can collapse", () => {
+  const solo = marketingFixture("brutalist-maximalist");
+  delete solo.nodes[1]!.props.metric;
+  const soloResult = renderPageDocument(solo, designSystem("brutalist-maximalist"));
+  assert.ok(soloResult.ok && soloResult.rendered);
+  assert.match(soloResult.rendered.html, /data-asa-hero-plan="solo"/);
+  assert.match(soloResult.rendered.css, /\.asa-v7-hero\[data-asa-hero-plan=solo\]\{grid-template-columns:minmax\(0,1fr\)/);
+
+  const split = renderPageDocument(marketingFixture("brutalist-maximalist"), designSystem("brutalist-maximalist"));
+  assert.ok(split.ok && split.rendered);
+  assert.doesNotMatch(split.rendered.html, /data-asa-hero-plan="solo"/);
+
+  // Media without a metric spans the copy across the split — the media row is already full-width,
+  // but the copy row's second column would sit empty (an r3 reviewer flag).
+  const withMedia = marketingFixture("brutalist-maximalist");
+  delete withMedia.nodes[1]!.props.metric;
+  withMedia.nodes[1]!.bindings = { assets: { media: { assetId: "asset_probe", alt: "A material plate" } } };
+  const mediaResult = renderPageDocument(withMedia, designSystem("brutalist-maximalist"), {
+    assets: [{ id: "asset_probe", kind: "image", src: "data:image/webp;base64,AAAA" }],
+  });
+  assert.ok(mediaResult.ok && mediaResult.rendered);
+  assert.match(mediaResult.rendered.html, /data-asa-hero-plan="no-metric"/);
+});
+
+test("two ArticleBody nodes never share the canonical article anchor", () => {
+  const document = editorialFixture("swiss-modernist");
+  const articleAt = (id: string, heading: string, body: string) => ({
+    id,
+    component: "ArticleBody",
+    componentVersion: 1,
+    props: {
+      heading,
+      sections: [
+        { heading: `${heading} — opening`, paragraphs: [body] },
+        { heading: `${heading} — closing`, paragraphs: [`${body} It closes on its own terms.`] },
+      ],
+    },
+  });
+  document.nodes.push(
+    articleAt("article_main", "The lead investigation", "The primary article carries the issue's main reporting."),
+    articleAt("essays_main", "Essays from the composing floor", "A second article gathers the shorter pieces."),
+  );
+  const result = renderPageDocument(document, designSystem("swiss-modernist"));
+  assert.ok(result.ok && result.rendered, JSON.stringify(!result.ok ? result.diagnostics : []));
+  // The canonical anchor is an alias span, not a renamed element: exactly one node in the document
+  // owns id="article", while both articles keep the ids the compiler advertises as anchor targets.
+  // Renaming the element used to break that promise — the compiler offered "#article_main" and the
+  // DOM never carried it, which cost r7 a cell at capture on a link the compiler had just approved.
+  assert.equal(result.rendered.html.match(/\bid="article"/g)?.length, 1);
+  assert.match(result.rendered.html, /<article[^>]*\bid="article_main"/);
+  assert.match(result.rendered.html, /<article[^>]*\bid="essays_main"/);
 });

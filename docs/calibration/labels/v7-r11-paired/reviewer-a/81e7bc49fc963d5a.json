@@ -1,0 +1,13 @@
+{
+  "blindId": "81e7bc49fc963d5a",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 2,
+  "defects": ["broken-layout", "broken-or-missing-asset", "weak-hierarchy"],
+  "confidence": 5,
+  "rationale": "\"Halcyon Audio\", a valve-amplifier repair bench, in black with a single safety-orange accent. The signature is easy to name: the orange-keylined ticker rail directly under the nav in page-wide.png carrying \"VALVE AND SOLID-STATE AMPLIFIERS ACCEPTED / ASSESSMENT FIRST, THEN A COSTED PLAN / FOUR TIERS, EACH WITH A STATED TURNAROUND\", and orange reserved almost exclusively for turnaround values. The content is the strongest thing here - detail-11-wide.png is a genuine service table (TIER I BENCH CHECK through TIER IV RESTORATION, each with scope of work, what leaves the bench, and 3-5 DAYS / 2-3 WEEKS / 4-6 WEEKS / 8-12 WEEKS in orange mono) and detail-15-wide.png backs it with four specific process rows. Three things break it. First, detail-13-wide.png: the \"Bench readings\" module is a full-width outlined box whose only content is the numeral \"4\" in the top-left corner, leaving roughly 1200px of empty box; beneath it two small cells whose labels wrap to four lines (\"SHORTEST BENCH / TIME, TIER I / CHECK\") sit in a row that is otherwise empty. It reads as an unfinished stat grid, and it also repeats verbatim the \"4 / Bench tiers, assessment to full restoration\" box already shown in the hero. detail-14-narrow.png proves the module works fine at 390px, so this is specifically a wide-viewport failure. Second, detail-10-narrow.png crushes the tier table's intro paragraph into a column of roughly 85px - \"Turnaround / is bench / time from / the day the / amplifier / arrives;\" running about thirteen lines - the same class of break I have now seen twice in this batch. Third, the imagery does not depict the subject: detail-07-wide.png is a generic liquid-metal texture, and detail-09-wide.png renders \"a chassis under low lamps: brushed aluminium, cooling glass, and the amber of a valve\" as an abstract arrangement of orange bars, two soft circles and a blurred rectangle - it is not readable as a chassis. Minor: about 150px of dead space sits above the hero eyebrow in detail-07-wide.png, and the footer link arrows in detail-18-narrow.png detach from their wrapped labels.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 13}
+}

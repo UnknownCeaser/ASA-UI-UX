@@ -1,0 +1,13 @@
+{
+  "blindId": "5d7556c71bdf1ec8",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 2,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 5,
+  "rationale": "\"Foldspace\", a desk-booking product, rendered as a technical blueprint: near-black ground with a faint drafting grid visible behind the hero in detail-07-wide.png, one mint accent used only on the \"Reserve directly\" chip and on the live Friday values in the schedule, and mono numerals throughout (nav reads \"01 THE FLOOR / 02 THIS WEEK / 03 FREE PILOT\", and the outlined \"24 / Bookable desks on Level 3\" stat box sits beside the H1). That is a legible, committed signature and it is not a template. It also has real substance for once - detail-11-wide.png is an actual week grid with named teams (ATLAS, BRAMBLE, CEDAR, DOVETAIL) against desk banks and an OPEN DESKS remainder row, which is exactly what the copy promises. Three things stop it shipping. First, the floor plan in detail-09-wide.png has colliding labels: the room caption \"Focus booths 1-4\" is overprinted by the node labels \"Booths 1-2 Booths 3-4\", and \"Lift lobby, stair and kitchen\" is overprinted by \"Lift lobby\" - both are illegible tangles, and detail-08-narrow.png reproduces the same collision. That diagram is the page's central proof and it is visibly broken. The plan also sits right-of-centre in a 1440 canvas with the entire left half empty and roughly 250px of dead space above it. Second, detail-10-narrow.png shows the schedule intro paragraph rendering roughly one word per line (\"Held / bookings / for the / current / week,\") in a column of maybe 60px, running about 20 lines - a hard responsive break, made stranger because the table itself degrades gracefully into stacked per-team cards. Third, the hero art in detail-05-wide.png is a near-empty dark field with one faint ellipse outline and horizontal scanlines, occupying two thirds of the opening screen under the heading \"The building, plane by plane\" - it depicts nothing and reads as an unresolved asset. Minor: page-narrow.png strands the CTA on its own row above a two-row nav with a dangling divider.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 13}
+}

@@ -1,0 +1,26 @@
+{
+  "blindId": "2838876c7ba9953a",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 3,
+  "defects": ["broken-or-missing-asset", "broken-layout"],
+  "confidence": 4,
+  "rationale": "A repair-shop marketing page built as a works order: black ground with an amber accent, an orange-outlined ticker under the nav carrying the three turnaround windows, an orange-lit bench volume in the scene register, an orange-framed tier table, and a full-bleed orange closing band. The identity is committed and the information design serves the brief well - tiers, scope and turnaround are legible at a glance and the '3 restoration tiers, one bench queue' stat box gives the hero a good counterweight. The single element that breaks it is the hero figure: a near-white silver-and-lime liquid abstract that shows no amplifier, no bench and no shop, in a colour family absent from the rest of the page, and it does not fill its own frame. The closing CTA is also poorly resolved. Observed defects: hero_main at wide - the hero image is a silver/lime liquid abstract with no relationship to vintage amplifiers or repair work, and its green cast contradicts the black-and-amber palette | hero_main at wide - the image is pillarboxed inside its hairline frame, leaving roughly 75px of black gutter inside the left and right borders | cta_main at wide - the 'Reserve directly' button is a small black box floated to the right at mid-height, vertically unaligned with the headline block, and its two-word label wraps onto two lines inside it | ledger_register at wide - roughly 110px of empty padding sits above the 'Service tiers and turnaround' heading and about 100px below the last row | ledger_register at wide - the explanatory line is centred beneath a left-aligned heading | features_main at wide - a further empty band of about 110px precedes the 'What happens on the bench' heading | ticker_register at medium and narrow - the ticker breaks into a stacked multi-line block and loses its running-strip reading | nav_main at narrow - the nav wraps to three rows with the 'Reserve directly' button isolated on its own row",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:ticker_register",
+    "section:hero_main",
+    "section:scene_register",
+    "section:ledger_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

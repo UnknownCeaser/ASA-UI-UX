@@ -43,7 +43,7 @@ export const LUMEN_SHARE_NUMS = [
   "grain", "cell", "lines", "ca", "vig", "soft",
   "travel", "loop",
 ] as const;
-const LUMEN_DEFAULTS: Record<(typeof LUMEN_SHARE_NUMS)[number], number> = {
+export const LUMEN_TUNING_DEFAULTS: Record<(typeof LUMEN_SHARE_NUMS)[number], number> = {
   hue: 0, sat: 1.1, exposure: 1.02, contrast: 1.05,
   scale: 1.4, complex: 4.5, warp: 1.0, flow: 0.4, stretch: 0.2,
   light: 1.3, gloss: 52, lightAngle: 235, irid: 0.35, glow: 0.3,
@@ -67,7 +67,7 @@ export function encodeLumenDesign(design: LumenDesign): string {
   for (const color of design.colors) {
     if (!HEX_COLOR.test(color)) throw new Error(`Lumen colors must be #rrggbb; received "${color}".`);
   }
-  const values = { ...LUMEN_DEFAULTS, ...(design.tuning ?? {}) };
+  const values = { ...LUMEN_TUNING_DEFAULTS, ...(design.tuning ?? {}) };
   const payload: unknown[] = [3, mode, design.seed, ...design.colors.map((color) => color.slice(1).toLowerCase()), "16:9"];
   for (const key of LUMEN_SHARE_NUMS) payload.push(Math.round(values[key] * 1000) / 1000);
   payload.push(0, 2, 0, 0.6, 0, ...[0, 0, 0.5, 3, 0, 0, 0, 0.5, 0.5, 0.5, 0.5, 0]);
@@ -145,6 +145,86 @@ export class LumenPictureService {
     const base64 = dataUrl.image.slice(prefix.length);
     if (!base64) throw new Error("LumenShaders returned an empty image payload.");
     return Buffer.from(base64, "base64");
+  }
+
+  /**
+   * Mean relative luminance (0..1) of the rendered plate. Palette heuristics cannot predict this —
+   * a strand mode shades most of its ink toward black regardless of the ink hexes — and blind
+   * authors choose scrims from the manifest, so the manifest's brightness claim must be measured.
+   * Same code, same phase, same pixels: the measure is as deterministic as the render.
+   */
+  async measureLuminance(request: { code: string; phase?: number }): Promise<number> {
+    if (!request.code.startsWith("LMN1.")) throw new Error("Lumen measurement requires an LMN1 share code.");
+    const page = await this.#ready();
+    const result = await page.evaluate(({ code, phase }) => {
+      const scope = globalThis as unknown as {
+        decodeDesign(code: string): boolean;
+        Engine: { setSize(w: number, h: number): void; renderAt(phase: number): void; canvas(): HTMLCanvasElement };
+      };
+      if (!scope.decodeDesign(code)) return { error: "decodeDesign rejected the code" };
+      scope.Engine.setSize(160, 90);
+      scope.Engine.renderAt(phase);
+      const canvas = scope.Engine.canvas();
+      const flat = document.createElement("canvas");
+      flat.width = 160; flat.height = 90;
+      const context = flat.getContext("2d")!;
+      context.drawImage(canvas, 0, 0, 160, 90);
+      const { data } = context.getImageData(0, 0, 160, 90);
+      // A 90th-percentile luminance, not a mean. Legibility is decided by the BRIGHTEST region a line
+      // of copy crosses, not by the average of the whole plate: an r10 plate measured "predominantly
+      // dark", advised a medium scrim, and its masthead eyebrow then read at 2.1:1 against a bright
+      // passage covering a fifth of its footprint. The author had followed the engine's own advice
+      // exactly. A histogram costs nothing here and answers the question actually being asked.
+      const histogram = new Array<number>(256).fill(0);
+      let pixels = 0;
+      for (let index = 0; index < data.length; index += 4) {
+        const luma = 0.2126 * data[index]! + 0.7152 * data[index + 1]! + 0.0722 * data[index + 2]!;
+        const slot = Math.min(255, Math.max(0, Math.round(luma)));
+        histogram[slot] = (histogram[slot] ?? 0) + 1;
+        pixels += 1;
+      }
+      const target = pixels * 0.9;
+      let seen = 0;
+      let bucket = 0;
+      for (; bucket < 256; bucket += 1) {
+        seen += histogram[bucket] ?? 0;
+        if (seen >= target) break;
+      }
+      return { luminance: Math.min(255, bucket) / 255 };
+    }, { code: request.code, phase: request.phase ?? 0.25 });
+    if ("error" in result) throw new Error(`LumenShaders refused "${request.code.slice(0, 24)}…": ${result.error}`);
+    return result.luminance;
+  }
+
+  /**
+   * Raw RGBA pixels of the rendered plate, downsampled. Mean luminance answers "is this bright";
+   * palette coherence needs the colours themselves, so it needs the pixels. Same code, same phase,
+   * same bytes — as deterministic as the render, which is what lets a gate stand on it.
+   */
+  async samplePixels(request: { code: string; phase?: number; width?: number; height?: number }): Promise<number[]> {
+    if (!request.code.startsWith("LMN1.")) throw new Error("Lumen sampling requires an LMN1 share code.");
+    const page = await this.#ready();
+    const result = await page.evaluate(({ code, phase, width, height }) => {
+      const scope = globalThis as unknown as {
+        decodeDesign(code: string): boolean;
+        Engine: { setSize(w: number, h: number): void; renderAt(phase: number): void; canvas(): HTMLCanvasElement };
+      };
+      if (!scope.decodeDesign(code)) return { error: "decodeDesign rejected the code" };
+      scope.Engine.setSize(width, height);
+      scope.Engine.renderAt(phase);
+      const flat = document.createElement("canvas");
+      flat.width = width; flat.height = height;
+      const context = flat.getContext("2d")!;
+      context.drawImage(scope.Engine.canvas(), 0, 0, width, height);
+      return { pixels: Array.from(context.getImageData(0, 0, width, height).data) };
+    }, {
+      code: request.code,
+      phase: request.phase ?? 0.25,
+      width: request.width ?? 64,
+      height: request.height ?? 36,
+    });
+    if ("error" in result) throw new Error(`LumenShaders refused "${request.code.slice(0, 24)}…": ${result.error}`);
+    return result.pixels!;
   }
 
   async dispose(): Promise<void> {

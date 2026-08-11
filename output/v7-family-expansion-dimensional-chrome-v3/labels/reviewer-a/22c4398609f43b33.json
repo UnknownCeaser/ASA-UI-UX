@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v3",
+  "reviewerId": "reviewer-a",
+  "blindId": "22c4398609f43b33",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Chrome-foundry register reads clearly: orange-glow industrial scene, ticker bar, and bordered system-manifest table give it a legible technical-system signature, though the archetype's 'chrome/dimensional' cue is more a flat glow-bar than true metallic depth. Hierarchy and responsive stacking are clean across all viewports with no defects observed.",
+  "judgedAt": "2026-07-24T21:10:27.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:24dbdcc7f38ce4905b39fc427aa14a2266d395054a93a24db87278de5f611d65",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:ticker_register",
+      "section:hero_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:10:27.000Z"
+  }
+}

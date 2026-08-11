@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-a",
+  "blindId": "038bc6e1350200f2",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Editorial recomposition (Common Field masthead, current-issue block, stories grid, lead-report article) of the mercury-atelier register reads as a genuinely distinct content mode, not a reskin: staggered magazine-style headline placement, monochrome palette, and consistent deterministic scene carry the register signature well. Grid and typography scale cleanly across viewports; the 3-card stories grid leaving one empty cell on wide is a normal grid remainder, not a defect.",
+  "judgedAt": "2026-07-24T19:13:38.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:c8eea353ace13229fd0e865863872ea796798158a205ab2d1f8994aed8d4c665",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:gallery_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:13:38.000Z"
+  }
+}

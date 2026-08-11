@@ -25,19 +25,24 @@ test("a derived asset plan is deterministic, identity-colored, and gallery-compl
   const again = deriveLumenAssetPlan({ cellId: "mercury-atelier-marketing", archetypeId: "dimensional-chrome", palette: PALETTE });
   assert.deepEqual(plan, again, "the plan must derive identically at dump, replay, and packet");
   // Gallery's slot minimum is two: a plan that cannot fill a gallery would recreate the round-8 gap.
-  assert.equal(plan.length, 3);
-  assert.deepEqual(plan.map((item) => item.asset.id), ["asset_lumen_field", "asset_lumen_panel_a", "asset_lumen_panel_b"]);
+  // 9 since the r13b slice: each of the three roles deals two alternate-material plates beside its
+  // lead, and only bound assets ever render to pixels.
+  assert.equal(plan.length, 9);
+  const leads = plan.filter((item) => !item.asset.id.includes("_alt_"));
+  assert.deepEqual(leads.map((item) => item.asset.id), ["asset_lumen_field", "asset_lumen_panel_a", "asset_lumen_panel_b"]);
   assert.ok(plan.every((item) => item.asset.kind === "image" && item.asset.altRequired && item.asset.lifecycle === "ready"));
   // The palette travels inside the code — decode the payload and find the identity's own inks.
+  // Sibling roles rotate which ink leads (one register, one material, three distinct pictures),
+  // so the pin is on the ink SET and the background staying last, not on the order.
   for (const item of plan) {
     const b64 = item.code.slice(5).replace(/-/g, "+").replace(/_/g, "/");
     const payload = JSON.parse(Buffer.from(b64 + "=".repeat((4 - b64.length % 4) % 4), "base64").toString("utf8")) as unknown[];
     assert.equal(payload[0], 3, "codes must use the v3 share layout");
-    assert.deepEqual(payload.slice(3, 8), ["1b1f2a", "8a93a6", "b6ff00", "e6ebf2", "c8d0dc"]);
+    assert.deepEqual([...(payload.slice(3, 7) as string[])].sort(), ["1b1f2a", "8a93a6", "b6ff00", "e6ebf2"]);
+    assert.equal(payload[7], "c8d0dc", "the background ink must stay the background");
   }
-  // Sibling plates differ only by seed — the consistent-art-across-one-page property.
   const seeds = plan.map((item) => (JSON.parse(Buffer.from(item.code.slice(5).replace(/-/g, "+").replace(/_/g, "/") + "==", "base64").toString("utf8")) as number[])[2]);
-  assert.equal(new Set(seeds).size, 3, "sibling plates must not repeat a seed");
+  assert.equal(new Set(seeds).size, plan.length, "sibling plates (and their alternates) must not repeat a seed");
 });
 
 test("a minted code renders deterministic pixels through the real vendored decoder", async () => {
@@ -57,6 +62,15 @@ test("a minted code renders deterministic pixels through the real vendored decod
     assert.equal(webp.subarray(0, 4).toString("ascii"), "RIFF");
     assert.equal(webp.subarray(8, 12).toString("ascii"), "WEBP");
     assert.ok(webp.length * 1.34 < 1_400_000, `a gallery-size webp plate must fit the budget; got ${webp.length} bytes`);
+    // Brightness is measured from real pixels, deterministically, and tracks the palette's polarity.
+    const bright = await service.measureLuminance({ code });
+    assert.ok(bright >= 0 && bright <= 1, `luminance must be normalized; got ${bright}`);
+    assert.equal(bright, await service.measureLuminance({ code }), "the same code must measure identically");
+    const darkCode = encodeLumenDesign({
+      mode: "chrome", seed: 4212,
+      colors: ["#0a0c10", "#141821", "#1d2430", "#0e1118", "#05060a"],
+    });
+    assert.ok(await service.measureLuminance({ code: darkCode }) < bright, "an all-dark palette must measure darker");
     // The decoder, not this repo, owns validity: a corrupted code must be refused loudly.
     await assert.rejects(() => service.render({ code: "LMN1.not-a-real-payload", width: 64, height: 64 }));
   } finally {

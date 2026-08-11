@@ -1,0 +1,13 @@
+{
+  "blindId": "d6ac6faf5ed6833f",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 2,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "\"Common Hours\", a journal reporting one public library's twelve-month lending record, and the reporting is real. detail-11-wide.png charts items loaned per month with actual figures (JAN 19,800 through DEC 13,500) plus source and method notes; detail-13-wide.png breaks the same 214,600 total down by collection with shares and year-on-year change (FICTION 72,400 / 33.7% / +2.1%, PERIODICALS 5,100 / 2.4% / -8.3%); detail-17-wide.png then argues from those numbers in a four-part investigation with two display pull quotes (\"A circulation figure takes the shape of the mould it was poured into.\"). The figures reconcile - 72,400 of 214,600 really is 33.7% - and 214,600 recurs consistently from the ticker to the investigation, which is rare. The identity is committed too: black ground, a single amber accent reserved for change values and the ticker keyline, mono field labels, hairline masthead rules. But the flagship chart is broken. In detail-11-wide.png the bars do not sit on a common baseline: the three columns carrying annotations (JAN \"Winter high\", JUL \"Strongest month of the year\", DEC \"Weakest month of the year\") have their bars truncated and their value labels lifted to make room, so July at 21,300 - explicitly called the strongest month - renders no taller than January at 19,800, and the row of value numbers steps across three different heights. A bar chart whose bars misrepresent their own values is not shippable. The header of that section is untidy as well, with \"ITEMS LOANED PER MONTH\", the title \"Twelve months of borrowing\" and the four-line summary all sitting on different baselines. detail-12-narrow.png repeats the crushed-paragraph break seen throughout this batch: the collection table's intro renders in a column of roughly 65px (\"Twelve / months / of / loans at / one / public\") over about fourteen lines. Assets are the other weakness - the hero in detail-07-wide.png is a generic black liquid-metal texture with nothing to do with a library, and the \"cover plate\" in detail-09-wide.png is the same abstract orange bars-and-circles render this batch reuses elsewhere, captioned \"Three plates of the same twelve months\" while depicting nothing of the kind.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 12}
+}

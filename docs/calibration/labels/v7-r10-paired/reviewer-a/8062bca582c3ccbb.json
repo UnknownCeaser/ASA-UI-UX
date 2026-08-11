@@ -1,0 +1,15 @@
+{
+  "blindId": "8062bca582c3ccbb",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "An editorial-journal edition for Common Hours that extends the poured-metal motif into a genuinely apt 'foundry ledger' conceit for library circulation data, and — unlike a sibling variant on the same brief — actually delivers the substance the brief asks for. section_ledger_register_narrow ('A year of borrowing, logged') is a real quarter-by-quarter data table with concrete, specific findings: Q1 'Return lines lengthen after the holidays; audiobooks lead the queue,' Q2 'Study-room bookings climb as exam season opens the reading rooms,' Q3 'Summer reading lists move fastest off the new-arrivals shelf,' Q4 'Renewals outpace new checkouts as the nights draw in.' 'This edition's run sheet' names three actual stories rather than meta-labels — 'Reading Rooms, Kept Open,' 'A Year on the Circulation Desk,' and 'The Six PM That Never Came Back' — and the lead investigation (section_article_main_narrow, 'The Ledger Behind the Locked Branch') builds a real narrative hook around a closed branch and a missing six o'clock reopening, with a strong pull-quote ('What leaves the building comes back — until, in one branch, it stopped.') that pays off the data section above it. Nav (01 Issue/02 Ledger/03 Stories/04 Investigation), ticker, and footer stay in lockstep, and the footer's closing line ('Filed, not sold.') is a nice, specific sign-off rather than boilerplate. Layout holds cleanly from viewport_wide to viewport_narrow. The only mark against particularity is that the amber vertical-bar/chassis 'scene' graphic is the same decorative asset reused from an unrelated repair-shop brief with no visual tie to a library, but the surrounding copy is specific and confident enough that this reads as a shared background texture rather than a content gap.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "full-page:wide", "section:ledger_register_narrow", "section:article_main_narrow", "section:footer_main_narrow"]
+  }
+}

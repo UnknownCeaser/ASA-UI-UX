@@ -1,0 +1,13 @@
+{
+  "blindId": "5d7556c71bdf1ec8",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 2,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 5,
+  "rationale": "'Foldspace', a desk-booking tool, committed to a drafting/terminal identity: near-black ground with a hairline blueprint grid ruled across the hero in detail-07-wide, mono numbered nav ('01 THE FLOOR / 02 THIS WEEK / 03 FREE PILOT'), a single mint accent used only for actions, and a boxed '24 / Bookable desks on Level 3' stat sitting beside 'Book the desk, not the row'. The signature move is that the product's own artefact is the page: an actual drawn floor plan and an actual week grid, and the nav numbers map to those sections. It also earns trust with honest labelling ('Sample floor shown', '(c) Foldspace. The floor plan and week shown are sample data.' in detail-17-wide). But the two pieces of real content are the two that are broken. In detail-09-wide the plan's labels collide outright: the room label 'Focus booths 1-4' is overprinted by the node labels 'Booths 1-2 Booths 3-4', 'Lift lobby, stair and kitchen' is overprinted by 'Lift lobby', and 'North bank, desks 01-16' sits on top of 'Desks 01-08 / Desks 09-16'; the 'Step-free' edge label lands on a room border. detail-08-narrow shows the identical collisions, so it is not a width artefact. The plan is also small and pushed to the right of a 1440 canvas with the 'Level 3, north wing' heading stranded far left, leaving most of the section empty. Worse, detail-10-narrow renders the schedule intro one word per line — 'Held / bookings / for the / current / week, / read / straight / off the / plan / above.' — a hard break at 390px, while the table rows beneath it use full width. At wide the same table (detail-11-wide) is a ~670px card centred in the viewport with dead gutters, and cells wrap 'Desks 01-08' across two lines. detail-13-wide and detail-15-wide are clean and confident by comparison, and page-medium holds fine, so the failure is specific rather than systemic — but the collided plan and the one-word column are both things a client would see immediately.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 9}
+}

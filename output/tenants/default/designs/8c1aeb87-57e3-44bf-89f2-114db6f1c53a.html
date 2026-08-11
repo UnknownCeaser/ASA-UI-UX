@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Food — Orders</title>
+<style>
+:root {
+  --asa-color-bg: #f4efe1;
+  --asa-color-fg: #2a2622;
+  --asa-color-accent: #e8552d;
+  --asa-color-muted: #8a8275;
+  --asa-color-surface: #ece4d2;
+  --asa-typography-displayFamily: "Playfair Display", Georgia, serif;
+  --asa-typography-bodyFamily: Georgia, "Times New Roman", serif;
+  --asa-typography-monoFamily: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --asa-typography-weightRegular: 400;
+  --asa-typography-weightBold: 700;
+  --asa-typography-scale-xs: 0.64rem;
+  --asa-typography-scale-sm: 0.8rem;
+  --asa-typography-scale-base: 1rem;
+  --asa-typography-scale-lg: 1.25rem;
+  --asa-typography-scale-xl: 1.563rem;
+  --asa-typography-scale-2xl: 1.953rem;
+  --asa-typography-scale-3xl: 2.441rem;
+  --asa-typography-scale-4xl: 3.052rem;
+  --asa-space-xs: 4px;
+  --asa-space-sm: 8px;
+  --asa-space-md: 16px;
+  --asa-space-lg: 24px;
+  --asa-space-xl: 40px;
+  --asa-space-2xl: 64px;
+  --asa-radius-sm: 1px;
+  --asa-radius-md: 2px;
+  --asa-radius-lg: 4px;
+  --asa-motion-durationFast: 120ms;
+  --asa-motion-durationBase: 240ms;
+  --asa-motion-durationSlow: 480ms;
+  --asa-motion-easeStandard: cubic-bezier(0.2, 0, 0, 1);
+  --asa-motion-easeEmphasized: cubic-bezier(0.3, 0, 0.2, 1);
+  --asa-grid-columns: 12;
+  --asa-grid-gutter: 32px;
+  --asa-grid-maxWidth: 760px;
+  --asa-illustration-lineWeight: 2px;
+  --asa-illustration-cornerRadius: 2px;
+  --asa-illustration-detail: 5}
+* { box-sizing: border-box}
+html, body { margin: 0; padding: 0}
+
+[class^="uis-"], [class*=" uis-"] { box-sizing: border-box}
+.uis-root { min-height: 100vh; background: var(--asa-color-bg); color: var(--asa-color-fg);
+  font-family: var(--asa-typography-bodyFamily); font-size: var(--asa-typography-scale-base);
+  font-weight: var(--asa-typography-weightRegular); line-height: 1.5; -webkit-font-smoothing: antialiased}
+.uis-kicker { margin: 0; font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs);
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--asa-color-muted)}
+.uis-brand { display: flex; align-items: center; gap: var(--asa-space-sm); flex: none;
+  color: inherit; text-decoration: none; border-radius: var(--asa-radius-sm)}
+.uis-brand-tile { width: 28px; height: 28px; flex: none; display: grid; place-items: center;
+  border-radius: var(--asa-radius-sm); background: var(--asa-color-accent); color: var(--asa-color-bg);
+  font-family: var(--asa-typography-displayFamily); font-weight: var(--asa-typography-weightBold);
+  font-size: var(--asa-typography-scale-sm)}
+.uis-brand-name { font-family: var(--asa-typography-displayFamily); font-weight: var(--asa-typography-weightBold);
+  font-size: var(--asa-typography-scale-base); letter-spacing: -0.01em; white-space: nowrap}
+.uis-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--asa-space-xs);
+  height: 36px; padding: 0 var(--asa-space-md); flex: none;
+  border: 1px solid var(--asa-color-accent); border-radius: var(--asa-radius-md);
+  background: var(--asa-color-accent); color: var(--asa-color-bg);
+  font-family: var(--asa-typography-bodyFamily); font-size: var(--asa-typography-scale-sm);
+  font-weight: var(--asa-typography-weightBold); white-space: nowrap; cursor: pointer;
+  transition: box-shadow var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+              transform var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uis-btn:hover { box-shadow: inset 0 0 0 99px rgba(42, 38, 34, 0.045)}
+.uis-btn:active { transform: translateY(1px)}
+.uis-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none}
+.uis-user { display: flex; align-items: center; gap: var(--asa-space-sm); max-width: 100%;
+  padding: var(--asa-space-xs); border: 1px solid transparent; border-radius: var(--asa-radius-md);
+  background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+              border-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uis-user:hover { background-color: rgba(42, 38, 34, 0.045); border-color: rgba(42, 38, 34, 0.12)}
+.uis-user-init { width: 28px; height: 28px; flex: none; display: grid; place-items: center;
+  border-radius: var(--asa-radius-sm); background: rgba(42, 38, 34, 0.045); border: 1px solid rgba(42, 38, 34, 0.22);
+  font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs); letter-spacing: 0.08em}
+.uis-user-meta { display: flex; flex-direction: column; min-width: 0}
+.uis-user-name { font-size: var(--asa-typography-scale-sm); font-weight: var(--asa-typography-weightBold);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.uis-user-role { font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs);
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--asa-color-muted)}
+.uis-user-compact .uis-user-meta { display: none}
+.uis-crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: var(--asa-space-xs); min-width: 0;
+  font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs);
+  text-transform: uppercase; letter-spacing: 0.08em}
+.uis-crumb { color: var(--asa-color-muted); text-decoration: none; border-radius: var(--asa-radius-sm);
+  transition: color var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uis-crumb:hover { color: var(--asa-color-fg)}
+.uis-crumb-sep { color: var(--asa-color-muted); opacity: 0.6}
+.uis-crumb-here { color: var(--asa-color-fg)}
+.uis-tone-success { color: #2b804c}
+.uis-tone-warn { color: #ae7927}
+.uis-tone-danger { color: #ac3c3b}
+.uis-tone-muted { color: var(--asa-color-muted)}
+.uis-region { min-width: 0}
+.uis-brand:focus-visible, .uis-btn:focus-visible, .uis-user:focus-visible, .uis-crumb:focus-visible,
+.uis-nav-link:focus-visible, .uis-tab:focus-visible, .uis-spine-link:focus-visible {
+  outline: none; box-shadow: 0 0 0 2px rgba(244, 239, 225, 1), 0 0 0 4px rgba(232, 85, 45, 0.85)}
+
+.uis-root { display: flex; flex-direction: column; min-height: 100vh}
+.uis-topbar { flex: none; height: 64px; display: flex; align-items: center; gap: var(--asa-space-xl);
+  padding: 0 var(--asa-space-lg); background: var(--asa-color-bg);
+  border-bottom: 1px solid rgba(42, 38, 34, 0.12); position: sticky; top: 0; z-index: 10}
+.uis-tabs { display: flex; align-items: stretch; align-self: stretch; gap: var(--asa-space-xs);
+  flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none}
+.uis-tabs::-webkit-scrollbar { display: none}
+.uis-tab { display: flex; align-items: center; flex: none; padding: 0 var(--asa-space-md);
+  border-top: 2px solid transparent; border-bottom: 2px solid transparent;
+  color: var(--asa-color-muted); text-decoration: none; font-size: var(--asa-typography-scale-sm);
+  white-space: nowrap;
+  transition: color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+              background-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+              border-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uis-tab:hover { color: var(--asa-color-fg); background-color: rgba(42, 38, 34, 0.045)}
+.uis-tab.uis-active { color: var(--asa-color-fg); border-bottom-color: var(--asa-color-accent);
+  font-weight: var(--asa-typography-weightBold)}
+.uis-band { background: var(--asa-color-surface); border-bottom: 1px solid rgba(42, 38, 34, 0.12)}
+.uis-band-in { max-width: 1120px; margin: 0 auto; padding: var(--asa-space-xl) var(--asa-space-lg);
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--asa-space-md)}
+.uis-band-lead { display: flex; flex-direction: column; gap: var(--asa-space-sm); min-width: 0}
+.uis-band-title { margin: 0; font-family: var(--asa-typography-displayFamily);
+  font-weight: var(--asa-typography-weightBold); font-size: var(--asa-typography-scale-2xl);
+  line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance}
+.uis-column { width: 100%; max-width: 1120px; margin: 0 auto; flex: 1 1 auto; min-width: 0;
+  padding: var(--asa-space-xl) var(--asa-space-lg) var(--asa-space-2xl)}
+@media (max-width: 900px) {
+  .uis-topbar { gap: var(--asa-space-md)}
+  .uis-band-in { padding: var(--asa-space-lg)}
+}
+@media (max-width: 480px) {
+  .uis-topbar { padding: 0 var(--asa-space-md)}
+  .uis-topbar .uis-user-meta { display: none}
+  .uis-brand-name { display: none}
+  .uis-band-in { padding: var(--asa-space-md)}
+  .uis-band-title { font-size: var(--asa-typography-scale-xl)}
+  .uis-column { padding: var(--asa-space-md) var(--asa-space-md) var(--asa-space-xl)}
+}
+
+.uir-settings, .uir-settings *, .uir-settings *::before, .uir-settings *::after { box-sizing: border-box}
+.uir-settings { display: flex; flex-direction: column; gap: var(--asa-space-lg); min-width: 0;
+  font-family: var(--asa-typography-bodyFamily); color: var(--asa-color-fg)}
+
+/* ── Group card: rail + field column ── */
+.uir-card { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--asa-space-xl);
+  background: var(--asa-color-surface); border: 1px solid rgba(42, 38, 34, 0.12);
+  border-radius: var(--asa-radius-lg); padding: var(--asa-space-xl); box-shadow: 0 10px 30px -26px #2a26228c; box-shadow: 0 10px 30px -26px color-mix(in oklab, var(--asa-color-fg) 55%, transparent)}
+.uir-card-title { margin: 0; font-family: var(--asa-typography-displayFamily);
+  font-weight: var(--asa-typography-weightBold); font-size: var(--asa-typography-scale-lg);
+  line-height: 1.15; letter-spacing: -0.01em}
+.uir-card-desc { margin: var(--asa-space-sm) 0 0; color: var(--asa-color-muted);
+  font-size: var(--asa-typography-scale-sm); line-height: 1.5; max-width: 30ch}
+.uir-card-fields { display: flex; flex-direction: column; gap: var(--asa-space-lg); min-width: 0}
+
+/* ── Fields ── */
+.uir-field { display: flex; flex-direction: column; gap: var(--asa-space-xs); min-width: 0}
+.uir-label { font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs);
+  font-weight: var(--asa-typography-weightRegular); text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--asa-color-fg)}
+.uir-help { color: var(--asa-color-muted); font-size: var(--asa-typography-scale-xs); line-height: 1.45}
+
+.uir-input, .uir-select, .uir-textarea { width: 100%; min-width: 0;
+  font-family: var(--asa-typography-bodyFamily); font-size: var(--asa-typography-scale-sm);
+  color: var(--asa-color-fg); background: var(--asa-color-surface);
+  border: 1px solid rgba(42, 38, 34, 0.22); border-radius: var(--asa-radius-sm);
+  padding: 0 var(--asa-space-sm);
+  transition: border-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+    box-shadow var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+    background-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uir-input, .uir-select { height: 36px}
+.uir-input { font-variant-numeric: tabular-nums}
+.uir-textarea { padding: var(--asa-space-sm); line-height: 1.5; resize: vertical}
+.uir-input:hover, .uir-select:hover, .uir-textarea:hover {
+  border-color: #2a262257;
+  border-color: color-mix(in oklab, var(--asa-color-fg) 34%, transparent)}
+.uir-input:focus-visible, .uir-select:focus-visible, .uir-textarea:focus-visible {
+  outline: none; box-shadow: 0 0 0 2px rgba(244, 239, 225, 1), 0 0 0 4px rgba(232, 85, 45, 0.85)}
+.uir-input:disabled, .uir-select:disabled, .uir-textarea:disabled {
+  background: rgba(42, 38, 34, 0.045); color: var(--asa-color-muted); cursor: not-allowed}
+
+/* Select chevron: two gradient wedges, no border-image, no assets. */
+.uir-select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 34px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--asa-color-muted) 50%),
+    linear-gradient(135deg, var(--asa-color-muted) 50%, transparent 50%);
+  background-position: calc(100% - 19px) calc(50% - 1px), calc(100% - 14px) calc(50% - 1px);
+  background-size: 5px 6px, 5px 6px; background-repeat: no-repeat}
+
+/* ── Toggle: CSS-only switch, label + help left, track right ── */
+.uir-field-toggle { flex-direction: row; align-items: center; justify-content: space-between;
+  gap: var(--asa-space-lg); cursor: pointer}
+.uir-toggle-copy { display: flex; flex-direction: column; gap: var(--asa-space-xs); min-width: 0}
+.uir-switch { position: relative; flex: none; display: inline-flex}
+.uir-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0;
+  cursor: pointer}
+.uir-track { display: block; width: 42px; height: 24px; border-radius: 999px;
+  background: rgba(42, 38, 34, 0.22); border: 1px solid rgba(42, 38, 34, 0.12); position: relative;
+  transition: background-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+    box-shadow var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uir-thumb { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--asa-color-bg);
+  transition: transform var(--asa-motion-durationFast) var(--asa-motion-easeEmphasized)}
+.uir-switch input:checked + .uir-track { background: var(--asa-color-accent);
+  border-color: var(--asa-color-accent)}
+.uir-switch input:checked + .uir-track .uir-thumb { transform: translateX(18px)}
+.uir-switch input:focus-visible + .uir-track { outline: none; box-shadow: 0 0 0 2px rgba(244, 239, 225, 1), 0 0 0 4px rgba(232, 85, 45, 0.85)}
+.uir-switch input:disabled + .uir-track { opacity: 0.5}
+.uir-field-toggle:hover .uir-track { background: #2a262252; background: color-mix(in oklab, var(--asa-color-fg) 32%, transparent)}
+.uir-field-toggle:hover .uir-switch input:checked + .uir-track { background: var(--asa-color-accent)}
+
+/* ── Sticky save bar ── */
+.uir-savebar { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center;
+  justify-content: space-between; gap: var(--asa-space-md); flex-wrap: wrap;
+  background: var(--asa-color-surface); border-top: 1px solid rgba(42, 38, 34, 0.12);
+  padding: var(--asa-space-sm) var(--asa-space-md); margin-top: var(--asa-space-sm);
+  border-radius: var(--asa-radius-sm) var(--asa-radius-sm) 0 0; box-shadow: 0 -14px 32px -26px #2a262299; box-shadow: 0 -14px 32px -26px color-mix(in oklab, var(--asa-color-fg) 60%, transparent)}
+.uir-savebar-note { display: inline-flex; align-items: center; gap: var(--asa-space-sm);
+  color: var(--asa-color-muted); font-size: var(--asa-typography-scale-sm)}
+.uir-savebar-dot { width: 8px; height: 8px; border-radius: 50%; background: #ae7927; flex: none}
+.uir-savebar-actions { display: flex; gap: var(--asa-space-sm)}
+
+.uir-btn { display: inline-flex; align-items: center; justify-content: center; height: 36px;
+  padding: 0 var(--asa-space-lg); border-radius: var(--asa-radius-md); cursor: pointer;
+  font-family: var(--asa-typography-bodyFamily); font-size: var(--asa-typography-scale-sm);
+  font-weight: var(--asa-typography-weightBold); border: 1px solid transparent;
+  transition: background-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+    border-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+    box-shadow var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uir-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(244, 239, 225, 1), 0 0 0 4px rgba(232, 85, 45, 0.85)}
+.uir-btn:disabled { opacity: 0.55; cursor: not-allowed}
+.uir-btn-primary { background: var(--asa-color-accent); border-color: var(--asa-color-accent);
+  color: var(--asa-color-bg)}
+.uir-btn-primary:hover { background: #cb502e; background: color-mix(in oklab, var(--asa-color-accent) 86%, var(--asa-color-fg));
+  border-color: #cb502e;
+  border-color: color-mix(in oklab, var(--asa-color-accent) 86%, var(--asa-color-fg))}
+.uir-btn-ghost { background: transparent; color: var(--asa-color-fg); border-color: rgba(42, 38, 34, 0.22)}
+.uir-btn-ghost:hover { background: rgba(42, 38, 34, 0.045)}
+
+/* ── Empty state ── */
+.uir-empty { display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: var(--asa-space-sm); padding: var(--asa-space-2xl) var(--asa-space-lg);
+  background: var(--asa-color-surface); border: 1px dashed rgba(42, 38, 34, 0.22);
+  border-radius: var(--asa-radius-lg)}
+.uir-empty-title { margin: 0; font-family: var(--asa-typography-displayFamily);
+  font-weight: var(--asa-typography-weightBold); font-size: var(--asa-typography-scale-lg)}
+.uir-empty-body { margin: 0; color: var(--asa-color-muted); font-size: var(--asa-typography-scale-sm);
+  line-height: 1.5; max-width: 38ch}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .uir-card { grid-template-columns: 1fr; gap: var(--asa-space-lg)}
+  .uir-card-desc { max-width: none}
+}
+@media (max-width: 480px) {
+  .uir-card { padding: var(--asa-space-md); border-radius: var(--asa-radius-md)}
+  .uir-savebar { padding: var(--asa-space-sm)}
+  .uir-savebar-actions { width: 100%}
+  .uir-savebar-actions .uir-btn { flex: 1 1 0}
+}
+
+</style>
+</head>
+<body>
+<div class="uis-root uis-topbar-tabs">
+<header data-asa-section="0" class="uis-topbar">
+<a class="uis-brand" href="#"><span class="uis-brand-tile" aria-hidden="true">F</span><span class="uis-brand-name">Food</span></a>
+<nav class="uis-tabs" aria-label="Primary"><a class="uis-tab" href="#">Overview</a><a class="uis-tab uis-active" href="#" aria-current="page">Orders</a><a class="uis-tab" href="#">Menu</a><a class="uis-tab" href="#">Couriers</a><a class="uis-tab" href="#">Customers</a><a class="uis-tab" href="#">Settings</a></nav>
+<button class="uis-user" type="button" aria-label="Account: M. Straka">
+<span class="uis-user-init" aria-hidden="true">MS</span>
+<span class="uis-user-meta"><span class="uis-user-name">M. Straka</span><span class="uis-user-role">Account</span></span>
+</button>
+</header>
+<div class="uis-band">
+<div class="uis-band-in">
+<div class="uis-band-lead"><nav class="uis-crumbs" aria-label="Breadcrumb"><a class="uis-crumb" href="#">Food</a><span class="uis-crumb-sep" aria-hidden="true">›</span><span class="uis-crumb-here" aria-current="page">Orders</span></nav><h1 class="uis-band-title">Orders</h1></div>
+<button class="uis-btn" type="button">New Order</button>
+</div>
+</div>
+<main data-asa-section="1" class="uis-column"><div class="uis-region"><div class="uir-settings">
+<section data-asa-section="2" class="uir-card">
+<div class="uir-card-rail">
+<h3 class="uir-card-title">Storefront</h3>
+<p class="uir-card-desc">What customers see when your kitchen is open.</p>
+</div>
+<div class="uir-card-fields">
+<label class="uir-field">
+<span class="uir-label">Store name</span>
+<input class="uir-input" type="text" value="Ember Kitchen" />
+
+</label>
+<label class="uir-field">
+<span class="uir-label">Cuisine</span>
+<select class="uir-select"><option selected>Contemporary</option><option>Comfort</option><option>Market</option><option>Tasting</option></select>
+
+</label>
+<label class="uir-field uir-field-toggle">
+<span class="uir-toggle-copy"><span class="uir-label">Accepting orders</span><span class="uir-help">Pause during rush without closing the store.</span></span>
+<span class="uir-switch"><input type="checkbox" checked /><span class="uir-track"><span class="uir-thumb"></span></span></span>
+</label>
+</div>
+</section>
+<section data-asa-section="3" class="uir-card">
+<div class="uir-card-rail">
+<h3 class="uir-card-title">Delivery</h3>
+<p class="uir-card-desc">Zones, couriers and hand-off rules.</p>
+</div>
+<div class="uir-card-fields">
+<label class="uir-field">
+<span class="uir-label">Delivery radius (km)</span>
+<input class="uir-input" type="text" value="6" />
+
+</label>
+<label class="uir-field">
+<span class="uir-label">Courier hand-off notes</span>
+<textarea class="uir-textarea" rows="3">Ring twice. Leave at the bench if no answer.</textarea>
+
+</label>
+<label class="uir-field uir-field-toggle">
+<span class="uir-toggle-copy"><span class="uir-label">Contactless by default</span></span>
+<span class="uir-switch"><input type="checkbox" checked /><span class="uir-track"><span class="uir-thumb"></span></span></span>
+</label>
+</div>
+</section>
+<div class="uir-savebar">
+<span class="uir-savebar-note"><span class="uir-savebar-dot"></span>Unsaved changes</span>
+<div class="uir-savebar-actions">
+<button class="uir-btn uir-btn-ghost" type="button">Discard</button>
+<button class="uir-btn uir-btn-primary" type="button">Save changes</button>
+</div>
+</div>
+</div></div></main>
+</div>
+
+<style id="asa-reveal-failsafe">[data-asa-seen]{opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}</style>
+<script id="asa-reveal-failsafe-js">(function(){try{var SEL="[class*=\"reveal\" i],[class*=\"fade-in\" i],[class*=\"fade-up\" i],[class*=\"fadein\" i],[class*=\"animate-in\" i],[class*=\"slide-in\" i],[class*=\"scroll-in\" i],[class*=\"appear\" i],[data-reveal],[data-animate],[data-aos],[data-scroll]",ENT="[class*=\"warp\" i],[class*=\"entrance\" i]";var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;function q(s){try{return[].slice.call(document.querySelectorAll(s))}catch(e){return[]}}function see(el){try{el.setAttribute('data-asa-seen','')}catch(e){}}function seeAll(){q(SEL).forEach(see);q(ENT).forEach(see)}addEventListener('error',seeAll,true);addEventListener('unhandledrejection',seeAll);function start(){try{var els=q(SEL),ent=q(ENT);if(!els.length&&!ent.length)return;if(reduce||!('IntersectionObserver'in window)){seeAll();return}if(els.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){see(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -4% 0px',threshold:0.01});els.forEach(function(el){io.observe(el)})}setTimeout(seeAll,4500)}catch(e){seeAll()}}if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();}catch(e){try{document.documentElement.setAttribute('data-asa-failsafe-error','')}catch(_){}}})();</script>
+</body>
+</html>

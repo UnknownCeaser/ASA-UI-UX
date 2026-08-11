@@ -21,6 +21,11 @@ import { getArchetype } from "../archetypes/index.js";
 import { selectArchetypes } from "../archetypes/select.js";
 import { resolveDesignSystem } from "../design-system/index.js";
 import { JobCostMeter, type CostSnapshot } from "../generation/cost-meter.js";
+import {
+  authorIdentity,
+  mergeAuthoredIdentity,
+  type AuthoredIdentity,
+} from "../generation/identity-author.js";
 import type { DesignSystem } from "../design-system/types.js";
 import { canonicalV7Json, loadV7Artifact, v7Sha256 } from "./artifacts.js";
 import { assessV7PublishEligibility } from "./publishing.js";
@@ -69,11 +74,13 @@ export type StandaloneV7GenerationResult =
 
 export interface StandaloneV7Deps extends Pick<
   V7ShadowGenerationDeps,
-  "authorMode" | "distinctivenessMode" | "maxToolCalls" | "maxArtistryRepairs" | "registerMode"
+  "authorMode" | "distinctivenessMode" | "maxToolCalls" | "maxArtistryRepairs" | "registerMode" | "seedMode"
   | "createCreativeAssetSurface" | "loadArtistryCapabilities" | "runAgent" | "visualJudge" | "evaluateVisual"
 > {
   mode?: V7GenerationMode;
   meter?: JobCostMeter;
+  /** Creative-director pass before the identity is locked. Null preserves the canonical archetype. */
+  createIdentityTake?: (archetype: NonNullable<ReturnType<typeof getArchetype>>, prompt: string, meter: JobCostMeter) => Promise<AuthoredIdentity | null>;
   /** Injected so the orchestration is testable without a database or object store. */
   chooseArchetype?: (prompt: string, meter: JobCostMeter) => Promise<string | undefined>;
   runGeneration?: typeof runV7ShadowGeneration;
@@ -106,6 +113,42 @@ async function defaultChooseArchetype(prompt: string, meter: JobCostMeter): Prom
   return result.archetypes[0]?.id;
 }
 
+async function defaultCreateIdentityTake(
+  archetype: NonNullable<ReturnType<typeof getArchetype>>,
+  prompt: string,
+  meter: JobCostMeter,
+): Promise<AuthoredIdentity | null> {
+  return authorIdentity(archetype, prompt, { meter });
+}
+
+/** Resolve and lock the authored take once. Everything downstream receives the committed system. */
+export function resolveStandaloneDesignSystem(
+  archetype: NonNullable<ReturnType<typeof getArchetype>>,
+  prompt: string,
+  designId: string,
+  variantSeed: number | undefined,
+  take: AuthoredIdentity | null,
+): DesignSystem {
+  const identity = take ? mergeAuthoredIdentity(archetype, take) : archetype;
+  const designSystem = resolveDesignSystem(identity, {
+    id: `ds_${designId}`,
+    prompt,
+    ...(variantSeed === undefined ? {} : { variantSeed }),
+    ...(take?.layoutVariant === undefined ? {} : { layoutVariant: take.layoutVariant }),
+    ...(take?.palette ? { palette: take.palette } : {}),
+  });
+  if (take?.displayFace) {
+    const current = designSystem.tokens.typography.displayFamily;
+    designSystem.tokens.typography.displayFamily = {
+      ...current,
+      family: [take.displayFace, ...current.family.slice(1)],
+    };
+  }
+  if (take?.voice) designSystem.voice = take.voice;
+  if (take?.antiPatterns) designSystem.antiPatterns = take.antiPatterns;
+  return designSystem;
+}
+
 /**
  * Generates a page with V7 alone and, when it passes both gates, publishes it so `/design-file/:id`
  * serves it. Never throws for an expected outcome — a refusal is a status, because the caller is a
@@ -135,13 +178,17 @@ export async function runStandaloneV7Generation(
     const archetype = getArchetype(chosen);
     if (!archetype) return { status: "skipped", designId, reason: `unknown_archetype:${chosen}` };
 
-    // The whole V6 dependency, replaced: a pure synchronous resolve. No composition, no assets, no
-    // provider call — the identity a V7 page needs is derivable from the archetype and the prompt.
-    const designSystem = resolveDesignSystem(archetype, {
-      id: `ds_${designId}`,
-      prompt: input.prompt,
-      ...(input.variantSeed === undefined ? {} : { variantSeed: input.variantSeed }),
-    });
+    // V7 now gets the same creative-director pass as V5 before the identity lock. It remains
+    // fail-open inside authorIdentity: a disabled, unavailable, or invalid author returns null and
+    // produces the byte-compatible canonical system.
+    const authoredTake = await (deps.createIdentityTake ?? defaultCreateIdentityTake)(archetype, input.prompt, meter);
+    const designSystem = resolveStandaloneDesignSystem(
+      archetype,
+      input.prompt,
+      designId,
+      input.variantSeed,
+      authoredTake,
+    );
 
     const styleIntent: StyleIntent = {
       archetypeId: archetype.id,
@@ -159,6 +206,7 @@ export async function runStandaloneV7Generation(
       ...(deps.distinctivenessMode ? { distinctivenessMode: deps.distinctivenessMode } : {}),
       ...(deps.registerMode ? { registerMode: deps.registerMode } : {}),
       ...(deps.maxToolCalls === undefined ? {} : { maxToolCalls: deps.maxToolCalls }),
+      ...(deps.seedMode ? { seedMode: deps.seedMode } : {}),
       ...(deps.maxArtistryRepairs === undefined ? {} : { maxArtistryRepairs: deps.maxArtistryRepairs }),
       ...(deps.createCreativeAssetSurface ? { createCreativeAssetSurface: deps.createCreativeAssetSurface } : {}),
       ...(deps.loadArtistryCapabilities ? { loadArtistryCapabilities: deps.loadArtistryCapabilities } : {}),

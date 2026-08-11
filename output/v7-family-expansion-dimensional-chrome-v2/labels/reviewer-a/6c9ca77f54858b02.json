@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-a",
+  "blindId": "6c9ca77f54858b02",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Fog-observatory carries the editorial Common Field masthead/lead-report/stories-grid structure well, with a distinct pale desaturated-mint headline color and a teal wireframe deterministic scene set against faint horizontal scan-line grid, giving an atmospheric observatory read. System-manifest ledger table reinforces the governed-editorial register. The wireframe scene motif echoes chrome-foundry shape language just recolored, slightly capping signature distinctiveness. No overflow or illegible text; recomposes cleanly across viewports.",
+  "judgedAt": "2026-07-24T20:11:45.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:bffa84ee0933ea6f197c1874fcf9fdbc443b0c96168eeb35549f6dbf12caf5a9",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T20:11:45.000Z"
+  }
+}

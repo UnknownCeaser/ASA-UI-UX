@@ -1,0 +1,15 @@
+{
+  "blindId": "2091bbbbc9e4cb4a",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy"],
+  "confidence": 3,
+  "rationale": "A dark navy/mint 'survey deck' identity for Foldspace, opening with a two-column banner (section_scene_register_wide) pairing a single glowing oval-ring graphic with 'Foldspace, sighted across the floor,' followed by a second, purely-typographic intro block (section_hero_main_wide, 'The floor, mapped before you arrive.') that sits on a plain dark gradient with no image or texture at all. The copy is reasonably concrete — 'What the deck reports' states real product mechanics ('Reserve a desk from a real floor map, and see exactly where you'll sit before you book,' 'Every desk shows team schedules alongside who else is in for the day') rather than pure mood language, and the mint CTA band flips to a light background for good rhythm. The gap is visual: 'floor maps' and 'team schedules' are the two headline features named in the brief and repeated four separate times across the hero, scene register, observation log, and features section, yet neither is ever shown as an actual floor plan or schedule graphic anywhere on the page — the only illustration in the entire page is the single abstract oval ring, and the page's most prominent section (the plain-background hero) carries no visual identity at all. Compared to sibling designs in this review set that pair similarly abstract copy with a richer, more resolved visual system, this one feels thinner and less committed at exactly the point (the hero) where a visual signature should be strongest. Observed defects: weak-hierarchy | section_hero_main_wide and section_scene_register_wide — 'floor maps' is the product's lead feature per the brief, but across the whole page there is no map, plan, or schedule graphic, only one repeated abstract oval shape and restated text, so a reader cannot see what the core deliverable actually looks like.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "full-page:wide", "section:hero_main_wide", "section:scene_register_wide", "section:ledger_register_narrow", "section:cta_main_wide", "section:footer_main_narrow"]
+  }
+}

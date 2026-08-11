@@ -1,6 +1,7 @@
 import {
   v7ShadowConfig,
   type V7AuthorMode,
+  type V7SeedMode,
   type V7DistinctivenessMode,
   type V7GenerationMode,
   type V7RegisterMode,
@@ -77,6 +78,8 @@ export type V7ShadowGenerationResult =
 export interface V7ShadowGenerationDeps {
   mode?: V7GenerationMode;
   authorMode?: V7AuthorMode;
+  /** How much of the page the engine writes before the author arrives. */
+  seedMode?: V7SeedMode;
   maxToolCalls?: number;
   runAgent?: RunAuthoringAgent;
   persist?: typeof persistV7Artifact;
@@ -136,6 +139,11 @@ export async function runV7ShadowGeneration(
     return { status: "skipped", reason: "unsupported_archetype" };
   }
   const intent = createFallbackIntentPlan(input.prompt);
+  // The lexicon's recall is unknown outside its own calibration corpus, and a board cannot measure
+  // it — only live prompts can. One line per generation: what the classifier saw, so misses can be
+  // read out of production logs instead of discovered by a reviewer three rounds later.
+  const promised = intent.sections.flatMap((section) => section.deliverable ? [`${section.deliverable.kind}:${section.deliverable.phrase}`] : []);
+  console.info(`[asa-v7] deliverables ${promised.length > 0 ? promised.join(" + ") : "none"} :: ${input.prompt.slice(0, 120)}`);
   if (intent.pageKind !== "marketing" && intent.pageKind !== "editorial") {
     return { status: "skipped", reason: "unsupported_page_kind" };
   }
@@ -186,6 +194,7 @@ export async function runV7ShadowGeneration(
         identity,
         assets: authoringAssets,
         maxToolCalls: deps.maxToolCalls ?? config.maxToolCalls,
+        seedMode: deps.seedMode ?? config.seedMode,
         meter,
         creativeAssetGenerator: creativeSurface.generator,
         ...(effectiveStyleIntent ? { styleIntent: effectiveStyleIntent } : {}),

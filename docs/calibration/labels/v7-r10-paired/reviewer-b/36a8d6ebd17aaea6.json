@@ -1,0 +1,13 @@
+{
+  "blindId": "36a8d6ebd17aaea6",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 5,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "A 'foundry floor' library identity: a black marbled-ink hero texture (footer literally names it — 'read like a foundry floor: poured, logged, and returned'), a burnt-orange accent, and a bespoke illustration of vertical book-spine bars with one glowing orange spine standing in for a returned volume, plus soft lamp-glow circles. This is a genuinely distinctive, on-brief visual metaphor, not a reused stock treatment. Structure and copy are tightly plotted: a quarterly 'A year of borrowing, logged' data table (Q1–Q4, each with a specific observed trend — return-line lengthening after holidays, exam-season study-room bookings, summer reading lists, renewal upticks) grounds the brief's lending-data study; the lead investigation 'The Ledger Behind the Locked Branch' / 'The Six PM That Never Came Back' gives the piece real narrative stakes with a strong pull-quote ('What leaves the building comes back — until, in one branch, it stopped.'). The four-part breakdown (essays / ledger / investigation / reading the edition) explains how the three dispatches interrelate, which is unusually thoughtful editorial scaffolding. A sticky-feeling contents strip under the nav (EDITION 01 / ESSAYS FROM THE PUBLIC LIBRARY / A YEAR OF LENDING / A LEAD INVESTIGATION) reinforces wayfinding at both narrow and wide. The system holds cleanly across all three viewports: the marbled hero and orange rule scale without distortion, the two-column investigation grid stacks on narrow, and the ledger table's Quarter/What-the-desk-saw columns restack legibly. Observed defects: none found.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:ledger_register", "section:ticker_register", "section:scene_register", "section:article_main", "section:stories_main", "section:footer_main"] }
+}

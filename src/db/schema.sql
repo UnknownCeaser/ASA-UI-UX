@@ -87,10 +87,33 @@ CREATE TABLE IF NOT EXISTS workbench_pages (
   title       TEXT,
   html        TEXT NOT NULL,
   doc_ref     TEXT,
+  active_v7_run_id TEXT,
   created_at  TIMESTAMPTZ DEFAULT now()
 );
 -- One page per (system, idx): idx is the page's stable position, not a duplicate-able tag.
 CREATE UNIQUE INDEX IF NOT EXISTS workbench_pages_system_idx ON workbench_pages (system_id, idx);
+
+-- Immutable PageDocument history. Drafts deliberately never enter this table.
+CREATE TABLE IF NOT EXISTS workbench_page_revisions (
+  run_id          TEXT PRIMARY KEY,
+  tenant_id       TEXT NOT NULL DEFAULT 'default',
+  system_id       UUID NOT NULL REFERENCES design_systems(id) ON DELETE CASCADE,
+  page_id         UUID NOT NULL REFERENCES workbench_pages(id) ON DELETE CASCADE,
+  parent_run_id   TEXT REFERENCES workbench_page_revisions(run_id),
+  document        JSONB NOT NULL,
+  rendered_html   TEXT NOT NULL,
+  document_digest TEXT NOT NULL,
+  rendered_digest TEXT NOT NULL,
+  provenance      JSONB NOT NULL,
+  client_identity JSONB NOT NULL,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS workbench_page_revisions_page_created_idx
+  ON workbench_page_revisions (tenant_id, page_id, created_at DESC);
+
+-- Idempotent upgrade path for databases created before MCP-native revisions.
+ALTER TABLE workbench_pages ADD COLUMN IF NOT EXISTS active_v7_run_id TEXT;
+ALTER TABLE workbench_pages ADD COLUMN IF NOT EXISTS published_v7_run_id TEXT;
 
 -- Bench-generated assets for a system, one row per slot. `source` is the editable
 -- bench IR (regenerable/re-themeable); `rendered_path` is the served sidecar URL of
@@ -109,6 +132,27 @@ CREATE TABLE IF NOT EXISTS asset_manifest (
   updated_at      TIMESTAMPTZ DEFAULT now(),
   UNIQUE (system_id, slot)
 );
+
+-- Immutable editable source sidecars. PageDocument stores only {assetId, revision}.
+CREATE TABLE IF NOT EXISTS asset_source_revisions (
+  asset_id        UUID NOT NULL REFERENCES asset_manifest(id) ON DELETE CASCADE,
+  revision        INTEGER NOT NULL,
+  tenant_id       TEXT NOT NULL DEFAULT 'default',
+  system_id       UUID NOT NULL REFERENCES design_systems(id) ON DELETE CASCADE,
+  schema_version  INTEGER NOT NULL,
+  parent_revision INTEGER,
+  source          JSONB NOT NULL,
+  source_digest   TEXT NOT NULL,
+  rendered_digest TEXT NOT NULL,
+  rendered_artifact JSONB,
+  tokens_consumed JSONB NOT NULL DEFAULT '[]'::jsonb,
+  provenance      JSONB NOT NULL,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (asset_id, revision)
+);
+ALTER TABLE asset_source_revisions ADD COLUMN IF NOT EXISTS rendered_artifact JSONB;
+CREATE INDEX IF NOT EXISTS asset_source_revisions_system_idx
+  ON asset_source_revisions (tenant_id, system_id, asset_id, revision DESC);
 
 -- ─────────────────────────────────────────────────────────────────────────────
 -- Generation jobs + SSE event log (durable feed)

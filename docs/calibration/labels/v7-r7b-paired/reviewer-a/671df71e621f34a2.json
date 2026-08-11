@@ -1,0 +1,28 @@
+{
+  "blindId": "671df71e621f34a2",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": ["broken-or-missing-asset", "broken-layout"],
+  "confidence": 4,
+  "rationale": "A public-library journal staged as a foundry log: black with an amber accent, an orange-outlined ticker running under the nav, an orange-lit pour column over a slab in the scene register, an orange-framed 'Batch manifest' table serving as contents, and copy that commits to the metaphor throughout. The ticker and pour-column pairing is a strong, describable signature and the lead investigation is well set in two columns with a full-measure pull quote. The middle of the page undoes it. Two vast near-white silver-and-lime abstracts, captioned as molten metal mid-pour, read cold rather than hot, introduce a green that appears nowhere else in the palette, and occupy roughly 1840px of the page - and they stand in for the reading-room photo series the brief specified, which is never shown. The run sheet also drops to an unrelated light grey typeface. Observed defects: figure_pour_field and figure_pour_plate at wide - both are near-white silver/lime liquid abstracts captioned as molten metal, contradicting their captions and the black-and-amber palette, and together consuming about a third of the page height | figure_pour_field and figure_pour_plate at wide - no reading-room photography appears anywhere; these abstracts are the page's entire image set | figure_pour_field at wide - the plate is inset ~30px from the left edge but runs flush to x=1440 on the right, so its margins are visibly asymmetric | stories_main at wide - 'The run sheet' and all three item titles use a light, wide, low-contrast grey typeface that matches nothing else on the page | stories_main at wide - all three rows end near the halfway mark, leaving the right half of each row empty | ledger_register at wide - the manifest's explanatory line is centred beneath a left-aligned 'Batch manifest, edition 01' heading | masthead_main at wide - the white headline sits over a mid-grey liquid-metal photograph unrelated to a library, with contrast dipping across the lighter passages | ticker_register at medium and narrow - the ticker breaks into a three-line stacked block and loses its strip character",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:ticker_register",
+    "section:masthead_main",
+    "section:scene_register",
+    "section:ledger_register",
+    "section:figure_pour_field",
+    "section:stories_main",
+    "section:figure_pour_plate",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

@@ -2,6 +2,13 @@ import { Value } from "@sinclair/typebox/value";
 import type { Diagnostic, PageDocument, PageNode, ValidationResult } from "./contracts.js";
 import { PageDocumentSchema } from "./schemas.js";
 
+/**
+ * The one absolute path where implementation may enter a document — Rung 4 of
+ * docs/ASA_V8_LADDER.md. Absolute, never a suffix: see the guard below for why that distinction is
+ * the whole security property.
+ */
+const ESCAPE_HATCH_AUTHORED_PATH = "/artistry/escapeHatch/authored";
+
 const MAX_DEPTH = 24;
 const MAX_NODES = 512;
 const MAX_STRING_LENGTH = 20_000;
@@ -56,7 +63,16 @@ function inspectValue(value: unknown, path: string, diagnostics: Diagnostic[], s
     value.forEach((item, index) => inspectValue(item, `${path}/${index}`, diagnostics, seen));
   } else {
     for (const [key, child] of Object.entries(value)) {
-      if (FORBIDDEN_KEYS.has(key)) {
+      // The single sanctioned place implementation may enter a document, and the reason the rule
+      // holds everywhere else. `html`/`css` are forbidden in PROPS because that is smuggling — it
+      // routes around the catalog with nothing checking the result. The authored escape hatch is the
+      // opposite: it is declared, it names a fallback, `sanitizeArtistryFragment` refuses it
+      // fail-closed, the schema caps its size, and every downstream gate reads what it rendered.
+      // ANCHORED to the document root, not suffix-matched. A suffix test would exempt any nested
+      // object that happened to sit at `…/artistry/escapeHatch/authored` — a node's props could
+      // carry that shape and smuggle `html` through the one guard that exists to stop exactly that.
+      // Anywhere but this single absolute path, this is still a hard error.
+      if (FORBIDDEN_KEYS.has(key) && path !== ESCAPE_HATCH_AUTHORED_PATH) {
         diagnostics.push({
           code: "V7_DOCUMENT_UNSAFE_VALUE",
           severity: "error",

@@ -1,0 +1,13 @@
+{
+  "blindId": "d6ac6faf5ed6833f",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 2,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "'Common Hours, Edition 01' is a library data-desk issue and it is written with real rigour. Its signature is an evidence discipline stated in the footer (detail-19-wide: 'Every figure we print appears beside the record it came from') and then actually kept: detail-11-wide carries both a Source and a Method note ('Bars are indexed to the year's strongest month, July, at 100... renewals are excluded'), detail-13-wide gives a full nine-row collection table with shares and year-on-year deltas in orange, detail-17-wide's investigation closes with 'Figures in this investigation are taken from the lending record printed in this edition. Corrections are read at the desk', and the footer even has a PROVENANCE column. The numbers agree across all of it — 214,600 total, 72,400 fiction, 38,600 children's, July 21,300, December 13,500, spread 7,800, audiobooks +14.2 and ebooks +11.6 — which is rarer than it should be. The prose in detail-17-wide is the best on the page ('A circulation figure is a cast object: it takes the shape of the mould it was poured into'). What sinks it is that the chart, the one asset the whole edition rests on, does not work. In detail-11-wide the twelve bars share no baseline: the bottom edges step raggedly month to month (JAN sits visibly higher than FEB, JUL and DEC float higher still), so nothing can be compared by eye, and JUL — annotated 'Strongest month of the year' — does not read as the tallest bar; JAN at 19,800 appears taller than JUL at 21,300. The value labels inherit the same ragged baseline. Second, detail-12-narrow collapses the table's intro into a one-word column: 'Twelve / months / of / loans / at / one / public / library / system.' Third, in detail-01-wide the orange-bordered 'lead investigation' panel is left-flush and stops roughly 190px short of the right edge, leaving a dead strip beside it while every neighbouring section runs full width. detail-15-wide's contents grid and the narrow card transform of the collection table are both clean.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 8}
+}

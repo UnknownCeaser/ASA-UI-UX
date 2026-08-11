@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-a",
+  "blindId": "728dd8aa3ca81b68",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Editorial Common Field content in a muted teal/fog palette with subtle horizontal scanline banding behind the deterministic scene gives fog-observatory a distinct atmospheric identity separate from its chrome-foundry and parallax-atrium siblings. Compact system-manifest ledger, stories grid, and lead article all read cleanly with left-aligned hierarchy across viewports.",
+  "judgedAt": "2026-07-24T19:18:14.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:cdda322bf35d3fa787b3957d0fc8dc90386c22c16ddb6f7db7a58df886644f15",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:18:14.000Z"
+  }
+}

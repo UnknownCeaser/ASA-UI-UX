@@ -1,0 +1,15 @@
+{
+  "blindId": "63295701018000e7",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "A technical, glass-and-cyan identity for Trace North: a fluted-glass ribbed texture runs through the hero, the 'One volume, every trace' material study, and the CTA band, giving the page a distinct machined/architectural feel appropriate to an infrastructure product, and it's honestly captioned as a 'material study' rather than pretending to be a screenshot. Unlike a purely atmospheric page, the copy here is specific to the product: section_features_main_wide ('How teams read the system') names three real capabilities with concrete mechanics — 'Every service, queue, and datastore appears in one live dependency graph,' 'Pull two timelines into the same view, same services, same window, and see exactly where one incident diverged from the last,' 'Every alert links back through the same map, so engineers move from first signal to root cause' — which directly answers the brief's ask to compare incidents and understand distributed systems, even without a literal dashboard screenshot. The scene register's nested translucent rectangles ('Walk the trace, floor by floor') function as an abstract system/dependency-map illustration that reinforces rather than distracts from that copy. Nav (Platform/Incidents), hero, and footer stay consistent, CTAs repeat clearly ('Start technical trial'), and the hero and texture panels reflow without clipping from viewport_wide to viewport_narrow. This reads as a credible, coherent B2B technical marketing page; the main limitation is that all supporting imagery stays abstract/architectural rather than ever showing a concrete product view, which keeps the page one level removed from the tool it's selling.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "full-page:wide", "section:media_register_wide", "section:scene_register_wide", "section:features_main_wide", "section:footer_main_narrow", "section:cta_main_wide"]
+  }
+}

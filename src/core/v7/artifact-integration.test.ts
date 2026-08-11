@@ -542,7 +542,7 @@ test("editorial direct generation compiles and round-trips entirely from the loc
   assert.equal(completed.artifact.compiled.kind, "editorial");
   assert.deepEqual(
     completed.artifact.compiled.nodes.map((node) => node.component),
-    ["Navbar", "EditorialMasthead", "DataLedger", "StoryIndex", "ArticleBody", "Footer"],
+    ["Navbar", "DataLedger", "EditorialMasthead", "StoryIndex", "ArticleBody", "Footer"],
   );
   const loaded = await loadV7Artifact("v7_legacy_editorial", { store, tenantId: "tenant_test" });
   assert.equal(loaded.ok, true, JSON.stringify(loaded.diagnostics));

@@ -1,0 +1,13 @@
+{
+  "blindId": "9bb9e053d143d85f",
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 5,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Same black marbled-ink/glowing-bar identity as its counterpart, but this version pushes the brief's specifics much further: 'Service tiers and turnaround' is a genuine three-column pricing table (Tier / Scope / Turnaround) with concrete, trade-accurate scope per tier — Standard Service (bias check, tube swap, filter cap inspection, safety test), Full Restoration (complete recap, transformer test, chassis reflow, alignment), Concours Restoration (full rebuild to original spec with cosmetic refinish) — which is exactly the service-tier/turnaround-time comparison the brief calls for and reads as something a real shop would post. CTAs are also more concrete and on-domain ('Book a repair' rather than a generic 'Reserve directly'), and the nav (Service Tiers / Turnaround / Book Now) mirrors the page's actual structure. The three-column table restacks cleanly into a legible single-column layout at narrow width without truncating any scope text. Held back only slightly by the same gap as its sibling: no photography of an actual amplifier or workbench anywhere on the page, leaving the tiers' credibility resting on copy alone rather than visual evidence of the work. Observed defects: none rising to a hard defect — the missing product photography is a real gap but is offset by the level of concrete, checkable detail in the service-tier table itself, which does the trust-building work that imagery would otherwise carry.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:ledger_register", "section:footer_main"] }
+}

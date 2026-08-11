@@ -55,6 +55,8 @@ export interface RenderCinemagraphOptions {
   size?: number;
   /** Cap on inlined frames (size/smoothness tradeoff); fps scales to preserve duration. Default 48. */
   maxFrames?: number;
+  /** Asset-revision compilation must never substitute an unrelated demo when authored IR fails. */
+  failClosed?: boolean;
 }
 
 /** W4(c): options for the per-part rigged-subject cinemagraph (decompose → ingest → rig → render). */
@@ -282,6 +284,7 @@ export function createInProcessScopperClient(opts: ScopperClientOptions = {}): S
         try {
           return await renderSpec(o.spec, maxFrames);
         } catch (err) {
+          if (o.failClosed) throw err;
           console.error("[asa] scopper spec render failed; falling back to demo scene:", err instanceof Error ? err.message : err);
         }
       }

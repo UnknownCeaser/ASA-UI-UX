@@ -1,0 +1,170 @@
+[
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "3f5074300046ed12",
+  "board": "r8",
+  "itemId": "mercury-atelier-marketing"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "c9bfa4cac6f7f178",
+  "board": "r10",
+  "itemId": "mercury-atelier-marketing"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "da3412306922fac9",
+  "board": "r8",
+  "itemId": "mercury-atelier-editorial"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "dc739df8c6bad7b3",
+  "board": "r10",
+  "itemId": "mercury-atelier-editorial"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "1021782901ab9044",
+  "board": "r8",
+  "itemId": "chrome-foundry-marketing"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "5e278a58b38cbd43",
+  "board": "r10",
+  "itemId": "chrome-foundry-marketing"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "ee5ee147054aff48",
+  "board": "r8",
+  "itemId": "chrome-foundry-editorial"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "8062bca582c3ccbb",
+  "board": "r10",
+  "itemId": "chrome-foundry-editorial"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "63295701018000e7",
+  "board": "r8",
+  "itemId": "parallax-atrium-marketing"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "a75517734568e6c2",
+  "board": "r10",
+  "itemId": "parallax-atrium-marketing"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "2091bbbbc9e4cb4a",
+  "board": "r8",
+  "itemId": "fog-observatory-marketing"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "89797fd2faf6f3d2",
+  "board": "r10",
+  "itemId": "fog-observatory-marketing"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "ed69b9d9b979c94e",
+  "board": "r8",
+  "itemId": "fog-observatory-editorial"
+ },
+ {
+  "reviewerId": "reviewer-a",
+  "blindId": "cd341cc1058af150",
+  "board": "r10",
+  "itemId": "fog-observatory-editorial"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "909dedb77e2cec16",
+  "board": "r8",
+  "itemId": "mercury-atelier-marketing"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "f98ee222c6fa5755",
+  "board": "r10",
+  "itemId": "mercury-atelier-marketing"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "a0f68c0835416718",
+  "board": "r8",
+  "itemId": "mercury-atelier-editorial"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "63d4cb46b6324b18",
+  "board": "r10",
+  "itemId": "mercury-atelier-editorial"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "9bb9e053d143d85f",
+  "board": "r8",
+  "itemId": "chrome-foundry-marketing"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "d89a8a78e941ffa6",
+  "board": "r10",
+  "itemId": "chrome-foundry-marketing"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "aeb5045bc29f2ecb",
+  "board": "r8",
+  "itemId": "chrome-foundry-editorial"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "36a8d6ebd17aaea6",
+  "board": "r10",
+  "itemId": "chrome-foundry-editorial"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "c9f70e604dec38dd",
+  "board": "r8",
+  "itemId": "parallax-atrium-marketing"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "9060fa688a0db434",
+  "board": "r10",
+  "itemId": "parallax-atrium-marketing"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "1ecafc00e7115647",
+  "board": "r8",
+  "itemId": "fog-observatory-marketing"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "cb6be5db3d74c488",
+  "board": "r10",
+  "itemId": "fog-observatory-marketing"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "bdd08d43a3f2019f",
+  "board": "r8",
+  "itemId": "fog-observatory-editorial"
+ },
+ {
+  "reviewerId": "reviewer-b",
+  "blindId": "3e30f87b6afc8f41",
+  "board": "r10",
+  "itemId": "fog-observatory-editorial"
+ }
+]

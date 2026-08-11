@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-b",
+  "blindId": "a41a8d3f1bc0f4f3",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Fog-observatory register on a technical Trace North brand: teal accent + faint grid backdrop under hero, System manifest ledger table, wireframe scene. Structurally very close to the mercury-atelier item (same numbered nav/hero/scene/ledger/details/CTA skeleton), so the register reads mainly through color rather than a distinct compositional move. Clean recomposition, no defects.",
+  "judgedAt": "2026-07-24T20:07:26.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:b09ec693858fcc5e92798f0342afa02494474d0173dc2a5f3e448c0f63d7477c",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:scene_register",
+      "section:hero_main",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T20:07:26.000Z"
+  }
+}

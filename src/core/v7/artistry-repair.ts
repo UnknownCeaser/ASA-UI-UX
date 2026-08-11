@@ -270,13 +270,30 @@ export async function runV7DistinctivenessRepairLoop(
   let captures: readonly V7CapturedCandidate[] = [];
   let stalled = false;
 
+  let previousDocument = document;
+  let currentCandidateId = "";
   for (let iteration = 0; ; iteration++) {
-    const prepared = prepareV7VisualCandidateSet(document, options.prompt, options.designSystem, options.assets ?? []);
-    report = await evaluate(prepared.candidates, {
-      ...(options.judge ? { judge: options.judge } : {}),
-      onCaptured: (value) => { captures = value; },
-    });
-    const current = report.candidates.find((candidate) => candidate.candidateId === prepared.currentCandidateId);
+    try {
+      const prepared = prepareV7VisualCandidateSet(document, options.prompt, options.designSystem, options.assets ?? []);
+      currentCandidateId = prepared.currentCandidateId;
+      report = await evaluate(prepared.candidates, {
+        ...(options.judge ? { judge: options.judge } : {}),
+        onCaptured: (value) => { captures = value; },
+        // Foils forfeit on capture failure; only the authored candidate's failure fails the run.
+        requiredCandidateId: prepared.currentCandidateId,
+      });
+    } catch (error) {
+      // The original page failing capture is the run's own failure. But a REPAIR that cannot even
+      // compile or capture is strictly worse than the page it replaced — the first live seed run
+      // died because a grok repair introduced a dead nav anchor and the crash outranked the honest
+      // "eliminated" verdict already in hand. Discard the repair; the last renderable document
+      // stands with its real status, and a refusal you can open beats a run you cannot.
+      if (iteration === 0) throw error;
+      document = previousDocument;
+      stalled = true;
+      break;
+    }
+    const current = report.candidates.find((candidate) => candidate.candidateId === currentCandidateId);
     if (!current) throw new Error("Rendered distinctiveness report omitted the authored candidate.");
     currentCandidate = current;
     if (current.status !== "eliminated" || iteration >= maxIterations) break;
@@ -285,17 +302,27 @@ export async function runV7DistinctivenessRepairLoop(
       break;
     }
     previousRejectedCandidate = current;
-    const repaired = await repair({
-      document,
-      intent: options.intent,
-      findings: fallbackFindings(current),
-      iteration: iteration + 1,
-      assets: options.authoringAssets ?? [],
-      ...(options.maxToolCallsPerRepair !== undefined ? { maxToolCalls: options.maxToolCallsPerRepair } : {}),
-      ...(options.meter ? { meter: options.meter } : {}),
-    }, deps.runAgent ? { runAgent: deps.runAgent } : {});
+    let repaired: Awaited<ReturnType<typeof repair>>;
+    try {
+      repaired = await repair({
+        document,
+        intent: options.intent,
+        findings: fallbackFindings(current),
+        iteration: iteration + 1,
+        assets: options.authoringAssets ?? [],
+        ...(options.maxToolCallsPerRepair !== undefined ? { maxToolCalls: options.maxToolCallsPerRepair } : {}),
+        ...(options.meter ? { meter: options.meter } : {}),
+      }, deps.runAgent ? { runAgent: deps.runAgent } : {});
+    } catch {
+      // A repair agent that dies mid-authoring — budget exhausted, provider error, anything — is a
+      // failed REPAIR, not a failed run. The eliminated verdict already in hand is the honest
+      // outcome, and a refusal you can open beats a run you cannot.
+      stalled = true;
+      break;
+    }
     repairs.push(repaired.record);
     if (!repaired.changed) break;
+    previousDocument = document;
     document = repaired.document;
   }
   return {

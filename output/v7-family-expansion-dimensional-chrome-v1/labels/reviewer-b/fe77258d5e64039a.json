@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-b",
+  "blindId": "fe77258d5e64039a",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Dark navy dimensional-chrome hero with a distinctive wireframe 3D scene (rotated polygon + glowing spheres) plus a regenerate-seed/Origin-Field-Threshold data block gives a legible mercury-atelier signature. Nav/hero/feature-grid/CTA/footer otherwise follow a fairly standard SaaS marketing skeleton. Stacks cleanly narrow->wide with no clipping or illegible text; placeholder hatched image slots are expected (no asset provider).",
+  "judgedAt": "2026-07-24T19:01:30.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:07505a93b6adf863d30ff91bb5e27dd93481d69f943fd32ca8ed1aae500cf860",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:gallery_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:01:30.000Z"
+  }
+}

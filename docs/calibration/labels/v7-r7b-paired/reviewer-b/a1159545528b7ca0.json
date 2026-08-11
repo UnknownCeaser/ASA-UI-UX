@@ -1,0 +1,28 @@
+{
+  "blindId": "a1159545528b7ca0",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "An editorial journal that commits hard to a works-log conceit: a rule-bracketed slug band over a full-bleed metallic plate for the masthead, a running ticker, a 'batch manifest' ledger whose status column reads Poured / Filed / In proof, a run sheet, and then a genuinely written lead article with a standfirst, four numbered sections, a pull quote and a filing credit. That framing is the signature and it is describable in a sentence, which is more than most pages manage. The cost is that the conceit displaces the brief's own material: the requested reading-room photo series is replaced by two large abstract molten-metal plates, so the publication about a library contains no library imagery at all. Secondary craft slips — a low-contrast run sheet and ragged item indents — keep it just off shippable. Observed defects: figure_pour_field and figure_pour_plate are two near-identical abstract chrome renders standing in for the brief's reading-room photo series, consuming roughly 1100px of the wide scroll between them with no library subject anywhere on the page | stories_main run-sheet item titles start at three different x positions (~110, ~113, ~128) because the left label column widens for 'INVESTIGATION', breaking the left edge of a list built on full-width rules, wide | stories_main heading and item titles are set in a thin light grey that is visibly lower contrast than every other text block on the page, wide and medium | ledger_register lede 'Each batch is logged as it clears the floor…' is centre-aligned beneath a left-aligned heading and above a left-aligned table, wide | article_main section 04 column ends early, leaving a ~250px void in the right column beside the pull quote, wide",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:ticker_register",
+    "section:masthead_main",
+    "section:scene_register",
+    "section:ledger_register",
+    "section:figure_pour_field",
+    "section:stories_main",
+    "section:figure_pour_plate",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

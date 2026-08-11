@@ -5,6 +5,7 @@ import { applyAuthoringOperation, applyAuthoringOperations } from "./authoring-o
 import {
   AuthoringSession,
   GovernedOpeningToolState,
+  toolResultForTest,
   authorPageDocument,
   createAuthoringTools,
   isMissingForcedAuthoringToolFailure,
@@ -12,7 +13,7 @@ import {
   selectAuthoringPhaseTools,
   shouldForceGovernedOpeningTools,
 } from "./authoring-session.js";
-import { compilePageDocument } from "./compiler.js";
+import { compilePageDocument, documentAnchorIndex } from "./compiler.js";
 import type { PageDocument } from "./contracts.js";
 import { marketingFixture } from "./fixtures.js";
 import { createFallbackIntentPlan, validateIntentPlan } from "./intent.js";
@@ -107,7 +108,7 @@ test("editorial retrieval and seed cover a magazine catalog without a provider c
   const result = compilePageDocument(seed);
   assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
   assert.equal(seed.artistry.signatureMoveId, "corporate-international-editorial-signature");
-  assert.deepEqual(seed.nodes.map((node) => node.component), ["Navbar", "EditorialMasthead", "DataLedger", "StoryIndex", "ArticleBody", "Footer"]);
+  assert.deepEqual(seed.nodes.map((node) => node.component), ["Navbar", "DataLedger", "EditorialMasthead", "StoryIndex", "ArticleBody", "Footer"]);
 });
 
 test("setProps is immutable and commits only valid component props", () => {
@@ -147,7 +148,7 @@ test("add, replace, move, and asset binding remain compilable", () => {
         id: "cta_main",
         component: "CTA",
         componentVersion: 1,
-        props: { headline: "A replacement close", primaryAction: { label: "Continue", href: "#continue" } },
+        props: { headline: "A replacement close", primaryAction: { label: "Continue", href: "#start" } },
       },
     },
     { type: "bindAsset", nodeId: "hero_main", slot: "media", binding: { assetId: "asset_hero_01", alt: "Product interface" } },
@@ -287,7 +288,7 @@ test("schema authoring loop exposes only typed tools and returns the validated d
       },
     },
   );
-  assert.deepEqual(seenTools, ["getDocument", "getCatalog", "commitStyleChoice", "setArtistryIntent", "addNode", "setProps", "setPropsBatch", "replaceNode", "moveNode", "setPlacement", "setVariant", "bindAsset", "commitBlueprint"]);
+  assert.deepEqual(seenTools, ["getDocument", "getCatalog", "commitStyleChoice", "setArtistryIntent", "setContentInventory", "addNode", "setProps", "setPropsBatch", "replaceNode", "moveNode", "setPlacement", "setMarks", "setStage", "setVariant", "bindAsset", "commitBlueprint"]);
   assert.equal(result.document.nodes[1]!.props.headline, "Research that stays connected to its evidence.");
   assert.equal(result.summary, "Strengthened the proposition.");
   assert.equal(compilePageDocument(result.document).ok, true);
@@ -398,7 +399,7 @@ test("authoring tools reject invented registers, axes, components, and variants"
         nodeId: "hero_main",
         node: {
           id: "hero_main", component: "Hero", componentVersion: 1, variant: "imaginary",
-          props: { eyebrow: "TEST", headline: "Invalid variant", body: "This must never commit.", primaryAction: { label: "Continue", href: "#continue" } },
+          props: { eyebrow: "TEST", headline: "Invalid variant", body: "This must never commit.", primaryAction: { label: "Continue", href: "#start" } },
         },
       });
       assert.match(JSON.stringify(inventedVariant), /rejected/i);
@@ -491,4 +492,240 @@ test("authoring transport recovery is bounded to known xAI transport and protoco
     '400 "Required function commitStyleChoice is not present in the provided tools."',
   ), true);
   assert.equal(isMissingForcedAuthoringToolFailure("Connection error."), false);
+});
+
+/**
+ * The trap the first live run fell into, on four of five cases.
+ *
+ * While an opening tool is required the catalog is filtered to that ONE tool and toolChoice forces
+ * it. A rejected opening edit therefore left the model holding a single tool it had to call again,
+ * and it re-sent identical arguments until the budget died — 41 calls, 3 distinct, one repeated 39
+ * times — so every page came back seed-retained with zero coverage. Replay never caught it because a
+ * replayed plan does not retry.
+ */
+test("a forced opening tool releases after repeated rejection, so a session cannot deadlock", () => {
+  const state = new GovernedOpeningToolState();
+  const rejected = { details: { accepted: false } };
+  const accepted = { details: { accepted: true } };
+
+  assert.equal(state.nextRequiredTool(), "commitStyleChoice");
+  state.observe("commitStyleChoice", accepted, false);
+  assert.equal(state.nextRequiredTool(), "setProps", "a committed register still owes one substantive edit");
+
+  // Two rejections keep the constraint: the governed opening is worth insisting on.
+  state.observe("setProps", rejected, false);
+  state.observe("setProps", rejected, false);
+  assert.equal(state.stalled(), false);
+  assert.equal(state.nextRequiredTool(), "setProps");
+
+  // The third releases it, and the model gets the rest of the surface back to recover with.
+  state.observe("setProps", rejected, false);
+  assert.equal(state.stalled(), true);
+  assert.equal(state.nextRequiredTool(), undefined);
+  assert.deepEqual(
+    selectAuthoringPhaseTools([{ name: "setProps" }, { name: "getDocument" }, { name: "setPropsBatch" }], state.nextRequiredTool()).map((tool) => tool.name),
+    ["setProps", "getDocument", "setPropsBatch"],
+    "a released session may re-read the document or reach for another operation",
+  );
+});
+
+test("progress resets the rejection budget, so intermittent failures never accumulate into a release", () => {
+  const state = new GovernedOpeningToolState();
+  state.observe("commitStyleChoice", { details: { accepted: true } }, false);
+  state.observe("setProps", { details: { accepted: false } }, false);
+  state.observe("setProps", { details: { accepted: false } }, false);
+  state.observe("setProps", { details: { accepted: true } }, false);
+  assert.equal(state.stalled(), false);
+  assert.equal(state.nextRequiredTool(), undefined, "the opening sequence is satisfied on its own terms");
+});
+
+/**
+ * The exact call that deadlocked the first live run, replayed.
+ *
+ * The seed ships working navbar links (#system, #start). The live agent overwrote them with bare "#"
+ * — the placeholder every web author types for an undecided target — and the compiler refused the
+ * call as a dead end, discarding the real copy travelling with it. Detection was never missing; the
+ * refusal was the defect.
+ */
+test("an undecided # link keeps the target it had, and the copy in the same call survives", () => {
+  const document = marketingFixture();
+  const navbar = document.nodes.find((node) => node.component === "Navbar")!;
+  const before = structuredClone(navbar.props.links) as { href: string }[];
+  assert.ok(before.every((link) => link.href !== "#"), "the seed must ship decided links for this to mean anything");
+
+  const result = applyAuthoringOperation(document, {
+    type: "setProps",
+    nodeId: navbar.id,
+    props: {
+      brand: "Trace North",
+      links: before.map((link) => ({ ...link, href: "#" })),
+    },
+  } as never);
+
+  assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+  const after = result.document!.nodes.find((node) => node.id === navbar.id)!;
+  assert.deepEqual(
+    (after.props.links as { href: string }[]).map((link) => link.href),
+    before.map((link) => link.href),
+    "every undecided link keeps the target it already had",
+  );
+  assert.equal(after.props.brand, "Trace North", "the author's copy still lands");
+  assert.equal(after.props.brand, "Trace North");
+
+  const warning = result.diagnostics.find((item) => item.code === "V7_CONTENT_ANCHOR_UNRESOLVED");
+  assert.equal(warning?.severity, "warning", "the author is told, never silently overridden");
+  assert.match(warning!.message, /kept the target it already had/);
+});
+
+test("a renamed link does not inherit its neighbour's destination", () => {
+  const document = marketingFixture();
+  const navbar = document.nodes.find((node) => node.component === "Navbar")!;
+  // Nothing to preserve: the link is new, so the page really would render a dead end.
+  const result = applyAuthoringOperation(document, {
+    type: "setProps",
+    nodeId: navbar.id,
+    // Different labels: these are new links, not the seed's links with an undecided target.
+    props: { links: [{ label: "Issue", href: "#" }, { label: "Lead", href: "#" }] },
+  } as never);
+  // Accepted now — an undecided link degrades to text rather than failing the call — but the point
+  // stands: neither new link may carry a destination it never asked for.
+  assert.equal(result.ok, true);
+  const links = result.document!.nodes.find((node) => node.id === "nav_main")!.props.links as { href: string }[];
+  assert.deepEqual(links.map((link) => link.href), ["#", "#"], "a renamed link stays undecided rather than inheriting");
+});
+
+/**
+ * Only `content` text reaches the model — pi-ai keeps text blocks and drops `details` when it
+ * serializes a toolResult for the provider. So a refusal that carries its location only in
+ * `details.diagnostics[].nodeId` tells the author nothing it can act on, which is worst on
+ * setPropsBatch: six updates, one failure, no indication which. This pins the location into the
+ * sentence the model actually reads.
+ */
+test("a refusal names the node it is about, in the text the model receives", () => {
+  const document = marketingFixture();
+  // Anchors report rather than enforce during authoring — a link may be written before the section
+  // that answers it — so this exercises the same formatter on the accepted-with-warnings path.
+  const located = applyAuthoringOperation(document, {
+    type: "setProps",
+    nodeId: "nav_main",
+    props: { links: [{ label: "Pricing", href: "#pricing-tiers" }] },
+  } as never);
+  assert.equal(located.ok, true, "a link written before its section must not wedge the session");
+
+  const sent = toolResultForTest(located);
+  const text = sent.content[0]!.text;
+  assert.match(text, /^accepted, with warnings — /);
+  assert.match(text, /V7_CONTENT_ANCHOR_UNRESOLVED \[[a-z_]+\]:/,
+    "the code carries a location the author can act on");
+  // Everything the author needs is in the sentence, not in details the provider discards.
+  const carried = located.diagnostics.filter((item) => item.nodeId || item.path);
+  assert.ok(carried.length > 0);
+  for (const item of carried) assert.ok(text.includes(item.nodeId || item.path!), `${item.code} lost its location`);
+});
+
+/**
+ * The anchor authoring surface — added after r13, where all three of these were live defects: a
+ * section created by addNode was unnameable (schema dropped the field silently), replaceNode
+ * destroyed an existing anchor wholesale, and the echo promised names the document had refused.
+ */
+test("addNode can name a section, and the echo confirms the committed id", async () => {
+  const intent = createFallbackIntentPlan("A marketing page for a research archive");
+  let echo = "";
+  const authored = await authorPageDocument({
+    prompt: "Name an added section",
+    intent,
+    identity: identity(),
+  }, {
+    runAgent: async (context) => {
+      await tool(context.tools, "commitStyleChoice").execute("c", { registerId: "basel-severe" });
+      const result = await tool(context.tools, "addNode").execute("a", {
+        node: { id: "routes_plan", component: "Heading", componentVersion: 1, props: { text: "Where every line runs" }, anchor: "Routes" },
+        index: 1,
+      }) as { content: { text: string }[] };
+      echo = result.content[0]!.text;
+      return { summary: "added", toolCalls: [] };
+    },
+  });
+  assert.match(echo, /routes_plan is now reachable as #routes/);
+  assert.equal(documentAnchorIndex(authored.document).get("routes"), "routes_plan");
+});
+
+test("replaceNode carries anchor, placement, and marks forward; an explicit anchor wins", () => {
+  const original = marketingFixture();
+  const hero = original.nodes.find((node) => node.component === "Hero")!;
+  hero.anchor = "Overview";
+  hero.placement = "full-bleed";
+  hero.marks = { emphasis: "strong" };
+  const replaced = applyAuthoringOperation(original, {
+    type: "replaceNode",
+    nodeId: hero.id,
+    node: { id: hero.id, component: "Hero", componentVersion: 1, variant: hero.variant, props: { ...hero.props, headline: "A different claim entirely." } },
+  } as never);
+  assert.equal(replaced.ok, true, JSON.stringify(replaced.diagnostics));
+  const kept = replaced.document!.nodes.find((node) => node.id === hero.id)!;
+  assert.equal(kept.anchor, "Overview", "anchor was destroyed by replaceNode");
+  assert.equal(kept.placement, "full-bleed", "placement was destroyed by replaceNode");
+  assert.deepEqual(kept.marks, { emphasis: "strong" }, "marks were destroyed by replaceNode");
+
+  const renamed = applyAuthoringOperation(original, {
+    type: "replaceNode",
+    nodeId: hero.id,
+    node: { id: hero.id, component: "Hero", componentVersion: 1, variant: hero.variant, props: hero.props, anchor: "Fresh Start" },
+  } as never);
+  assert.equal(renamed.ok, true);
+  assert.equal(renamed.document!.nodes.find((node) => node.id === hero.id)!.anchor, "Fresh Start");
+});
+
+test("a refused anchor is accepted but never echoed as reachable", async () => {
+  // "start" is the CTA's own alias, so declaring it on the hero is a reserved-id conflict. The call
+  // must still land (a rejection takes the batch's copy with it — r10), but the echo has to say the
+  // name was NOT taken and which id to use instead. r13's author self-corrected on far less.
+  const intent = createFallbackIntentPlan("A marketing page for a research archive");
+  let echo = "";
+  await authorPageDocument({
+    prompt: "Conflicted anchor",
+    intent,
+    identity: identity(),
+  }, {
+    runAgent: async (context) => {
+      await tool(context.tools, "commitStyleChoice").execute("c", { registerId: "basel-severe" });
+      const result = await tool(context.tools, "setProps").execute("s", {
+        nodeId: "hero_main",
+        props: { headline: "Claims and proof." },
+        anchor: "Start",
+      }) as { content: { text: string }[] };
+      echo = result.content[0]!.text;
+      return { summary: "named", toolCalls: [] };
+    },
+  });
+  assert.match(echo, /NOT taken/);
+  assert.match(echo, /#hero_main/);
+  assert.doesNotMatch(echo, /hero_main is now reachable as #start/);
+});
+
+test("a batch with one good and one refused name gets per-name verdicts in one message", async () => {
+  const intent = createFallbackIntentPlan("A marketing page for a research archive");
+  let echo = "";
+  await authorPageDocument({
+    prompt: "Batch anchors",
+    intent,
+    identity: identity(),
+  }, {
+    runAgent: async (context) => {
+      await tool(context.tools, "commitStyleChoice").execute("c", { registerId: "basel-severe" });
+      const result = await tool(context.tools, "setPropsBatch").execute("b", {
+        updates: [
+          { nodeId: "hero_main", props: { headline: "Routes and fares, stated plainly." }, anchor: "Routes & Fares" },
+          { nodeId: "features_main", props: { heading: "The system" }, anchor: "Start" },
+        ],
+      }) as { content: { text: string }[] };
+      echo = result.content[0]!.text;
+      return { summary: "batch named", toolCalls: [] };
+    },
+  });
+  // Normalization truth: the author typed "Routes & Fares" and links must use the slug the
+  // document actually indexes.
+  assert.match(echo, /hero_main is now reachable as #routes-fares/);
+  assert.match(echo, /features_main asked to be named "#start", but/);
+  assert.match(echo, /NOT taken/);
 });

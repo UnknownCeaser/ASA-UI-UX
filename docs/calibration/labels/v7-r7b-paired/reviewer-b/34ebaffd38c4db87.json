@@ -1,0 +1,25 @@
+{
+  "blindId": "34ebaffd38c4db87",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A cool-navy magazine issue: rule-bracketed slug over a glowing centred masthead, a scene register pairing a cast-light plate against a three-chapter list, a 2+1 bordered contents grid, a two-plate gallery, and a well-built lead article with a pull quote and a records credit. The article is the strongest thing here — properly ranked, properly measured, genuinely reported copy. What undercuts it is craft consistency: the page mixes centred body copy inside cards whose corner labels are edge-aligned, so almost every block has two competing alignments at once, and the gallery's two plates are framed and positioned differently from each other. The imagery is also abstract mercury for a magazine whose subject is benches and reading rooms, so the captions are doing work the pictures never do. Observed defects: gallery_register plates are mismatched — the left image fills its box edge to edge while the right image sits inset inside a visible black matte, and the two boxes start at different y (~271 vs ~285), wide | gallery_register captions differ in treatment, one centred over two lines and the other centred over three, with the 'Studio plate' credits left-ranged beneath both, wide | both gallery plates are near-identical abstract mercury renders captioned as a newly poured bench and a reading room at closing — neither subject appears | stories_main card body copy is centred inside left-and-right-edge-labelled bordered cards, fighting the '01' / 'FIELD REPORT 01' corner alignment, wide | scene_register chapter list items are right-ranged, leaving ragged left edges under a full-width rule, wide | article_main section 02 column ends early, leaving a roughly 500px tall void in the right column, wide | footer columns are centred while the brand block is left-ranged, wide",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:masthead_main",
+    "section:scene_register",
+    "section:stories_main",
+    "section:gallery_register",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

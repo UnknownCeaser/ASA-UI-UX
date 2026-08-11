@@ -1,0 +1,13 @@
+{
+  "blindId": "cb6be5db3d74c488",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 4,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 4,
+  "defects": ["generic-composition", "weak-hierarchy"],
+  "confidence": 4,
+  "rationale": "This is a moody, near-black 'survey deck' identity — a glowing vertical-ellipse portal motif over horizontal scan lines, a monospace 'Observation log' table (READING / INSTRUMENT / STATUS), a rippled brushed-metal CTA band, and nautical/exploration language ('Foldspace through the fog', 'Sightings from the deck', 'Chart every desk before the room fills') — executed cleanly and consistently top to bottom, with legible section rhythm (hero, feature list, log table, three-point feature explainer, CTA, footer) that holds together across narrow, medium, and wide. The problem is fit to brief: this is a B2B desk-booking SaaS pitch (floor maps, team schedules, free pilot) dressed in an investigative-journal/exploration skin that reads as imported wholesale rather than derived from the product. The single hero photograph — a hand with a wooden ruler on a paper world atlas — is about geographic navigation, not office floor plans; nothing on the page shows an actual floor map, a desk-booking UI, or a schedule view, so a prospective buyer sees copy and mood but no product proof for the very features being sold (floor maps, live team schedules). The 'Observation log' ledger, built for logging field observations over time, is a strange container for static product claims like 'Free pilot: open to start.' Held back by generic-composition (the identity is not specific to a workplace desk-booking tool) and weak-hierarchy (no visual evidence of the product itself). Observed defects: generic-composition — section_hero_main at wide uses a travel/atlas photograph (hand + wooden ruler on a world map) as the sole hero image for a floor-map/desk-booking pitch, and the 'Observation log' ledger table and glowing-ellipse motif are the same structural device as an unrelated editorial-journal identity, not something derived from this brief | weak-hierarchy — section_features_main and section_ledger_register at wide are both text-only; there is no floor-map screenshot, app UI, or schedule visualization anywhere on the page despite floor maps and schedules being the two headline product claims.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:hero_main", "section:features_main", "section:ledger_register", "section:cta_main", "section:footer_main"] }
+}

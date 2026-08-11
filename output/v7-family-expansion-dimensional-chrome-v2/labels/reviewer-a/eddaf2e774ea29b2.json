@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-a",
+  "blindId": "eddaf2e774ea29b2",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "confidence": 4,
+  "defects": [],
+  "rationale": "Parallax-atrium register carries into editorial content consistently with sibling item: nested concentric glowing rectangles in the deterministic scene, a Visual-essay placeholder panel with content-aware caption, and the same cyan-adjacent cool palette. Masthead, stories grid, and lead-report layout read clearly as a governed editorial publication. No overflow or illegible text; recomposes cleanly across viewports.",
+  "judgedAt": "2026-07-24T20:29:40.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:83058d44d862504dfb408bf82e53df5cee6e0d28fb420f2d476929e72bc90a1a",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:media_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T20:29:40.000Z"
+  }
+}

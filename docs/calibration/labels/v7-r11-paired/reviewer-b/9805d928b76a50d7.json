@@ -1,0 +1,13 @@
+{
+  "blindId": "9805d928b76a50d7",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout"],
+  "confidence": 5,
+  "rationale": "The most substantial page in the set: 'Night Shift, Edition 01 - the fog watch', an eight-hour lighthouse/harbour watch told four ways. Its signature is structural rather than decorative — a timestamp spine that actually runs through the whole issue. detail-09-wide is a real 'Watch log, 21:00 to 06:00' with TIME/STATION/ON WATCH/ENTRY columns and entries in mint monospace ('22:10 East head M. Vance FIRST BANK MAKES. HORN SET TO A TWENTY-SECOND INTERVAL'); the hero contents list in page-wide cites 22:10, 01:40 and 05:20; detail-17-wide's three plates are captioned at exactly those three times; and detail-13-wide's interviews and detail-19-wide's profile keep quoting them back ('At one-forty the second band closes over the first'). The named crew (Vance, Oyelaran, Halpern) appear in the log, then again as interviewees, then Vance carries the profile. That is a page whose parts corroborate each other, which is rare. detail-13-wide is genuine transcript with attributed Q&A and pull quotes lifted from the answers, and both long sections carry provenance footnotes in mono. Three defects. detail-08-narrow collapses the log's intro into a ~55px column, one word per line — 'Entries / as / logged / at the / point / light,' — while the rows beneath it use the full width; that alone is enough to stop me shipping it as-is. detail-11-wide's 'Three pieces from one night' rows do not align: because the eyebrow labels are different lengths (INTERVIEWS vs PLATES vs PROFILE), row 01's title starts about 20px right of rows 02 and 03, and all three descriptions stop mid-canvas while the rules run the full width. In detail-17-wide the third plate is shorter than the other two, so its caption sits noticeably above their baseline. Otherwise page-medium and page-narrow reflow beautifully, including the log-to-card transformation and the two-column profile.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 12}
+}

@@ -1,0 +1,13 @@
+{
+  "blindId": "d06640fd0efb3f91",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 4,
+  "defects": ["broken-or-missing-asset", "copy-quality", "generic-composition"],
+  "confidence": 4,
+  "rationale": "\"Foldspace\", a desk-booking product, dressed in a fog / night-observation idiom that never fits the subject. The single worst thing is the hero image: detail-07-wide.png sits a bright, saturated stock photograph of a hand and a wooden ruler resting on a printed paper world atlas directly under the headline \"Chart every desk before the room fills\" and the deck \"Foldspace shows open desks on live floor maps\". It is literally the wrong kind of map - geography, not a floor plan - and its pastel yellows and blues detonate against the near-black-and-mint palette used everywhere else. Nowhere on the page is there an actual floor plan, which is the product's entire claim. Second, detail-09-wide.png presents an \"Observation log\" table with the promise \"Every reading updates as the floor changes\", but the readings are marketing lines in instrument clothing: \"01 Floor maps / CHARTED LIVE\", \"02 Team schedules / SYNCED ACROSS THE FLOOR\", \"03 Free pilot / OPEN TO START\", and \"04 Foldspace / IN FULL VIEW\" - the last row has no meaning at all. detail-11-wide.png then restates the same three claims as text rows under \"Sightings from the deck\". Naming is a problem too: a buyer navigating \"01 THE LOG / 02 OBSERVE\" learns nothing, and the page carries two competing headlines (\"Foldspace through the fog\" in the opening panel, then \"Chart every desk before the room fills\"). Craft details are otherwise decent - the mint accent is disciplined, the rules are clean, and detail-15-wide.png's closing band over a ribbed texture works. The opening left panel in page-wide.png is once again a near-empty dark field with a single glowing ellipse. Responsive holds up well: detail-08-narrow.png keeps the log as a legible three-column table at 390px and detail-10/12/14-narrow.png reflow correctly.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 11}
+}

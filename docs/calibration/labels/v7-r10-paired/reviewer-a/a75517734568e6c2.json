@@ -1,0 +1,15 @@
+{
+  "blindId": "a75517734568e6c2",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout"],
+  "confidence": 4,
+  "rationale": "A sibling take on Trace North's fluted-glass/cyan 'atrium' identity, extended into a 'floor plan' architectural metaphor. Content is comparably strong: 'The floor plan' (visible in full-page_wide) lists the same three real capabilities as its sibling — understand distributed systems as a see-through plane, compare two incident timelines at the same coordinates, and start a trial without a sales call — with specific, non-generic phrasing throughout, and the CTA band and footer stay consistent ('Start technical trial' repeated in hero, floor plan, CTA band, and footer). The defect is concrete and viewport-specific: at viewport_wide there is an unstyled black gap of roughly 85px between the bottom of the nav bar and the top of the hero's fluted-glass image (nav ends ~y118, hero starts ~y203 in the 1440px-wide capture) — this gap does not exist at viewport_medium or viewport_narrow, where the nav sits flush against the hero with no space at all. That inconsistency indicates something (likely a ticker/announcement element present in the layout grid but rendering empty) is reserving vertical space only at the widest breakpoint, which is exactly the kind of visible seam a client reviewing the desktop site would flag immediately. The nav itself is also thin — just 'Trace North,' a single centered 'The system' link, and the CTA button — which reads as underdeveloped compared to the fuller multi-item nav used on the sibling variant. Observed defects: broken-layout | viewport_wide — an unexplained ~85px empty black band sits between the nav bar and the hero image; the same region has zero gap at viewport_medium and viewport_narrow, confirming it is a wide-breakpoint-only rendering fault rather than an intentional spacing choice.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:nav_main_wide", "section:footer_main_narrow"]
+  }
+}

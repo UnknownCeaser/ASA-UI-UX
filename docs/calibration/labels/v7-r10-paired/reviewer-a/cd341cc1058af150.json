@@ -1,0 +1,15 @@
+{
+  "blindId": "cd341cc1058af150",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 4,
+  "defects": ["copy-quality"],
+  "confidence": 4,
+  "rationale": "The strongest execution in this review set: a documentary night-shift journal structured literally as a timestamped shift log. The 'Observation log' (visible in full-page_wide) gives real timestamped entries — '23:00 Site perimeter: CREW SIGNS ON; LIGHTS CONFIRMED,' '01:15 Loading dock: FIRST INTERVIEW RECORDED,' '03:40 Overpass deck: PHOTOGRAPH SEQUENCE BEGUN,' '05:50 East gate: SHIFT CLOSES; PROFILE SUBJECT CLOCKS OUT' — a genuinely clever structural device that ties form to subject. Unlike sibling and cousin pages in this set, all three brief deliverables are actually present, not just described: section_stories_main_narrow names three distinct interview pieces with post/night labels ('The gate crew,' 'The loading dock,' 'The overpass deck'), two real credited documentary photographs appear with specific captions ('From the documentary photograph sequence: the crew on site after midnight, city light behind them'), and section_article_main_narrow is an actual long-form profile narrative in four beats (Sign-on / The middle hours / What the light does / Sign-off) with concrete, specific detail ('He clocks in at eleven, checks the radio, and walks the fence line once before the trucks arrive') and a strong pull-quote ('The log is the only proof anyone was here.'). Nav (01 Masthead/02 Log/03 Stories/04 Profile) and footer stay in lockstep, and layout holds from viewport_narrow to full-page_wide with no breakage. Observed defects: copy-quality | section_stories_main_narrow — the subhead states 'Six interviews, recorded between the first walk-through and the final signature on the log,' but only three interview items are actually listed (The gate crew, The loading dock, The overpass deck), a factual mismatch between the stated count and the delivered content.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "full-page:wide", "section:stories_main_narrow", "section:article_main_narrow", "section:footer_main_narrow"]
+  }
+}

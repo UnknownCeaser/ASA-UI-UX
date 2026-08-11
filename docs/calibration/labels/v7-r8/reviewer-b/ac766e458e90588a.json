@@ -1,0 +1,15 @@
+{
+  "blindId": "ac766e458e90588a",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 4,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 5,
+  "defects": ["generic-composition"],
+  "confidence": 4,
+  "rationale": "This is a dark teal-on-near-black marketing page for Foldspace, a desk-booking tool, laid out as nav, a scene panel with a glowing vertical-ellipse illustration, a hero statement, an 'Observation log' table, a three-item feature list, a light-teal CTA band, and a footer. Typography and color are held consistently (condensed bold display face, monospace eyebrows/table labels, teal accent on dark navy), and the page reflows correctly across narrow, medium and wide — the two-column scene panel stacks, the observation-log table keeps its reading/detail pairing on narrow, and the CTA band keeps its button inline with the headline at every width. The core problem is that the design does not actually show the product it is selling. The brief's lead feature is floor maps, and the copy repeats 'floor map' four separate times (hero subhead, 'See the floor maps' link, observation log row 01, features row 01), yet no floor plan, desk grid, or schedule UI ever appears anywhere on the page — the only imagery is an abstract glowing vertical ellipse with horizontal scan lines. That same illustration, unchanged, is the signature visual for a completely different brief in this batch (a nocturnal worker-interview editorial), so here it reads as a generic stock asset dropped in rather than an illustration built for a floor-map/desk-booking product — a portal-like light shape has no natural connection to office floor plans. Observed defects: scene_register at wide and narrow — the glowing vertical-ellipse-with-scanlines graphic is identical to the hero illustration used for an unrelated night-shift editorial brief elsewhere in this batch, applied here with no visual connection to floor maps, desks, or scheduling | hero_main and features_main at wide — despite 'floor maps' being the first named feature in both the hero subhead ('A desk-booking tool with floor maps and team schedules') and the features list ('Reserve a desk from a real floor map, and see exactly where you'll sit before you book'), the page never shows an actual floor map, desk layout, or schedule view anywhere in the full-page capture.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:nav_main", "section:scene_register", "section:hero_main", "section:ledger_register", "section:features_main", "section:cta_main", "section:footer_main"]
+  }
+}

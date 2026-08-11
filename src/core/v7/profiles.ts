@@ -947,13 +947,13 @@ const BASE_ARCHETYPE_PROFILES = [
       signatureMoves: [
         {
           id: "inhabitable-product-scene",
-          description: "The marketing page stages one inhabitable scene whose reproducible field, depth, threshold chapters, proposition, and controls form a coherent spatial journey rather than a page behind a canvas.",
+          description: "The marketing page stages one inhabitable scene whose field, depth, threshold chapters, proposition, and controls form a coherent spatial journey rather than a page behind a canvas.",
           requiredVariants: { Navbar: ["inline", "dense-index"], Hero: ["split", "poster", "data-led"], SceneField: ["museum-void", "arcade-neon", "atmospheric-cinematic", "wireframe-schematic"], CTA: ["editorial", "band"] },
           minimumEvidenceNodes: 4,
         },
         {
           id: "spatial-editorial-sequence",
-          description: "The editorial page uses a reproducible scene and three semantic camera chapters to organize the issue while its index and article remain readable outside the scene.",
+          description: "The editorial page uses one fixed scene and three semantic camera chapters to organize the issue while its index and article remain readable outside the scene.",
           requiredVariants: { Navbar: ["inline", "dense-index"], EditorialMasthead: ["modular-cover", "ceremonial-cover", "proof-cover"], SceneField: ["museum-void", "arcade-neon", "atmospheric-cinematic", "wireframe-schematic"], StoryIndex: ["ruled-index", "proof-ledger"] },
           minimumEvidenceNodes: 4,
         },
@@ -1001,7 +1001,7 @@ const BASE_ARCHETYPE_PROFILES = [
       signatureMoves: [
         {
           id: "seeded-edition-field",
-          description: "The marketing page presents one reproducible procedural edition whose three observed phases, compositional void, and local regenerate control make the generative rule legible.",
+          description: "The marketing page presents one procedural edition whose three observed phases and compositional void make the generative rule legible.",
           requiredVariants: { Navbar: ["centered-ornament", "inline", "dense-index"], Hero: ["split", "poster", "data-led"], SceneField: ["plotter-field", "shader-field", "particle-swarm", "data-field"], FeatureGrid: ["ruled-list", "geometric", "cards"] },
           minimumEvidenceNodes: 4,
         },
@@ -1201,24 +1201,26 @@ const BASE_ARCHETYPE_PROFILES = [
   {
     version: 1,
     archetypeId: "dimensional-chrome",
-    description: "A lit spatial-material system where seeded liquid metal and receding depth planes stage the interface as objects in one governed volume; reflection and parallax are evidence of the light rig, never decoration.",
+    description: "A lit spatial-material system where liquid metal and receding depth planes stage the interface as objects in one governed volume; reflection and parallax are evidence of the light rig, never decoration.",
     constraints: {
       density: "balanced",
       alignment: "asymmetric",
       maxRadiusToken: "sm",
-      forbiddenTreatments: ["generic gradient-mesh backdrops", "unbounded pointer motion", "chrome text effects on body copy", "depth without a stated seed or fallback"],
+      forbiddenTreatments: ["generic gradient-mesh backdrops", "unbounded pointer motion", "chrome text effects on body copy", "depth without a compositionally complete canvas-free fallback"],
     },
     voice: {
       tone: "material, measured, dimensional, quietly confident",
-      prefer: ["material language", "light and depth observations", "seed identifiers", "staging and exhibit terms"],
-      avoid: ["AI shine clichés", "decorative lorem", "hidden randomness", "motion instructions in body copy"],
+      prefer: ["material language", "light and depth observations", "concrete facts from the brief", "staging and exhibit terms"],
+      // The page speaks as the business, never as the machine that drew it. Two blinded boards
+      // failed pages whose copy explained the scene's stability in the authors' own words.
+      avoid: ["AI shine clichés", "decorative lorem", "copy that explains how the scene is drawn or that it redraws the same", "motion instructions in body copy"],
     },
     artistry: {
       minimumStaticScore: 80,
       signatureMoves: [
         {
           id: "staged-material-field",
-          description: "The marketing page stages one seeded material field — liquid metal or receding depth planes — as its central exhibit, redrawing identically from its stable seed, with bounded parallax and typography that stays sharp against the volume.",
+          description: "The marketing page stages one material field — liquid metal or receding depth planes — as its central exhibit: a single fixed composition with bounded parallax and typography that stays sharp against the volume.",
           requiredVariants: { Navbar: ["centered-ornament", "inline", "dense-index"], Hero: ["poster", "split", "data-led"], SceneField: ["liquid-chrome", "depth-planes"], FeatureGrid: ["cards", "ruled-list", "geometric"] },
           minimumEvidenceNodes: 4,
         },
@@ -1247,7 +1249,7 @@ const BASE_ARCHETYPE_PROFILES = [
       Footer: recipe("centered", ["centered", "columns", "dense-index"], "compact", "quiet"),
     },
     verifierRubric: [
-      "The material field redraws identically from its stable seed and reads as one lit volume; it cannot pass as a generic gradient mesh or stock chrome wallpaper. The seed is a property of the artifact, carried on data-asa-scene-seed — never printed as page copy.",
+      "The material field reads as one lit, specific volume that could not pass as a generic gradient mesh or stock chrome wallpaper — and no visible copy anywhere on the page explains how the field is drawn, that it stays the same between visits, or any other property of the rendering. The scene's identity lives in machine-readable attributes only.",
       "Depth or reflection stays bounded: parallax answers the pointer within stated limits, settles to a single still frame under reduced motion, and the canvas-free fallback is compositionally complete.",
       "Typography and controls remain sharp, selectable, and readable against the volume at every governed viewport; the material never invades body copy.",
     ],

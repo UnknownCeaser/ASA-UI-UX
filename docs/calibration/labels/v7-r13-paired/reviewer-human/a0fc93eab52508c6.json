@@ -1,0 +1,20 @@
+{
+  "blindId": "a0fc93eab52508c6",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 5,
+  "confidence": 4,
+  "defects": [],
+  "rationale": "the abstract Asset used is weak",
+  "evidenceCoverage": {
+    "viewports": [
+      "narrow",
+      "medium",
+      "wide"
+    ],
+    "details": 17
+  }
+}

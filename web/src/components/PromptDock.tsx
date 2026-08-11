@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { useStore } from "@/state/store";
-import { startGeneration, type StyleIntent, type UploadedV7Image } from "@/api/generate";
+import { startGeneration, startV7Generation, type StyleIntent, type UploadedV7Image } from "@/api/generate";
 import { explainServerError } from "@/lib/explainServerError";
 import { StyleRangeControls } from "./StyleRangeControls";
 import { ImageAttachments } from "./ImageAttachments";
@@ -30,6 +30,7 @@ export function PromptDock() {
   const pushToast = useStore((s) => s.pushToast);
   const navigate = useNavigate();
   const [prompt, setPrompt] = useState("");
+  const [engine, setEngine] = useState<"v7" | "v5">("v7");
   const [variantCount, setVariantCount] = useState(3);
   const [seedMood, setSeedMood] = useState<string | null>(null);
   const [styleIntent, setStyleIntent] = useState<StyleIntent>({});
@@ -62,9 +63,39 @@ export function PromptDock() {
     onError: (e: Error) => pushToast({ kind: "error", text: explainServerError(e.message) }),
   });
 
+  // V7 is synchronous: the agent authors the whole page before the response returns, so the dock
+  // holds in its pending state for the duration. A rejection still carries a design to open — the
+  // gates say exactly what they refused, which is the point of looking.
+  const mutV7 = useMutation({
+    mutationFn: (p: string) =>
+      startV7Generation({
+        prompt: p,
+        ...(styleIntent.archetypeId ? { archetypeId: styleIntent.archetypeId } : {}),
+        ...(styleIntent.registerId ? { registerId: styleIntent.registerId } : {}),
+      }),
+    onSuccess: (result) => {
+      if (result.designId && (result.status === "complete" || result.status === "rejected")) {
+        if (result.status === "rejected") {
+          pushToast({ kind: "error", text: `V7 gates refused the page${result.reason ? `: ${result.reason}` : ""} — opening it anyway.` });
+        }
+        setPrompt("");
+        // The refinement canvas reads the design row the standalone publish just wrote;
+        // /compare/:id depends on a paired-run record standalone runs do not create.
+        navigate(`/d/${result.designId}`);
+        return;
+      }
+      pushToast({ kind: "error", text: `V7 run ${result.status}${result.reason ? `: ${result.reason}` : result.error ? `: ${result.error}` : ""}` });
+    },
+    onError: (e: Error) => pushToast({ kind: "error", text: explainServerError(e.message) }),
+  });
+
+  const pending = mut.isPending || mutV7.isPending;
+
   function submit() {
     const p = prompt.trim();
-    if (p && !mut.isPending) mut.mutate(p);
+    if (!p || pending) return;
+    if (engine === "v7") mutV7.mutate(p);
+    else mut.mutate(p);
   }
 
   return (
@@ -92,6 +123,24 @@ export function PromptDock() {
         </div>
 
         <div className="flex flex-wrap items-center gap-1 px-3 pt-1.5 text-2xs text-bone-80">
+          <span className="mr-0.5">Engine:</span>
+          {([["v7", "V7 agent"], ["v5", "V5 board"]] as const).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setEngine(id)}
+              className={
+                "px-1.5 py-0.5 rounded text-2xs transition-colors " +
+                (engine === id ? "bg-accent text-white" : "text-bone-70 hover:bg-bone-98")
+              }
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {engine === "v5" && (
+        <div className="flex flex-wrap items-center gap-1 px-3 pt-1.5 text-2xs text-bone-80">
           <span className="mr-0.5">Seed:</span>
           <button
             type="button"
@@ -117,8 +166,10 @@ export function PromptDock() {
             </button>
           ))}
         </div>
+        )}
 
         <div className="flex items-center gap-2 px-3 py-2 mt-1.5 border-t border-bone-95">
+          {engine === "v5" ? (
           <div className="flex items-center gap-0.5 text-2xs text-bone-80">
             <span className="mr-1">Variants:</span>
             {VARIANT_OPTIONS.map((n) => (
@@ -135,6 +186,9 @@ export function PromptDock() {
               </button>
             ))}
           </div>
+          ) : (
+          <span className="text-2xs text-bone-80">One governed page; gates enforce what ships.</span>
+          )}
           <span className="ml-auto hidden sm:flex items-center gap-1.5 text-2xs text-bone-80">
             <kbd className="font-mono bg-ink-1 border border-bone-95 px-1 py-0.5 rounded">↵</kbd>
             to generate
@@ -142,18 +196,20 @@ export function PromptDock() {
           <button
             type="button"
             onClick={submit}
-            disabled={!prompt.trim() || mut.isPending}
+            disabled={!prompt.trim() || pending}
             className="btn-accent disabled:opacity-50 shrink-0"
           >
-            {mut.isPending ? "Starting…" : "Generate"}
+            {mutV7.isPending ? "Composing…" : mut.isPending ? "Starting…" : "Generate"}
           </button>
         </div>
+        {engine === "v5" && (
         <ImageAttachments
           value={mediaAssets}
           onChange={setMediaAssets}
           onError={(text) => pushToast({ kind: "error", text })}
-          disabled={mut.isPending}
+          disabled={pending}
         />
+        )}
         <StyleRangeControls value={styleIntent} onChange={setStyleIntent} />
       </div>
     </div>

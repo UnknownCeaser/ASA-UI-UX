@@ -1,0 +1,15 @@
+{
+  "blindId": "6429aae3305df91e",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 5,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "This is a dark, industrial workshop identity for a vintage-amp repair shop, built around a liquid chrome/amber marbled background image, a monospace numbered nav (01/02/03), and an amber accent colour that recurs in buttons, borders, and the scene illustration. The copy is genuinely specific to the brief: 'bias check, tube swap, filter cap inspection', 'chassis reflow, alignment', 'reserved bench slot' — this is not a template with amp words swapped in. The service-tier table (Standard/Full Restoration/Concours x Scope x Turnaround) directly answers the brief's requirement for tiers and turnaround, and the numbered 'What happens on the bench' list plus the ticker bar reinforce the same three-chapter structure (tiers, turnaround, booking) established in the nav. The scene_register illustration (amber dial bar, tick marks, bokeh circles, dark chassis silhouette) is abstract rather than a literal photo, which is a deliberate stylistic choice consistent with the rest of the page's abstracted, non-photographic art direction, and it reads coherently rather than as a placeholder. Across narrow/medium/wide the layout holds: nav collapses its label row under the wordmark and CTA at narrow, the ticker bar re-stacks its three lines, and the service-tier table degrades to a stacked list at narrow instead of breaking. Text stays legible against the marbled hero image at every size because of consistent dark scrims/contrast. Observed defects: none — no broken layout, missing assets, illegible text, or responsive breakage were found in any of the ten sections across three viewports.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:nav_main", "section:ticker_register", "section:hero_main", "section:scene_register", "section:ledger_register", "section:features_main", "section:cta_main", "section:footer_main"]
+  }
+}

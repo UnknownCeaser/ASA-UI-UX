@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-b",
+  "blindId": "185fed1551dc552c",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Parallax-atrium marketing page carries the same lavender top/bottom framing band as the editorial variant plus a saturated bright-cyan CTA button and cyan wireframe scene, with a Field-evidence placeholder block standing in for the ledger/gallery seen in the other registers. The framing band and cyan accent read as a clear, consistent register signature across page kinds. Layout stacks cleanly narrow to wide with no clipping; scene recomposes below copy on narrow.",
+  "judgedAt": "2026-07-24T19:22:45.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:f1783df0884ec2ce95551967163e42c9d0b38fab94cf4eb85f2172e0503260a5",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:media_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:22:45.000Z"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-a",
+  "blindId": "41bf3d5945af3e43",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [
+    "generic-composition"
+  ],
+  "confidence": 4,
+  "rationale": "Editorial Common Field content in the parallax-atrium register: cyan accent and the same flat gray atrium bars top and bottom as the marketing sibling, plus a visual-essay placeholder (expected, empty asset). Structure and copy otherwise closely mirror both the parallax-atrium marketing page and the other registers editorial pages, so the register-specific signature reads as thin (mostly a color swap) rather than a distinctive composition.",
+  "judgedAt": "2026-07-24T19:37:08.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:4babb618418953ad2800d4d3f4d862b23030a2a1a0ed1a588a4cef5cb1b6425b",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:media_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:37:08.000Z"
+  }
+}

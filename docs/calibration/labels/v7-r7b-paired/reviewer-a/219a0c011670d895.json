@@ -1,0 +1,26 @@
+{
+  "blindId": "219a0c011670d895",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy", "copy-quality"],
+  "confidence": 4,
+  "rationale": "This is the most fully realised identity in front of me: a near-black night journal in pale mint with monospace record-keeping registers, a full-bleed ribbed satin masthead with hairline rules pinned across its top edge, an 'Observation log' table standing in for a contents page, and - crucially - real documentary night photography of road crews under work lights, properly captioned and credited, which is exactly what the brief asked for. The long-form profile is set with numbered sections and full-measure pull quotes and reads as an actual magazine piece. What holds it back is the opening: the decorative register block runs before the masthead, so two full-bleed hero blocks with two competing headlines stack directly on top of each other, and their deks repeat almost the same sentence twice within the first two screens. The interviews index also leaves half of each row bare. Observed defects: scene_register and masthead_main at wide - two consecutive full-bleed hero blocks each carry their own large headline ('The city keeps its night crews on the record' then 'Notes from the crews the city sleeps through'), so it is unclear which is the publication title | scene_register and masthead_main at wide - the deks are near-duplicates ('Worker interviews, a documentary photo sequence, and one long-form profile from the people who start when the rest of the city clocks out' vs '...on the people who run this city after dark'), repeating the same sentence twice in the first two screens | stories_main at wide - all three interview rows stop at roughly x=710 of 1424, leaving the right half of every row empty beneath rules that span the full measure | photo_sequence_main at wide - the section heading starts at x=90 while the dek beneath it is indented to x=150, so the two do not share a left edge | ledger_register at wide - the 'Logged for Night Shift, Edition 01.' caption is centred beneath a left-aligned 'Observation log' heading | article_main at wide - the profile is a 672px panel centred on a 1440px page with roughly 384px of empty black on each flank, and its body type is noticeably small at that width | nav_main at narrow - the 'Read the issue' button takes its own row, right-aligned, with dead space to its left",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:scene_register",
+    "section:masthead_main",
+    "section:ledger_register",
+    "section:stories_main",
+    "section:photo_sequence_main",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

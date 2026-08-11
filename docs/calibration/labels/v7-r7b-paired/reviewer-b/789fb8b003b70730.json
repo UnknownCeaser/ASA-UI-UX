@@ -1,0 +1,25 @@
+{
+  "blindId": "789fb8b003b70730",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 2,
+  "genericity": 4,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "generic-composition"],
+  "confidence": 4,
+  "rationale": "A dark observability marketing page in the standard shape: eyebrow, glowing display headline, dek, primary plus secondary CTA, an infrastructure photograph, a three-row feature table and a closing CTA band. The proposition and the action are unmistakable, and the cyan-glow-on-navy surface is applied consistently, but the composition itself is the familiar dark-SaaS default and the only would-be signature — a 'three planes' motif of receding outlined rectangles — is rendered so faintly that it reads as an empty region rather than an idea. The disqualifying problem is the navigation, which collapses to a small centred cluster at wide while every other section runs near-full-width. There is also no product imagery at all on a page whose brief is to let engineers compare incidents. Observed defects: nav_main collapses to a ~361px centred island at wide (wordmark, 'Platform' and 'Start trial' clustered around x=550–885 with a stub underline rule), leaving roughly 540px of empty bar on each side, while narrow and medium render a normal left/right nav | section containers wander at wide — hero panel ~1276px, media card ~667px offset right of centre, features panel ~820px sitting left, CTA panel ~717px near centre, footer full bleed — with no shared grid | scene_register left field is roughly 960x710 at wide containing only faint outlined rectangles, reading as empty | media_register 'One trace, every layer' plate is an abstract fluted-glass stripe field that shows no trace, service map or timeline | no product interface, diagram or incident comparison appears anywhere, despite the brief asking readers to compare incidents | hero photograph is an electrical switchgear room rather than anything to do with distributed software",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:hero_main",
+    "section:media_register",
+    "section:scene_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

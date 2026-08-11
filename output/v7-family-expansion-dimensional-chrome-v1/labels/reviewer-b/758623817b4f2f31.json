@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "reviewerId": "reviewer-b",
+  "blindId": "758623817b4f2f31",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Chrome-foundry register lands a strong industrial signature: an amber/orange bordered ticker bar (TRACE NORTH / SYSTEM ONLINE / START TECHNICAL TRIAL), an orange-glow wireframe deterministic scene, an orange-bordered System-manifest ledger, and a full-bleed orange CTA block with black text. Ticker wraps cleanly to two lines on narrow. Medium viewport shows a large empty gap between ticker and hero copy (whitespace, not breakage). Minor copy nit: manifest row 03 (\"start a technical trial.\") is lowercase where siblings are capitalized.",
+  "judgedAt": "2026-07-24T19:10:07.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:c1ae0117b3f394f71990b7663190867a8ab6ac676ae3a9caa7ae922c745c5843",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:ticker_register",
+      "section:hero_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:10:07.000Z"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "blindId": "c9f70e604dec38dd",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 5,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "The same fluted-glass/atrium architecture metaphor as its counterpart, executed with a fuller information architecture: a real top nav (Platform, Incidents, Start trial) instead of a single link, more specific copy throughout ('one live map of every service and dependency, so understanding distributed systems stops being a war-room exercise'; 'Pull two timelines into the same view, same services, same window, and see exactly where one incident diverged from the last'), and two distinct fluted-glass material studies used as imagery rather than one repeated. The second glass study ('A material study in fluted atrium glass') has a light gradient that reads as an abstract face/skyline silhouette forming in the ribs — striking without being gimmicky, and captioned honestly as a material study rather than pretending to be a product shot. The 'Walk the trace, floor by floor' section reuses the layered-rectangle 'volume' diagram from its pair, and the three-point 'How teams read the system' list (map distributed systems / compare incidents side by side / from signal to root cause) gives concrete, believable feature claims. Footer and CTA both restate the value prop without becoming redundant boilerplate. It holds together across all three viewports — the vertically fluted hero image scales cleanly, the two-column exhibit section stacks on narrow, and nav collapses appropriately. No defects were found in the sections and viewports examined. Observed defects: none found.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:media_register", "section:features_main", "section:cta_main", "section:footer_main", "section:scene_register"] }
+}

@@ -1,0 +1,13 @@
+{
+  "blindId": "e7cdd1ac52bc2633",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy", "copy-quality"],
+  "confidence": 4,
+  "rationale": "'Common Hours, Edition 01 — What the Library Poured This Year' wears a convincing editorial costume: page-wide opens with a ruled masthead line ('COMMON HOURS ... EDITION 01'), an orange-bordered ticker listing the issue's three promises, a heavy grotesk headline over a dark poured-metal plate, and a mono byline 'THE COMMON HOURS DESK' set against a hairline rule. The typographic system is consistent all the way to the footer. The problem is that the issue is entirely index and no articles. detail-13-wide's 'This edition's run sheet' names three pieces — 'Reading Rooms, Kept Open' (ESSAYS), 'A Year on the Circulation Desk' (DATA), 'The Six PM That Never Came Back' (INVESTIGATION) — and not one of them appears anywhere on the page. What follows instead is detail-15-wide, 'The Ledger Behind the Locked Branch', a fourth title absent from the run sheet whose four cells are headed 'The essays', 'The ledger', 'The investigation' and 'Reading the edition' — that is, four paragraphs describing the three pieces the reader still cannot read. The one piece of evidence offered is detail-11-wide, 'A year of borrowing, logged', a Quarter / What the desk saw table containing four prose sentences and no figures at all ('Return lines lengthen after the holidays; audiobooks lead the queue'), even though the run sheet bills it as 'A lending-data study of one year of borrowing' and the investigation says it is 'set down the way a foundry keeps a manifest: quarter by quarter, what moved and what came back'. No number appears on this page. That table is also the page's smallest and dimmest element — in detail-01-wide it is a ~670px box adrift in the middle of a 1440 canvas with wide empty fields either side, its grey type quieter than the body copy around it. detail-15-wide leaves the whole lower-left quadrant empty because column one runs three lines while column two carries a pull quote. page-narrow and page-medium reflow correctly, though the header consumes five stacked rows before the hero begins.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 6}
+}

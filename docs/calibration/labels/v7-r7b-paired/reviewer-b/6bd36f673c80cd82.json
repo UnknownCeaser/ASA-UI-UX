@@ -1,0 +1,26 @@
+{
+  "blindId": "6bd36f673c80cd82",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A dark bench/works-order page for an amp repair shop: charcoal ground, orange rule-framed ticker and ledger, mono all-caps slugs, and a heavy grotesk display face carrying an orange bloom that reads convincingly as tube warmth. The identity is committed and carried into structure, not just surface — the service-tier ledger with a Turnaround column and the numbered bench-process rows are the right instruments for this brief, and the full-bleed orange CTA is a real punctuation. What costs it is the imagery: the hero plate is an abstract chrome-ripple render with no relation to amplifiers, tubes, or a workbench, and it is mis-fitted inside its own frame. The scene register's orange-bar-and-circles vector reads as a placeholder diagram rather than an object. Copy and hierarchy are otherwise strong enough that a designer would ship this the moment the plates were replaced. Observed defects: hero image letterboxed inside its border at wide — the frame runs roughly x=27–1410 while the photo occupies only x=100–1340, leaving ~73px black bars on both sides | hero plate content is an abstract chrome-liquid render, semantically empty for a vintage-amplifier repair brief, at all three viewports | scene_register illustration is a crude orange bar-and-two-circles vector that does not resolve into any recognisable subject, wide | ledger_register lede 'Every tier ends on the same bench…' is centre-aligned while its section heading and the table beneath it are left-aligned, wide | hero has ~290px of dead vertical space above the eyebrow at wide | cta_main 'Reserve directly' button is a small dark box marooned at the far right, vertically out of line with the display headline, wide | nav at narrow drops the 'Reserve directly' button onto its own row right-aligned, leaving a large empty gap to its left",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:ticker_register",
+    "section:hero_main",
+    "section:scene_register",
+    "section:ledger_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

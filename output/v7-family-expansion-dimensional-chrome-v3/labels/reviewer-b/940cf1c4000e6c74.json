@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v3",
+  "reviewerId": "reviewer-b",
+  "blindId": "940cf1c4000e6c74",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "The same nested-frame atrium scene, cyan accent, atrium band, and floating 'Field evidence' card carry the register through a marketing-hero shell with clear consistency. Minor cosmetic nit: the wide-viewport CTA button text wraps to two lines, but remains fully legible.",
+  "judgedAt": "2026-07-24T21:11:03.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:c76ad0e38fdcf7218f1cd429932421ac543b44bee967eb020955db46afab4bad",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:hero_main",
+      "section:scene_register",
+      "section:media_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:11:03.000Z"
+  }
+}

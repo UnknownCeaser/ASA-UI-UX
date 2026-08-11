@@ -1,0 +1,1 @@
+{"version":3,"file":"inprocess.d.ts","sourceRoot":"","sources":["../../../src/core/bench/inprocess.ts"],"names":[],"mappings":"AAAA;;;;;;;;GAQG;AAWH,OAAO,KAAK,EAEV,WAAW,EAIZ,MAAM,aAAa,CAAC;AAqBrB,MAAM,WAAW,eAAe;IAC9B,+FAA+F;IAC/F,WAAW,CAAC,EAAE,MAAM,CAAC;IACrB,8GAA8G;IAC9G,MAAM,CAAC,EAAE,MAAM,CAAC;CACjB;AAED,wBAAgB,0BAA0B,CAAC,IAAI,GAAE,eAAoB,GAAG,WAAW,CAkGlF"}

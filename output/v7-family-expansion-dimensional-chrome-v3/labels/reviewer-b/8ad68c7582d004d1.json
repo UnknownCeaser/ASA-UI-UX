@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v3",
+  "reviewerId": "reviewer-b",
+  "blindId": "8ad68c7582d004d1",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 5,
+  "rationale": "Molten-orange ingot/anvil scene, status ticker, and full-bleed orange CTA band deliver an unmistakable chrome-foundry register on top of a dimensional-chrome scene. Layout reflows cleanly with no clipping; only a minor lowercase copy inconsistency in the manifest table ('start a technical trial').",
+  "judgedAt": "2026-07-24T21:11:03.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:24dbdcc7f38ce4905b39fc427aa14a2266d395054a93a24db87278de5f611d65",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:ticker_register",
+      "section:hero_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:features_main",
+      "section:cta_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:11:03.000Z"
+  }
+}

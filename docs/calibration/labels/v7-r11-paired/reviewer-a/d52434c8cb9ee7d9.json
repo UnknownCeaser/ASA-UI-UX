@@ -1,0 +1,13 @@
+{
+  "blindId": "d52434c8cb9ee7d9",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 2,
+  "defects": ["broken-layout"],
+  "confidence": 5,
+  "rationale": "\"Meridian Transit\" again, but this time the page actually does the operator's job. detail-09-wide.png is a real route diagram - nine named stations (Harrowfield, Alder Vale, Kestrel Bay, Thornbury, Ferrymead...) on three lines, nested Zone A/B/C rectangles, and scheduled running times on every link (14 min, 17 min, 9 min). detail-11-wide.png is a terminal-styled live service board reading \"LIVE SERVICE STATUS, BOARD REFRESHED 07:12 / NORTHERN LINE Good service / COAST LINE Delays UP TO 8 MIN / STEP-FREE LIFTS, MERIDIAN CENTRAL 4 of 5 IN SERVICE / EASTGATE WORKS PLATFORM 2 Closed ENGINEERING\" - that board is the page's signature and it is genuinely distinctive. detail-13-wide.png then gives real prices ($96/$960 city core through $212/$2,120 regional). A rider can plan a journey, check the service and price a season, which is more than any other commercial page in this batch manages. It still fails on execution. The route map has repeated label collisions: \"14 min\" sits on the Zone B rectangle's top edge immediately beside the \"Zone B\" caption, \"11 min\" overprints the Zone A edge next to the \"Zone A\" caption, and \"16 min\" and \"15 min\" both cross the Zone B border. detail-08-narrow.png makes it worse - at 390px \"11 min\" lands directly on \"Zone A\" and \"Meridian Central\" runs across the Zone A border - and the legend there misaligns, leaving the numeral \"1\" and the interchange glyph stranded at the far left against centred text. detail-12-narrow.png repeats the crushed-paragraph break seen elsewhere in this batch: the fare table's intro renders centred in a column of roughly 75px (\"Annual / tickets / are / billed / once at / ten\") over about twenty lines. detail-14-narrow.png hyphenates headings mid-word (\"Zones you can see be-fore you pay\", \"Status before the plat-form\"). Composition is also over-centred: centred body copy inside the \"How the network is run\" rows in detail-15-wide.png and centred image captions in detail-17-wide.png both hurt readability, and the map itself occupies a 660px column with roughly 390px of empty margin on each side.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 16}
+}

@@ -1,0 +1,13 @@
+{
+  "blindId": "aeb5045bc29f2ecb",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 5,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "The same 'foundry floor' library identity as its counterpart — black marbled-ink hero, burnt-orange accent, bookspine-bar illustration with a glowing returned volume — carried into a different edition (04 vs 01) with its own angle: 'What the library keeps, and who keeps it,' with the lead investigation framed around a single overdue notice that becomes 'the spine of this edition.' The 'Inside the lead investigation' four-part breakdown (essays / lending-data study / lead investigation / filed this edition) and the closing pull-quote ('One overdue notice was never just one overdue notice.') are well-crafted and specific to this edition's angle. Held back only slightly by the 'Circulation manifest' ledger table, which is thinner than the equivalent table in the sibling piece — its four 'Record' rows just restate section titles ('Public-library essays on the branches that hold the collection together,' 'Common Hours, Edition 04') rather than carrying the kind of concrete, dated observations a lending-data ledger implies, so it reads as a table of contents dressed as a ledger rather than actual data. The rest of the page is tight: sticky contents strip, consistent nav labels (Essays / Lending Data / Investigation) that match the section headers, and clean reflow across narrow, medium, and wide. Observed defects: weak-hierarchy — section_ledger_register at wide ('Circulation manifest') presents four rows that are section summaries, not lending records, so despite being styled as data (Line/Record columns) it delivers no more information than the table of contents above it.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:ledger_register", "section:article_main", "section:stories_main", "section:footer_main", "section:scene_register"] }
+}

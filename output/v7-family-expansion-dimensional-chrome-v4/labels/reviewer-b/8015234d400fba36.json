@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v4",
+  "reviewerId": "reviewer-b",
+  "blindId": "8015234d400fba36",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Editorial masthead register with a glowing teal ring hovering over horizontal fog-bank lines is a distinct, atmospheric register-specific scene, paired with ledger tables and rule-line dividers that read as governed-editorial rather than generic marketing. Hierarchy and responsive recomposition are clean; a 3-item stories grid leaves one empty cell at wide but nothing overflows or breaks.",
+  "judgedAt": "2026-07-24T21:26:13.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:df66a2d1d2f640c24c31f93af1764da81c8c6df1e622bd677017964f842a0abf",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:26:13.000Z"
+  }
+}

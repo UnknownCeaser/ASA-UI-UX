@@ -1,0 +1,13 @@
+{
+  "blindId": "d06640fd0efb3f91",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy", "copy-quality", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "'Foldspace', a desk-booking tool, in a deep teal-black with a mint action colour and mono meta labels — the dressing is consistent and the responsive behaviour is the best in the batch so far: detail-08-narrow keeps the three-column log intact at 390px and detail-12-narrow reflows the CTA band without breaking. But the page does not deliver what it promises. page-wide at 1440x1000 shows only a decorative 'SCENE' band — a glowing abstract ellipse on hairline bands — plus 'Foldspace through the fog' and a three-item list; the real headline, 'Chart every desk before the room fills' (detail-07-wide), sits below the fold, so a visitor's first screen carries no product proposition at all. The hero's supporting image is a stock photograph of a hand and a wooden ruler on a paper world atlas: on a page whose central claim is 'See the actual floor: assigned desks, open desks, and closed zones drawn from real floor maps, not a static plan' (detail-11-wide), there is no floor map, no desk and no schedule anywhere — a world map stands in because the verb happened to be 'chart'. detail-09-wide compounds it: 'Observation log' is dressed as instrumentation, with READING / INSTRUMENT / STATUS columns and a claim beneath it that 'Every reading updates as the floor changes', but the rows contain marketing rather than readings — 'Floor maps / CHARTED LIVE', 'Free pilot / OPEN TO START', and finally '04 Foldspace / IN FULL VIEW', which is not a status of anything. Naming is also loose: the nav offers two items (THE LOG, OBSERVE), the hero promises three passes (The floor mapped / The team scheduled / The pilot free to start), and the sections are actually called 'Observation log' and 'Sightings from the deck' — no two of those lists agree. Minor: in detail-01-wide the hero panel is inset with dark gutters while the sections above and below run full-bleed.",
+  "evidenceCoverage": {"viewports": ["narrow", "medium", "wide"], "details": 8}
+}

@@ -1,0 +1,13 @@
+{
+  "blindId": "3e30f87b6afc8f41",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 5,
+  "genericity": 1,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["copy-quality"],
+  "confidence": 4,
+  "rationale": "This is a night-shift field-report identity, executed with real conviction: near-black navy ground, a mint/teal accent used sparingly (the CTA button, the log timestamps, a glowing vertical ellipse motif that recurs as a background device), monospace type for data (HOUR/POST/NOTE table, edition tags, bylines) paired with a soft rounded sans for body copy, and a rippling brushed-metal texture behind the field-report headline that reads like corrugated siding under sodium light. The 'Observation log' ledger table (23:00 site perimeter / 01:15 loading dock / 03:40 overpass deck / 05:50 east gate) is a genuinely bespoke structural device tied to the brief's overnight-shift premise, not a generic feature grid. The long-form profile section uses a clean four-beat sign-on/middle-hours/what-the-light-does/sign-off structure with a well-placed pull quote ('The log is the only proof anyone was here'). Documentary photos are captioned with real photographer credits and specific in-sequence copy. Hierarchy is legible: masthead identity, then hero claim, then log, then interviews, then photo sequence, then profile, then footer echoing the nav labels. It holds together from narrow to wide — the ledger table reflows to stacked rows, the two-column hero becomes stacked, nav collapses to two lines — without breaking. Held back only by one internal inconsistency and a slightly thin interview roster relative to its own claim. Observed defects: copy-quality — section_stories_main at wide and narrow states 'Six interviews, recorded between the first walk-through and the final signature on the log' but only three interview cards are shown (The gate crew / The loading dock / The overpass deck, numbered 01-03), so the copy overpromises against the visible content.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:medium", "viewport:wide", "full-page:wide", "section:masthead_main", "section:ledger_register", "section:scene_register", "section:stories_main", "section:photo_sequence_01", "section:photo_sequence_02", "section:article_main", "section:footer_main", "section:nav_main"] }
+}

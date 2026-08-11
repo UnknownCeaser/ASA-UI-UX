@@ -1,0 +1,13 @@
+{
+  "blindId": "f98ee222c6fa5755",
+  "releaseWorthy": false,
+  "archetypeFidelity": 2,
+  "signatureLegibility": 3,
+  "genericity": 4,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy", "generic-composition"],
+  "confidence": 4,
+  "rationale": "This reuses the liquid-mercury identity and centered layout seen on an unrelated editorial-magazine brief in this set almost verbatim — the hero headline ('The regional network, cast in mercury.') and subhead ('this atelier stages its network as one lit, reflective exhibit, sharp against polished mercury') copy the exact sentence pattern and self-description as an art installation, down to naming itself 'this atelier.' That framing is a poor fit for a regional rail operator: the brief asks for routes, live service status, and season tickets, but nothing on the page shows an actual route map, a station list, a live-status indicator, or a schedule — 'Routes,' 'Live Service Status,' and 'Season Tickets' are each represented only by a one-line description in a text table and by the same abstract liquid-mercury 'plate' image reused twice with different captions ('holding the network's routes and live status in one reflective line' / 'season ticket options settle into its deepest reflection'). A rider trying to evaluate this service cannot see a single line, stop, or status color anywhere. The typography, spacing, and centered composition are executed cleanly and hold together across narrow, medium, and wide, but the identity is imported wholesale rather than derived from what a transit rider actually needs to see. Observed defects: weak-hierarchy — section_features_main and section_gallery_register at wide represent 'Routes,' 'Live Service Status,' and 'Season Tickets' with prose and repeated abstract mercury texture only, with no map, line diagram, or status display anywhere on the page | generic-composition — section_hero_main's headline and subhead ('cast in mercury' / 'this atelier stages its network as one lit, reflective exhibit') are the same phrasing and metaphor used for an unrelated editorial-magazine brief in this set, applied to a transit operator with no rail-specific adaptation.",
+  "evidenceCoverage": { "viewedEvidenceIds": ["viewport:narrow", "viewport:wide", "full-page:wide", "section:hero_main", "section:features_main", "section:gallery_register", "section:cta_main", "section:footer_main"] }
+}

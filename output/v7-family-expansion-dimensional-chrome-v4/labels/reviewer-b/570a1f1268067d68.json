@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v4",
+  "reviewerId": "reviewer-b",
+  "blindId": "570a1f1268067d68",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Mercury-atelier register reproduced on editorial content with the same chrome sphere scene as the marketing variant, but adapted with centered masthead typography instead of left-aligned, showing the register responds sensibly to editorial context rather than being pasted identically. Ledger/gallery/article sections are clear and well-hierarchied, no overflow or clipping across viewports.",
+  "judgedAt": "2026-07-24T21:52:53.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:59843a6ed9002cd407f7b3b48543b186123d1a9cad2f4100aad11e801c1f9e40",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:gallery_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T21:52:53.000Z"
+  }
+}

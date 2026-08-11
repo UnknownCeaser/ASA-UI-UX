@@ -75,6 +75,10 @@ import {
 } from "../db/usage.js";
 import { applySandboxHeaders, applyV7SandboxHeaders, injectTargetingBridge } from "./untrusted-html.js";
 import { authMiddleware } from "../auth/index.js";
+import { authConfig } from "../config.js";
+import { ASA_SCOPES } from "../core/commands/asa-command-service.js";
+import { createAsaMcpHttpHandler } from "../mcp/http.js";
+import { createDbWorkbenchRevisionStore } from "../core/workbench/revisions.js";
 import { currentContext, currentTenant, runInTenant } from "../tenancy/context.js";
 import {
   putAssetSvg as writeAssetSidecar,
@@ -259,7 +263,7 @@ app.use(express.json());
 // here; their per-tenant access is handled by object-key scoping + the Phase 4d origin isolation.
 const PUBLIC_PATH_PREFIXES = [
   "/health", "/ready", "/primitives", "/v7/runtime", "/openpencil-app", "/openpencil", "/vibes", "/design-file",
-  "/__store", "/stream", "/clarify",
+  "/__store", "/stream", "/clarify", "/.well-known/oauth-protected-resource",
 ];
 // Untrusted-HTML routes that live UNDER an otherwise-authed prefix but are loaded in an iframe (no auth
 // header possible) and, under origin isolation, served from the designs origin (no tenant context). They
@@ -272,6 +276,19 @@ const isPublicPath = (path: string): boolean =>
   PUBLIC_PATH_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`)) ||
   PUBLIC_PATH_PATTERNS.some((re) => re.test(path));
 app.use(authMiddleware(isPublicPath));
+
+// RFC 9728 metadata lets hosted MCP clients discover the external OIDC authorization server and
+// ASA's exact scopes. Token issuance remains with the configured provider; ASA is the resource server.
+app.get("/.well-known/oauth-protected-resource/mcp", (req: Request, res: Response) => {
+  const configured = authConfig();
+  if (configured.mode !== "jwt" || !configured.jwt?.issuer) {
+    res.status(503).json({ error: "Hosted MCP OAuth metadata requires ASA_AUTH_MODE=jwt and AUTH_ISSUER." });
+    return;
+  }
+  const publicBase = process.env["ASA_PUBLIC_URL"]?.replace(/\/$/, "") ?? `${req.protocol}://${req.get("host")}`;
+  res.json({ resource: `${publicBase}/mcp`, authorization_servers: [configured.jwt.issuer],
+    scopes_supported: ASA_SCOPES, resource_name: "ASA MCP Design Engine" });
+});
 
 // v4 primitive assets (pretext bundle, future Remotion renders). The LLM's
 // generated HTML imports `/primitives/pretext/layout.js` at runtime; this
@@ -344,6 +361,11 @@ app.use("/openpencil-app", express.static(OPENPENCIL_PWA_DIR));
 // The workbench session manager — a write-through cache over the DB, so a
 // click-in survives a server restart (rehydrates on cache miss).
 const workbench = new WorkbenchSessionManager(createDbWorkbenchStore());
+const workbenchRevisions = createDbWorkbenchRevisionStore();
+
+// MCP is ASA's primary public authoring boundary. The same tenant-scoped Workbench manager and
+// immutable revision store back both Streamable HTTP and the compatibility REST surfaces.
+app.all("/mcp", createAsaMcpHttpHandler({ workbench, revisions: workbenchRevisions }));
 
 // Shared bench client (spawns the svg-agent CLI). Used for logo generation and
 // deterministic recolor.
@@ -1365,6 +1387,10 @@ app.post("/v7/generate", async (req: Request, res: Response, next: NextFunction)
       ),
     });
     // A refusal is a result, not a server error: the caller needs to know which gate said no.
+    // A failed run's reason must outlive the HTTP response — the browser toast is the only other
+    // place it exists, and an audit that depends on a dismissed toast is not an audit.
+    if (result.status === "failed") console.error(`[asa:v7] standalone run ${result.designId} failed: ${result.error}`);
+    else if (result.status !== "complete") console.warn(`[asa:v7] standalone run ${"designId" in result ? result.designId : "?"} ${result.status}${"reason" in result && result.reason ? `: ${result.reason}` : ""}`);
     const status = result.status === "complete" ? 201
       : result.status === "failed" ? 502
       : result.status === "disabled" ? 409
@@ -3272,6 +3298,10 @@ async function bootApi(): Promise<void> {
 
   const server = app.listen(PORT, () => {
     console.log(`[asa] role=api — http://localhost:${PORT}`);
+    // POST /v7/generate is synchronous by design — the agent authors the whole page before the
+    // response returns. Node's default 5-minute request timeout would sever a slow provider's run
+    // mid-compose; SSE streams already hold sockets open far longer, so unlimited is the norm here.
+    server.requestTimeout = 0;
     console.log(
       `[asa] queue: ${isQueueEnabled() ? "enabled (BullMQ/Redis)" : "disabled (in-process dispatch)"}` +
         `${generationWorker ? " + embedded worker" : ""}`,

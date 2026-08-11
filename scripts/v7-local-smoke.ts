@@ -16,6 +16,10 @@ import type { ArchetypeRegister, PageDocument, PageNode, V7MediaRole } from "../
 import { computeV7VisualDigest, orderedV7ReviewEvidencePaths } from "../src/core/v7/review-evidence.js";
 import { captureVisualCandidatesOffline, inspectVisualCandidatesOffline, type V7VisualCandidate } from "../src/core/v7/visual-evidence.js";
 import { createV7BlindedAssignment, type V7ReviewEvidenceView, type V7StudyItem } from "../src/core/v7/calibration-study.js";
+import { deriveDeterministicAssets, materializeBoundAssets } from "../src/core/v7/asset-catalog.js";
+import { LumenPictureService } from "../src/core/assets/lumen-picture-service.js";
+import type { IntentPlan } from "../src/core/v7/contracts.js";
+import type { DesignSystem } from "../src/core/design-system/types.js";
 
 function option(name: string): string | undefined {
   const prefix = `--${name}=`;
@@ -134,6 +138,53 @@ async function mediaFixtureAsset(
     semantics: { visualMode: register.mediaRecipe.preferredMode, role },
     provenance: { origin: "v7-raster-ingest", sourceDigest: compiled.sourceDigest },
   };
+}
+
+/**
+ * Every unbound media slot on a review board reads as a hatched placeholder — round v3 scored every
+ * page down for it ("no visual in a visual essay"). Provider-free packets bind the deterministic
+ * bench-local illustrations instead: brief-derived, digest-stable, zero API, and graded for exactly
+ * these evidence sections.
+ */
+let lumenSingleton: LumenPictureService | undefined;
+const lumenService = () => (lumenSingleton ??= new LumenPictureService());
+
+async function bindPacketEvidence(document: PageDocument, plan: IntentPlan, ds: DesignSystem, cellId: string, registerId: string): Promise<RenderableV7Asset[]> {
+  const targets: PageNode[] = [];
+  for (const node of document.nodes) {
+    if (node.component === "MediaSection" && !node.bindings?.assets?.media) targets.push(node);
+    if (node.component === "Gallery") for (const child of node.slots?.items ?? []) {
+      if (child.component === "MediaSection" && !child.bindings?.assets?.media) targets.push(child);
+    }
+  }
+  if (targets.length === 0) return [];
+  const planned = await deriveDeterministicAssets({ cellId, archetypeId: document.identity.archetypeId, registerId, designSystem: ds, intent: plan });
+  // Lumen plates lead: seeded per cell, so every page carries its own generative material. Bench
+  // illustrations are the degrade path (the catalog discipline: shrink, never fail).
+  const preferred = [...planned].sort((a, b) => Number(b.source.provider === "lumen") - Number(a.source.provider === "lumen"));
+  let materialized: RenderableV7Asset[];
+  try {
+    materialized = await materializeBoundAssets({
+      manifest: { schemaVersion: 1, cellId, assets: preferred },
+      boundIds: new Set(preferred.map((entry) => entry.asset.id)),
+      assetsDir: ".",
+      lumenService,
+    });
+  } catch {
+    materialized = preferred.flatMap((entry) => entry.source.provider === "bench-local" ? [entry.source.renderable] : []);
+  }
+  const altById = new Map(preferred.map((entry) => [entry.asset.id, entry.asset.description.split(" — ")[0]!.slice(0, 480)]));
+  const pool = materialized.filter((asset) => altById.has(asset.id));
+  if (pool.length === 0) return [];
+  const used = new Map<string, RenderableV7Asset>();
+  targets.forEach((node, index) => {
+    const asset = pool[index % pool.length]!;
+    node.bindings ??= {};
+    node.bindings.assets ??= {};
+    node.bindings.assets.media = { assetId: asset.id, alt: altById.get(asset.id)! };
+    used.set(asset.id, asset);
+  });
+  return [...used.values()];
 }
 
 function bindMediaMatrix(document: PageDocument, hero: RenderableV7Asset, evidence: RenderableV7Asset): void {
@@ -259,10 +310,11 @@ for (const profile of activeProfiles) {
           ])
         : [];
       if (assets.length === 2) bindMediaMatrix(document, assets[0]!, assets[1]!);
+      const benchAssets = await bindPacketEvidence(document, plan, ds, id, register.id);
       const compiled = compilePageDocument(document, { ...(ds.layout ? { layoutStructure: ds.layout } : {}) });
       assert.equal(compiled.ok, true, compiled.diagnostics.map((item) => item.message).join("; "));
       assert.ok(compiled.page);
-      const rendered = renderCompiledPage(compiled.page, ds, assets);
+      const rendered = renderCompiledPage(compiled.page, ds, [...assets, ...benchAssets]);
       assert.match(rendered.body, new RegExp(`data-asa-register="${register.id}"`));
       assert.doesNotMatch(rendered.html, /javascript:|<script/i);
       candidates.push({
@@ -289,6 +341,8 @@ for (const profile of activeProfiles) {
     }
   }
 }
+
+await lumenSingleton?.dispose();
 
 assert.equal(candidates.length, expectedDocuments);
 const captured = mechanicalOnly

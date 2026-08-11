@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v2",
+  "reviewerId": "reviewer-b",
+  "blindId": "ac91b270671d4b1d",
+  "rubricVersion": 3,
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "Editorial masthead register (Common Field, Edition 01) with teal-tinted wireframe scene, System manifest ledger table and Filed-in tagline give a distinctive journal feel matching the durable public-life reports prompt. Clean recomposition across viewports, no defects; 3-card grid leaves one empty cell but hierarchy stays clear.",
+  "judgedAt": "2026-07-24T19:59:27.000Z",
+  "evidenceCoverage": {
+    "schemaVersion": 1,
+    "visualDigest": "sha256:bffa84ee0933ea6f197c1874fcf9fdbc443b0c96168eeb35549f6dbf12caf5a9",
+    "viewedEvidenceIds": [
+      "viewport:narrow",
+      "viewport:medium",
+      "viewport:wide",
+      "full-page:wide",
+      "section:nav_main",
+      "section:masthead_main",
+      "section:scene_register",
+      "section:ledger_register",
+      "section:stories_main",
+      "section:article_main",
+      "section:footer_main"
+    ],
+    "completedAt": "2026-07-24T19:59:27.000Z"
+  }
+}

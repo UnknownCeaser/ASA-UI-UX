@@ -1,0 +1,22 @@
+{
+  "blindId": "839a31b5363fec81",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 3,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 5,
+  "confidence": 3,
+  "defects": [
+    "broken-or-missing-asset"
+  ],
+  "rationale": "The section where it says the route a chassis takes could use a better visual.",
+  "evidenceCoverage": {
+    "viewports": [
+      "narrow",
+      "medium",
+      "wide"
+    ],
+    "details": 19
+  }
+}

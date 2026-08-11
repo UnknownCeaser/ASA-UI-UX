@@ -1,0 +1,26 @@
+{
+  "blindId": "16b81734a496f30a",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 3,
+  "defects": ["broken-or-missing-asset", "broken-layout"],
+  "confidence": 4,
+  "rationale": "An amplifier repair shop presented as a works order, and the conceit is carried convincingly: black with an amber accent, an orange-outlined ticker under the nav stating the three turnaround windows up front, an orange-lit bench volume in the scene register, an amber-framed service-tier table, and a full-bleed orange closing band. Hierarchy is strong - proposition, tiers, turnaround and booking are all easy to find, and the boxed '3 restoration tiers, one bench queue' figure gives the hero a useful counterweight. The hero image is the problem: a near-white silver-and-lime liquid abstract that depicts nothing from the brief, sits in a colour family the page uses nowhere else, and fails to fill its own frame. The closing CTA is also left unresolved. Observed defects: hero_main at wide - the hero figure is a silver/lime liquid abstract showing no amplifier, bench or workshop, and its green cast breaks the black-and-amber palette | hero_main at wide - the image is pillarboxed inside its hairline frame with roughly 75px of black gutter inside each of the left and right borders | cta_main at wide - the 'Reserve directly' button is a small black box floated right at mid-height, vertically misaligned with the headline block, and its label wraps to two lines inside a cramped box on a full-bleed orange band | ledger_register at wide - about 110px of empty padding above the 'Service tiers and turnaround' heading and roughly 100px below the final row | ledger_register at wide - the explanatory line is centred under a left-aligned heading | features_main at wide - another empty band of roughly 110px precedes the 'What happens on the bench' heading | ticker_register at medium and narrow - the ticker collapses into a stacked multi-line block, losing its strip reading | nav_main at narrow - the nav wraps to three rows with the 'Reserve directly' button alone on its own row",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:ticker_register",
+    "section:hero_main",
+    "section:scene_register",
+    "section:ledger_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

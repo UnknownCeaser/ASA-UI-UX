@@ -1,0 +1,26 @@
+{
+  "blindId": "0d67e1ff05c6cff8",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 2,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 5,
+  "rationale": "A maritime quarterly in navy-black with a cyan accent, huge grotesk display type and monospace registers, and its signature move is good: 'Passages, Held in Place' renders three translucent glass planes receding into depth, indexed with roman numerals. The photo feature is the best content on the page - two real harbour photographs, the tall ship Rickmer Rickmers and the cargo ship Saga Frontier under tugs, both captioned and credited, which is precisely the archival feature the brief asked for. But the header is broken at wide: the entire navigation, including the 'Begin Reading' action, collapses to a roughly 500px centred island floating in the middle of a 1440px bar, with its hairline underline spanning only that island. The body then alternates between right-flush, left-flush and centred 952px blocks with no shared spine. Observed defects: nav_main at wide - the whole nav collapses to a ~500px centred island (wordmark, two links, and the 'Begin Reading' button) adrift in the middle of a 1440px header, with the underline drawn only under the island | media_register at wide - the 'Opening the Archive' block is 952px flush to the right edge, leaving roughly 490px of empty page to its left | stories_main at wide - the following 952px block is flush left instead, and article_main is 952px centred, so three same-width blocks sit at three different horizontal positions | media_register at wide - the archive plate is a saturated acid-lime and yellow fluted panel, a colour that appears nowhere else in the navy-and-cyan palette and dominates the block it sits in | masthead_main at wide - a large void sits under the left of the headline between it and the byline, while the dek is pushed to the far right, leaving the block visually unbalanced | nav_main at wide - because the action lives inside the floating island, the page's only call to action is hard to locate",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:masthead_main",
+    "section:media_register",
+    "section:scene_register",
+    "section:stories_main",
+    "section:photo_feature_gallery",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

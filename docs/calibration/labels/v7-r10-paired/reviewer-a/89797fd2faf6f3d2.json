@@ -1,0 +1,15 @@
+{
+  "blindId": "89797fd2faf6f3d2",
+  "releaseWorthy": true,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 4,
+  "defects": [],
+  "confidence": 4,
+  "rationale": "A 'survey deck' identity for Foldspace built around a cartography metaphor, and considerably more content-complete than a sibling variant on the same brief. The hero pairs 'Chart every desk before the room fills' with an actual photograph of a hand tracing a paper map with a wooden ruler (section_hero_main_narrow) — a concrete, on-theme image rather than pure abstraction. section_ledger_register_narrow ('Observation log') reads like a live status panel with real values: Floor maps → 'CHARTED LIVE,' Team schedules → 'SYNCED ACROSS THE FLOOR,' Free pilot → 'OPEN TO START,' Foldspace → 'IN FULL VIEW.' 'Sightings from the deck' backs this up with specific mechanics: 'See the actual floor: assigned desks, open desks, and closed zones drawn from real floor maps, not a static plan' and 'Desk assignments carry team schedules into view, so a booked seat shows who else is in before you commit.' The closing CTA is equally specific ('No contract, no setup fee — just a free pilot to chart your floor and put team schedules where everyone can see them.') rather than boilerplate. Nav, ticker-style eyebrow labels, and footer stay consistent, and layout holds across viewport_narrow and full-page_wide with no clipping. The one soft spot is visual cohesion: the abstract glowing oval in the top banner, the literal map photograph in the hero, and the swirling liquid-metal CTA background are three different visual registers that don't fully reconcile into one material system, even though each individually reads as intentional and well-executed.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "full-page:wide", "section:hero_main_narrow", "section:ledger_register_narrow", "section:cta_main_wide", "section:footer_main_narrow"]
+  }
+}

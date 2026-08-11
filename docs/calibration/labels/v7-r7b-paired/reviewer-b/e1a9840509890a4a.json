@@ -1,0 +1,26 @@
+{
+  "blindId": "e1a9840509890a4a",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A workshop-ledger page for an amplifier repair shop, built in charcoal with a single orange accent that is used structurally — an orange-ruled ticker, an orange-ruled service-tier table with a Turnaround column, and an orange bloom behind the display type that reads as valve warmth. The signature is legible in one sentence and it is carried through type, rule work and the full-bleed orange closing band rather than being decoration on top of a default page. Alignment discipline is good here: the ledger lede, heading and table all share a left edge, and the numbered bench-process rows scan cleanly. What holds it back is the picture layer, which is doing none of the work: the largest element on the first screen is an abstract chrome-ripple render that has nothing to do with amplifiers and is mis-fitted inside its own frame. Observed defects: hero image letterboxed inside its border at wide — the frame runs roughly x=27–1410 while the image occupies only x=100–1340, leaving ~73px black bars on both sides | hero plate is an abstract chrome-liquid render carrying no amplifier, valve or bench subject, at all three viewports | scene_register illustration is a rudimentary orange bar, two circles and a row of strokes that does not resolve into a recognisable object, wide | hero leaves roughly 290px of dead vertical space above the eyebrow at wide | cta_main 'Reserve directly' button is a small dark box marooned at the far right, vertically out of line with both the display headline and the sub-copy, wide | nav at narrow drops 'Reserve directly' onto its own right-ranged row with a large empty gap to its left",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:ticker_register",
+    "section:hero_main",
+    "section:scene_register",
+    "section:ledger_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

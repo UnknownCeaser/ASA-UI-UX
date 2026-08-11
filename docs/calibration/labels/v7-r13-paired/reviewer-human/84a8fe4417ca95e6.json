@@ -1,0 +1,20 @@
+{
+  "blindId": "84a8fe4417ca95e6",
+  "releaseWorthy": true,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 5,
+  "confidence": 4,
+  "defects": [],
+  "rationale": "",
+  "evidenceCoverage": {
+    "viewports": [
+      "narrow",
+      "medium",
+      "wide"
+    ],
+    "details": 15
+  }
+}

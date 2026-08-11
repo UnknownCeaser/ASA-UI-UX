@@ -1,0 +1,25 @@
+{
+  "blindId": "702b130ca0d29abe",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 4,
+  "responsiveCoherence": 4,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "An observability marketing page with a strong first screen: a large left-set headline carrying a cool bloom, a cyan primary action beside an underlined secondary, and a wide hairline-framed photograph of a switchgear hall. The signature move is real and on-concept - the 'See the system in three planes' register renders three translucent glowing rectangles receding into depth beside a numbered index, which is exactly the right picture for tracing layers, and the feature ledger below it is clean and immediately scannable. What stops it shipping is that the page has no shared measure: successive blocks are 1440, 672, 1440, 819 and 952px wide and each sits at a different horizontal offset, so the left edge wanders visibly from section to section and the small media card is orphaned in dead space. Observed defects: media_register at wide - the 'One trace, every layer' card is only 672px wide and sits right of centre with roughly 630px of empty dark band to its left, plus about 200px of dead space above it | features_main and cta_main at wide - the two cards measure 819px and 952px and start at different left edges, so their left margins do not align with each other or with the full-bleed sections above | media_register at wide - the fluted-glass plate is a white and lime-green abstract, a colour family that appears nowhere else in the navy-and-cyan palette | hero_main at wide - the switchgear photograph is atmospheric but is warm-grey industrial stock with no visible connection to distributed systems or the product",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:hero_main",
+    "section:media_register",
+    "section:scene_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

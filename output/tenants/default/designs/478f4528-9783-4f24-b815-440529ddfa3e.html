@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Food — Orders</title>
+<style>
+:root {
+  --asa-color-bg: #f4efe1;
+  --asa-color-fg: #2a2622;
+  --asa-color-accent: #e8552d;
+  --asa-color-muted: #8a8275;
+  --asa-color-surface: #ece4d2;
+  --asa-typography-displayFamily: "Playfair Display", Georgia, serif;
+  --asa-typography-bodyFamily: Georgia, "Times New Roman", serif;
+  --asa-typography-monoFamily: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --asa-typography-weightRegular: 400;
+  --asa-typography-weightBold: 700;
+  --asa-typography-scale-xs: 0.64rem;
+  --asa-typography-scale-sm: 0.8rem;
+  --asa-typography-scale-base: 1rem;
+  --asa-typography-scale-lg: 1.25rem;
+  --asa-typography-scale-xl: 1.563rem;
+  --asa-typography-scale-2xl: 1.953rem;
+  --asa-typography-scale-3xl: 2.441rem;
+  --asa-typography-scale-4xl: 3.052rem;
+  --asa-space-xs: 4px;
+  --asa-space-sm: 8px;
+  --asa-space-md: 16px;
+  --asa-space-lg: 24px;
+  --asa-space-xl: 40px;
+  --asa-space-2xl: 64px;
+  --asa-radius-sm: 1px;
+  --asa-radius-md: 2px;
+  --asa-radius-lg: 4px;
+  --asa-motion-durationFast: 120ms;
+  --asa-motion-durationBase: 240ms;
+  --asa-motion-durationSlow: 480ms;
+  --asa-motion-easeStandard: cubic-bezier(0.2, 0, 0, 1);
+  --asa-motion-easeEmphasized: cubic-bezier(0.3, 0, 0.2, 1);
+  --asa-grid-columns: 12;
+  --asa-grid-gutter: 32px;
+  --asa-grid-maxWidth: 760px;
+  --asa-illustration-lineWeight: 2px;
+  --asa-illustration-cornerRadius: 2px;
+  --asa-illustration-detail: 5}
+* { box-sizing: border-box}
+html, body { margin: 0; padding: 0}
+
+[class^="uis-"], [class*=" uis-"] { box-sizing: border-box}
+.uis-root { min-height: 100vh; background: var(--asa-color-bg); color: var(--asa-color-fg);
+  font-family: var(--asa-typography-bodyFamily); font-size: var(--asa-typography-scale-base);
+  font-weight: var(--asa-typography-weightRegular); line-height: 1.5; -webkit-font-smoothing: antialiased}
+.uis-kicker { margin: 0; font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs);
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--asa-color-muted)}
+.uis-brand { display: flex; align-items: center; gap: var(--asa-space-sm); flex: none;
+  color: inherit; text-decoration: none; border-radius: var(--asa-radius-sm)}
+.uis-brand-tile { width: 28px; height: 28px; flex: none; display: grid; place-items: center;
+  border-radius: var(--asa-radius-sm); background: var(--asa-color-accent); color: var(--asa-color-bg);
+  font-family: var(--asa-typography-displayFamily); font-weight: var(--asa-typography-weightBold);
+  font-size: var(--asa-typography-scale-sm)}
+.uis-brand-name { font-family: var(--asa-typography-displayFamily); font-weight: var(--asa-typography-weightBold);
+  font-size: var(--asa-typography-scale-base); letter-spacing: -0.01em; white-space: nowrap}
+.uis-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--asa-space-xs);
+  height: 36px; padding: 0 var(--asa-space-md); flex: none;
+  border: 1px solid var(--asa-color-accent); border-radius: var(--asa-radius-md);
+  background: var(--asa-color-accent); color: var(--asa-color-bg);
+  font-family: var(--asa-typography-bodyFamily); font-size: var(--asa-typography-scale-sm);
+  font-weight: var(--asa-typography-weightBold); white-space: nowrap; cursor: pointer;
+  transition: box-shadow var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+              transform var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uis-btn:hover { box-shadow: inset 0 0 0 99px rgba(42, 38, 34, 0.045)}
+.uis-btn:active { transform: translateY(1px)}
+.uis-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none}
+.uis-user { display: flex; align-items: center; gap: var(--asa-space-sm); max-width: 100%;
+  padding: var(--asa-space-xs); border: 1px solid transparent; border-radius: var(--asa-radius-md);
+  background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+              border-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uis-user:hover { background-color: rgba(42, 38, 34, 0.045); border-color: rgba(42, 38, 34, 0.12)}
+.uis-user-init { width: 28px; height: 28px; flex: none; display: grid; place-items: center;
+  border-radius: var(--asa-radius-sm); background: rgba(42, 38, 34, 0.045); border: 1px solid rgba(42, 38, 34, 0.22);
+  font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs); letter-spacing: 0.08em}
+.uis-user-meta { display: flex; flex-direction: column; min-width: 0}
+.uis-user-name { font-size: var(--asa-typography-scale-sm); font-weight: var(--asa-typography-weightBold);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.uis-user-role { font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs);
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--asa-color-muted)}
+.uis-user-compact .uis-user-meta { display: none}
+.uis-crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: var(--asa-space-xs); min-width: 0;
+  font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs);
+  text-transform: uppercase; letter-spacing: 0.08em}
+.uis-crumb { color: var(--asa-color-muted); text-decoration: none; border-radius: var(--asa-radius-sm);
+  transition: color var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uis-crumb:hover { color: var(--asa-color-fg)}
+.uis-crumb-sep { color: var(--asa-color-muted); opacity: 0.6}
+.uis-crumb-here { color: var(--asa-color-fg)}
+.uis-tone-success { color: #2b804c}
+.uis-tone-warn { color: #ae7927}
+.uis-tone-danger { color: #ac3c3b}
+.uis-tone-muted { color: var(--asa-color-muted)}
+.uis-region { min-width: 0}
+.uis-brand:focus-visible, .uis-btn:focus-visible, .uis-user:focus-visible, .uis-crumb:focus-visible,
+.uis-nav-link:focus-visible, .uis-tab:focus-visible, .uis-spine-link:focus-visible {
+  outline: none; box-shadow: 0 0 0 2px rgba(244, 239, 225, 1), 0 0 0 4px rgba(232, 85, 45, 0.85)}
+
+.uis-root { display: grid; grid-template-columns: 232px minmax(0, 1fr); height: 100vh}
+.uis-rail { display: flex; flex-direction: column; gap: var(--asa-space-md); min-height: 0;
+  padding: var(--asa-space-md); overflow-y: auto;
+  background: var(--asa-color-surface); border-right: 1px solid rgba(42, 38, 34, 0.12)}
+.uis-rail .uis-brand { padding: var(--asa-space-xs)}
+.uis-rail-label { padding: 0 var(--asa-space-sm); margin-top: var(--asa-space-sm)}
+.uis-rail-nav { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-height: 0}
+.uis-nav-link { display: flex; align-items: center; height: 36px; flex: none;
+  padding: 0 var(--asa-space-sm); border-left: 2px solid transparent; border-radius: var(--asa-radius-sm);
+  color: var(--asa-color-muted); text-decoration: none; font-size: var(--asa-typography-scale-sm);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+              color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+              border-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uis-nav-link:hover { background-color: rgba(42, 38, 34, 0.045); color: var(--asa-color-fg)}
+.uis-nav-link.uis-active { border-left-color: var(--asa-color-accent); background-color: rgba(42, 38, 34, 0.045);
+  color: var(--asa-color-fg); font-weight: var(--asa-typography-weightBold)}
+.uis-rail .uis-user { margin-top: auto; flex: none}
+.uis-workspace { display: flex; flex-direction: column; min-width: 0; min-height: 0}
+.uis-header { flex: none; min-height: 56px; display: flex; align-items: center; justify-content: space-between;
+  gap: var(--asa-space-md); padding: var(--asa-space-xs) var(--asa-space-lg);
+  border-bottom: 1px solid rgba(42, 38, 34, 0.12); background: var(--asa-color-bg)}
+.uis-header-lead { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0}
+.uis-title { margin: 0; font-family: var(--asa-typography-displayFamily);
+  font-weight: var(--asa-typography-weightBold); font-size: var(--asa-typography-scale-base);
+  line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.uis-content { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--asa-space-lg)}
+@media (max-width: 900px) {
+  .uis-root { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 100vh}
+  .uis-rail { flex-direction: row; align-items: center; gap: var(--asa-space-md); overflow: visible;
+    padding: var(--asa-space-sm) var(--asa-space-md);
+    border-right: none; border-bottom: 1px solid rgba(42, 38, 34, 0.12)}
+  .uis-rail-label { display: none}
+  .uis-rail-nav { flex-direction: row; gap: var(--asa-space-xs); min-width: 0; overflow-x: auto;
+    scrollbar-width: none}
+  .uis-rail-nav::-webkit-scrollbar { display: none}
+  .uis-nav-link { height: 28px; border-left: none; border-bottom: 2px solid transparent;
+    border-radius: var(--asa-radius-sm) var(--asa-radius-sm) 0 0; overflow: visible}
+  .uis-nav-link.uis-active { border-bottom-color: var(--asa-color-accent)}
+  .uis-rail .uis-user { margin-top: 0}
+  .uis-rail .uis-user-meta { display: none}
+  .uis-content { overflow: visible}
+}
+@media (max-width: 480px) {
+  .uis-rail .uis-brand-name { display: none}
+  .uis-header { flex-wrap: wrap; padding: var(--asa-space-sm) var(--asa-space-md)}
+  .uis-content { padding: var(--asa-space-md)}
+}
+
+.uir-datatable { display: grid; gap: var(--asa-space-lg); min-width: 0;
+  font-family: var(--asa-typography-bodyFamily); color: var(--asa-color-fg)}
+
+/* Semantic tones — chips/badges/dots colour themselves off these. */
+.uir-tone-success { color: #2b804c}
+.uir-tone-warn { color: #ae7927}
+.uir-tone-danger { color: #ac3c3b}
+.uir-tone-muted { color: var(--asa-color-muted)}
+
+/* KPI strip — 4-up → 2-up → 1-up. */
+.uir-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--asa-space-md)}
+.uir-kpi { display: flex; flex-direction: column; gap: var(--asa-space-xs); min-width: 0;
+  padding: var(--asa-space-md) var(--asa-space-lg);
+  background: var(--asa-color-surface); border: 1px solid rgba(42, 38, 34, 0.12);
+  border-radius: var(--asa-radius-md)}
+.uir-kpi-label { font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs);
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--asa-color-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.uir-kpi-line { display: flex; align-items: baseline; gap: var(--asa-space-sm)}
+.uir-kpi-value { font-size: var(--asa-typography-scale-xl); font-weight: var(--asa-typography-weightBold);
+  font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: -0.01em}
+.uir-kpi-delta { display: inline-flex; align-items: center; padding: 1px var(--asa-space-sm);
+  border-radius: var(--asa-radius-sm); font-family: var(--asa-typography-monoFamily);
+  font-size: var(--asa-typography-scale-xs); font-variant-numeric: tabular-nums;
+  background: color-mix(in oklab, currentColor 12%, transparent); white-space: nowrap}
+
+/* Toolbar — search, filter chips, right-aligned count. */
+.uir-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--asa-space-sm)}
+.uir-search { flex: 1 1 220px; min-width: 0; max-width: 340px; height: 36px;
+  padding: 0 var(--asa-space-md); font: inherit; font-size: var(--asa-typography-scale-sm);
+  color: var(--asa-color-fg); background: var(--asa-color-surface);
+  border: 1px solid rgba(42, 38, 34, 0.22); border-radius: var(--asa-radius-sm);
+  transition: border-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+    box-shadow var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uir-search::placeholder { color: var(--asa-color-muted)}
+.uir-search:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(244, 239, 225, 1), 0 0 0 4px rgba(232, 85, 45, 0.85)}
+.uir-count { margin-left: auto; font-family: var(--asa-typography-monoFamily);
+  font-size: var(--asa-typography-scale-xs); letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums; color: var(--asa-color-muted); white-space: nowrap}
+
+/* Buttons — ghost by default; primary is the accent block. */
+.uir-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--asa-space-xs);
+  height: 36px; padding: 0 var(--asa-space-md);
+  font: inherit; font-size: var(--asa-typography-scale-sm); font-weight: var(--asa-typography-weightRegular);
+  color: var(--asa-color-fg); background: transparent;
+  border: 1px solid rgba(42, 38, 34, 0.22); border-radius: var(--asa-radius-sm);
+  cursor: pointer; white-space: nowrap;
+  transition: background-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+    border-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard),
+    box-shadow var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uir-btn:hover:not(:disabled) { background: rgba(42, 38, 34, 0.045)}
+.uir-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(244, 239, 225, 1), 0 0 0 4px rgba(232, 85, 45, 0.85)}
+.uir-btn:disabled { opacity: 0.45; cursor: default}
+.uir-btn-sm { height: 28px; padding: 0 var(--asa-space-sm)}
+.uir-btn-primary { background: var(--asa-color-accent); border-color: var(--asa-color-accent);
+  color: var(--asa-color-bg); font-weight: var(--asa-typography-weightBold)}
+.uir-btn-primary:hover:not(:disabled) {
+  background: #cb502e;
+  background: color-mix(in oklab, var(--asa-color-accent) 86%, var(--asa-color-fg));
+  border-color: #cb502e;
+  border-color: color-mix(in oklab, var(--asa-color-accent) 86%, var(--asa-color-fg))}
+.uir-caret { font-size: 0.72em; color: var(--asa-color-muted)}
+
+/* Table card — the wide table scrolls inside its own container, never the page. */
+.uir-tablecard { min-width: 0; background: var(--asa-color-surface);
+  border: 1px solid rgba(42, 38, 34, 0.12); border-radius: var(--asa-radius-lg); overflow: hidden}
+.uir-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch}
+.uir-table { width: 100%; min-width: 640px; border-collapse: collapse;
+  font-size: var(--asa-typography-scale-sm)}
+.uir-th { font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs);
+  font-weight: var(--asa-typography-weightRegular); text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--asa-color-muted); text-align: left; white-space: nowrap;
+  padding: var(--asa-space-sm) var(--asa-space-md); border-bottom: 1px solid rgba(42, 38, 34, 0.22)}
+.uir-td { padding: var(--asa-space-sm) var(--asa-space-md); border-bottom: 1px solid rgba(42, 38, 34, 0.12)}
+.uir-td:first-child { font-weight: 500}
+.uir-row:last-child .uir-td { border-bottom: 0}
+.uir-row { transition: background-color var(--asa-motion-durationFast) var(--asa-motion-easeStandard)}
+.uir-row:hover { background: rgba(42, 38, 34, 0.045)}
+.uir-c-number { text-align: right; font-variant-numeric: tabular-nums}
+.uir-td.uir-c-date { color: var(--asa-color-muted); font-variant-numeric: tabular-nums; white-space: nowrap}
+
+/* Toned badge pill — status dot + text. */
+.uir-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
+  border-radius: 999px; font-size: var(--asa-typography-scale-xs); white-space: nowrap;
+  background: color-mix(in oklab, currentColor 10%, transparent);
+  border: 1px solid color-mix(in oklab, currentColor 26%, transparent)}
+.uir-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none}
+
+/* Footer — count left, pager right (Prev renders disabled). */
+.uir-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--asa-space-sm);
+  flex-wrap: wrap; padding: var(--asa-space-sm) var(--asa-space-md);
+  border-top: 1px solid rgba(42, 38, 34, 0.12)}
+.uir-foot-count { font-family: var(--asa-typography-monoFamily); font-size: var(--asa-typography-scale-xs);
+  letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: var(--asa-color-muted)}
+.uir-foot-nav { display: flex; gap: var(--asa-space-xs)}
+
+/* Empty state — a real one: dashed panel, title, body, primary action. */
+.uir-empty { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: var(--asa-space-sm);
+  padding: var(--asa-space-2xl) var(--asa-space-lg);
+  border: 1px dashed rgba(42, 38, 34, 0.22); border-radius: var(--asa-radius-lg)}
+.uir-empty-title { margin: 0; font-family: var(--asa-typography-displayFamily);
+  font-size: var(--asa-typography-scale-lg); font-weight: var(--asa-typography-weightBold);
+  line-height: 1.2}
+.uir-empty-body { margin: 0; max-width: 44ch; color: var(--asa-color-muted);
+  font-size: var(--asa-typography-scale-sm); line-height: 1.55}
+.uir-empty .uir-btn-primary { margin-top: var(--asa-space-sm)}
+
+@media (max-width: 900px) {
+  .uir-kpis { grid-template-columns: repeat(2, minmax(0, 1fr))}
+}
+@media (max-width: 480px) {
+  .uir-kpis { grid-template-columns: 1fr}
+  .uir-kpi { padding: var(--asa-space-md)}
+  .uir-search { flex-basis: 100%; max-width: none}
+  .uir-foot { justify-content: center}
+  .uir-foot-count { flex-basis: 100%; text-align: center}
+}
+
+</style>
+</head>
+<body>
+<div class="uis-root uis-rail-admin">
+<aside class="uis-rail">
+<a class="uis-brand" href="#"><span class="uis-brand-tile" aria-hidden="true">F</span><span class="uis-brand-name">Food</span></a>
+<p class="uis-kicker uis-rail-label">Navigate</p>
+<nav class="uis-rail-nav" aria-label="Primary"><a class="uis-nav-link" href="#">Overview</a><a class="uis-nav-link uis-active" href="#" aria-current="page">Orders</a><a class="uis-nav-link" href="#">Menu</a><a class="uis-nav-link" href="#">Couriers</a><a class="uis-nav-link" href="#">Customers</a><a class="uis-nav-link" href="#">Settings</a></nav>
+<button class="uis-user" type="button" aria-label="Account: M. Straka">
+<span class="uis-user-init" aria-hidden="true">MS</span>
+<span class="uis-user-meta"><span class="uis-user-name">M. Straka</span><span class="uis-user-role">Account</span></span>
+</button>
+</aside>
+<div class="uis-workspace">
+<header data-asa-section="0" class="uis-header">
+<div class="uis-header-lead"><nav class="uis-crumbs" aria-label="Breadcrumb"><a class="uis-crumb" href="#">Food</a><span class="uis-crumb-sep" aria-hidden="true">›</span><span class="uis-crumb-here" aria-current="page">Orders</span></nav><h1 class="uis-title">Orders</h1></div>
+<button class="uis-btn" type="button">New Order</button>
+</header>
+<main data-asa-section="1" class="uis-content"><div class="uis-region"><section data-asa-section="2" class="uir-datatable" aria-label="Orders">
+<section data-asa-section="3" class="uir-kpis" aria-label="Key metrics"><article data-asa-section="4" class="uir-kpi"><span class="uir-kpi-label">Open orders</span><span class="uir-kpi-line"><span class="uir-kpi-value">142</span><span class="uir-kpi-delta uir-tone-success">+5%</span></span></article><article data-asa-section="5" class="uir-kpi"><span class="uir-kpi-label">Needs attention</span><span class="uir-kpi-line"><span class="uir-kpi-value">8</span><span class="uir-kpi-delta uir-tone-warn">+2</span></span></article><article data-asa-section="6" class="uir-kpi"><span class="uir-kpi-label">Failed today</span><span class="uir-kpi-line"><span class="uir-kpi-value">0</span></span></article><article data-asa-section="7" class="uir-kpi"><span class="uir-kpi-label">Median time</span><span class="uir-kpi-line"><span class="uir-kpi-value">39m</span></span></article></section>
+<div class="uir-toolbar">
+<input class="uir-search" type="search" placeholder="Filter Orders…" aria-label="Filter Orders" />
+<button class="uir-btn" type="button">Status<span class="uir-caret" aria-hidden="true">▾</span></button><button class="uir-btn" type="button">Placed<span class="uir-caret" aria-hidden="true">▾</span></button>
+<span class="uir-count">8 of 8</span>
+</div>
+<div class="uir-tablecard">
+<div class="uir-scroll">
+<table class="uir-table">
+<thead><tr><th class="uir-th uir-c-text" scope="col">Order</th><th class="uir-th uir-c-text" scope="col">Customer</th><th class="uir-th uir-c-number" scope="col">Items</th><th class="uir-th uir-c-number" scope="col">Total</th><th class="uir-th uir-c-badge" scope="col">Status</th><th class="uir-th uir-c-date" scope="col">Placed</th></tr></thead>
+<tbody>
+<tr class="uir-row"><td class="uir-td uir-c-text">ORD-1040</td><td class="uir-td uir-c-text">Miso Ramen ×2</td><td class="uir-td uir-c-number">73</td><td class="uir-td uir-c-number">$841.60</td><td class="uir-td uir-c-badge"><span class="uir-badge uir-tone-success"><span class="uir-dot" aria-hidden="true"></span>Delivered</span></td><td class="uir-td uir-c-date">Jun 28</td></tr>
+<tr class="uir-row"><td class="uir-td uir-c-text">ORD-1047</td><td class="uir-td uir-c-text">Ember Flatbread</td><td class="uir-td uir-c-number">67</td><td class="uir-td uir-c-number">$922.20</td><td class="uir-td uir-c-badge"><span class="uir-badge uir-tone-danger"><span class="uir-dot" aria-hidden="true"></span>Refunded</span></td><td class="uir-td uir-c-date">Jul 2</td></tr>
+<tr class="uir-row"><td class="uir-td uir-c-text">ORD-1054</td><td class="uir-td uir-c-text">Citrus Salad</td><td class="uir-td uir-c-number">30</td><td class="uir-td uir-c-number">$218.00</td><td class="uir-td uir-c-badge"><span class="uir-badge uir-tone-warn"><span class="uir-dot" aria-hidden="true"></span>Preparing</span></td><td class="uir-td uir-c-date">Jul 1</td></tr>
+<tr class="uir-row"><td class="uir-td uir-c-text">ORD-1061</td><td class="uir-td uir-c-text">House Espresso</td><td class="uir-td uir-c-number">29</td><td class="uir-td uir-c-number">$329.60</td><td class="uir-td uir-c-badge"><span class="uir-badge uir-tone-warn"><span class="uir-dot" aria-hidden="true"></span>Preparing</span></td><td class="uir-td uir-c-date">Jun 28</td></tr>
+<tr class="uir-row"><td class="uir-td uir-c-text">ORD-1068</td><td class="uir-td uir-c-text">Harvest Bowl</td><td class="uir-td uir-c-number">24</td><td class="uir-td uir-c-number">$401.80</td><td class="uir-td uir-c-badge"><span class="uir-badge uir-tone-danger"><span class="uir-dot" aria-hidden="true"></span>Refunded</span></td><td class="uir-td uir-c-date">Jul 4</td></tr>
+<tr class="uir-row"><td class="uir-td uir-c-text">ORD-1075</td><td class="uir-td uir-c-text">Sourdough Kit</td><td class="uir-td uir-c-number">34</td><td class="uir-td uir-c-number">$680.70</td><td class="uir-td uir-c-badge"><span class="uir-badge uir-tone-warn"><span class="uir-dot" aria-hidden="true"></span>Preparing</span></td><td class="uir-td uir-c-date">Jul 4</td></tr>
+<tr class="uir-row"><td class="uir-td uir-c-text">ORD-1082</td><td class="uir-td uir-c-text">Braised Greens</td><td class="uir-td uir-c-number">64</td><td class="uir-td uir-c-number">$425.80</td><td class="uir-td uir-c-badge"><span class="uir-badge uir-tone-success"><span class="uir-dot" aria-hidden="true"></span>Delivered</span></td><td class="uir-td uir-c-date">Jun 28</td></tr>
+<tr class="uir-row"><td class="uir-td uir-c-text">ORD-1089</td><td class="uir-td uir-c-text">Night Market Box</td><td class="uir-td uir-c-number">62</td><td class="uir-td uir-c-number">$882.40</td><td class="uir-td uir-c-badge"><span class="uir-badge uir-tone-danger"><span class="uir-dot" aria-hidden="true"></span>Refunded</span></td><td class="uir-td uir-c-date">Jul 8</td></tr>
+</tbody>
+</table>
+</div>
+<div class="uir-foot">
+<span class="uir-foot-count">Showing 1–8</span>
+<div class="uir-foot-nav">
+<button class="uir-btn uir-btn-sm" type="button" disabled>Prev</button>
+<button class="uir-btn uir-btn-sm" type="button">Next</button>
+</div>
+</div>
+</div>
+</section></div></main>
+</div>
+</div>
+
+<style id="asa-reveal-failsafe">[data-asa-seen]{opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}</style>
+<script id="asa-reveal-failsafe-js">(function(){try{var SEL="[class*=\"reveal\" i],[class*=\"fade-in\" i],[class*=\"fade-up\" i],[class*=\"fadein\" i],[class*=\"animate-in\" i],[class*=\"slide-in\" i],[class*=\"scroll-in\" i],[class*=\"appear\" i],[data-reveal],[data-animate],[data-aos],[data-scroll]",ENT="[class*=\"warp\" i],[class*=\"entrance\" i]";var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;function q(s){try{return[].slice.call(document.querySelectorAll(s))}catch(e){return[]}}function see(el){try{el.setAttribute('data-asa-seen','')}catch(e){}}function seeAll(){q(SEL).forEach(see);q(ENT).forEach(see)}addEventListener('error',seeAll,true);addEventListener('unhandledrejection',seeAll);function start(){try{var els=q(SEL),ent=q(ENT);if(!els.length&&!ent.length)return;if(reduce||!('IntersectionObserver'in window)){seeAll();return}if(els.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){see(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -4% 0px',threshold:0.01});els.forEach(function(el){io.observe(el)})}setTimeout(seeAll,4500)}catch(e){seeAll()}}if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();}catch(e){try{document.documentElement.setAttribute('data-asa-failsafe-error','')}catch(_){}}})();</script>
+</body>
+</html>

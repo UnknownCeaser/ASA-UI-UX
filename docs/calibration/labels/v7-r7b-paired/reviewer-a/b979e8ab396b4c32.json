@@ -1,0 +1,26 @@
+{
+  "blindId": "b979e8ab396b4c32",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy", "copy-quality"],
+  "confidence": 4,
+  "rationale": "The night-journal identity here is unmistakable and carried all the way through: pale mint on near-black, monospace registers used as record-keeping devices, a full-bleed diagonal ribbed satin masthead with hairline rules pinned across its top edge, an observation-log table doing the work of a contents page, and genuine documentary photography of overnight road crews with real captions and credits - the imagery actually delivers the photo sequence the brief specifies. The long-form profile is properly structured with numbered sections and two full-measure pull quotes. The failure is at the top of the page: the decorative register runs before the masthead, so the reader hits two full-bleed hero blocks in a row, each with its own large headline, and their supporting deks are near-verbatim duplicates of one another. The interviews index also wastes the right half of the page. Observed defects: scene_register then masthead_main at wide - two consecutive full-bleed heroes each carrying a display headline ('The city keeps its night crews on the record' followed by 'Notes from the crews the city sleeps through'), so the page has two competing titles | scene_register and masthead_main at wide - the deks repeat the same sentence with a small rewording ('...from the people who start when the rest of the city clocks out' vs '...on the people who run this city after dark') inside the first two screens | stories_main at wide - every interview row's content ends around x=710 of 1424 while the rules run the full measure, leaving the right half of each row empty | masthead_main at wide - the ribbed satin ground carries olive/lime streaks that sit awkwardly against the mint accent used everywhere else | article_main at wide - the profile is a 672px panel centred on a 1440px page with about 384px of empty black on each side, and its body type is small for that context | nav_main at narrow - the 'Read the issue' button is orphaned on its own row, right-aligned, leaving dead space at the left",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:scene_register",
+    "section:masthead_main",
+    "section:ledger_register",
+    "section:stories_main",
+    "section:photo_sequence_main",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

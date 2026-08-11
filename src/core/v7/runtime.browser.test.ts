@@ -8,8 +8,11 @@ import { createFallbackIntentPlan } from "./intent.js";
 import { getArchetypeRegister } from "./profiles.js";
 import { resolveStyleCommitment } from "./registers.js";
 import {
+  applyV7ChoreographyProgress,
+  disposeV7Choreography,
   disposeV7DotLottieAnimations,
   hydrateV7PageFromDocument,
+  installV7Choreography,
   renderHydratableV7Page,
   type V7DotLottieConfig,
   type V7DotLottieInstance,
@@ -24,6 +27,7 @@ import { inspectV7GlyphBounds } from "./glyph-bounds.js";
 import { inspectV7LayoutAlignment } from "./layout-alignment.js";
 import { inspectV7ScrollAffordance } from "./scroll-affordance.js";
 import { inspectV7TextMeasure } from "./text-measure.js";
+import { inspectV7BackdropContrast } from "./backdrop-contrast.js";
 
 function compiledFixture(archetypeId = "brutalist-maximalist") {
   const document = marketingFixture(archetypeId);
@@ -58,11 +62,18 @@ function registerFixtureDocument(
   const register = getArchetypeRegister(archetypeId, registerId);
   expect(register).toBeDefined();
   if (!register) throw new Error(`missing ${registerId} register`);
-  return createPageSeedDocument(
+  const document = createPageSeedDocument(
     plan,
     { archetypeId, designSystemId: `ds_browser_${registerId}`, version: 1 },
     resolveStyleCommitment(register),
   );
+  // The seed omits the hero metric on numberless briefs; register-evidence tests here inspect the
+  // metric's styling, so the fixture provides one (an authored metric is the normal shipped state).
+  const hero = document.nodes.find((node) => node.component === "Hero");
+  if (hero && !(hero.props as { metric?: unknown }).metric) {
+    (hero.props as { metric?: { value: string; label: string } }).metric = { value: "40", label: "Clusters" };
+  }
+  return document;
 }
 
 function calibrationSwissDesignSystem() {
@@ -129,6 +140,31 @@ afterEach(() => {
   document.body.replaceChildren();
   document.head.querySelectorAll("style[data-asa-v7-test]").forEach((element) => element.remove());
   vi.restoreAllMocks();
+});
+
+test("governed node composition resolves across narrow, medium, and wide viewports", async () => {
+  const documentFixture = marketingFixture("swiss-modernist");
+  documentFixture.nodes.find((node) => node.id === "hero_main")!.composition = {
+    mode: "grid", tracks: [7, 5], gap: "lg", clip: "diagonal-end",
+    responsive: { narrow: { mode: "grid", tracks: [1], gap: "none", clip: "none" }, medium: { mode: "grid", tracks: [3, 2] } },
+  };
+  const compiled = compilePageDocument(documentFixture);
+  expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true);
+  const rendered = renderHydratableV7Page(compiled.page!, designSystem("swiss-modernist"));
+  installRenderedBody(rendered.body, rendered.css);
+  for (const evidence of [
+    { width: 390, height: 844, zeroGap: true, clip: "none" },
+    { width: 768, height: 900, zeroGap: false, clip: "polygon" },
+    { width: 1440, height: 1000, zeroGap: false, clip: "polygon" },
+  ]) {
+    await page.viewport(evidence.width, evidence.height);
+    const hero = document.getElementById("hero_main")!;
+    const style = getComputedStyle(hero);
+    expect(style.display).toBe("grid");
+    expect(style.columnGap === "0px").toBe(evidence.zeroGap);
+    expect(style.clipPath === "none" ? "none" : style.clipPath.slice(0, 7)).toBe(evidence.clip);
+    expect(hero.getBoundingClientRect().right).toBeLessThanOrEqual(evidence.width + 1);
+  }
 });
 
 test("glyph-bounds inspector deterministically catches text-on-text overlap", async () => {
@@ -700,10 +736,12 @@ test.each([
   const navbar = documentFixture.nodes.find((node) => node.component === "Navbar");
   expect(navbar).toBeDefined();
   if (!navbar) return;
+  // Long labels are the point (the wrap test); the hrefs must still resolve now that the
+  // compiler refuses dead anchors — labels and targets are independent axes.
   navbar.props.links = [
     { label: "System architecture", href: "#system" },
-    { label: "Verification evidence", href: "#evidence" },
-    { label: "Operational continuity", href: "#continuity" },
+    { label: "Verification evidence", href: "#hero_main" },
+    { label: "Operational continuity", href: "#start" },
   ];
   const compiled = compilePageDocument(documentFixture);
   expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true);
@@ -1051,6 +1089,205 @@ test("Zurich constructive preserves the complete bound media field at narrow wid
   expect(getComputedStyle(image).objectFit).toBe("contain");
   expect(image.getBoundingClientRect().left).toBeGreaterThanOrEqual(root.getBoundingClientRect().left);
   expect(image.getBoundingClientRect().right).toBeLessThanOrEqual(root.getBoundingClientRect().right);
+});
+
+/** The inline box the text actually occupies, which is what a reader sees aligned or not. */
+function textRect(element: HTMLElement): DOMRect {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  return range.getBoundingClientRect();
+}
+
+/** Centered means the leftover space is shared evenly on both sides, with real leftover to share. */
+function isCentered(element: HTMLElement, tolerance = 8): boolean {
+  const box = element.getBoundingClientRect();
+  const text = textRect(element);
+  const before = text.left - box.left;
+  const after = box.right - text.right;
+  return before > tolerance && Math.abs(before - after) <= tolerance;
+}
+
+/**
+ * A caption is the table's own label and reads on the section's axis. The UA stylesheet centers it
+ * (Chrome resolves text-align:-webkit-center), which put a centered caption directly above a
+ * left-aligned heading on every ledger in the batch — two r6 reviewers named it independently, one
+ * of them as "the same centered-caption fault" recurring across pages. The gate is the relationship,
+ * not a fixed alignment: a centered section keeps a centered caption, and nothing has to opt out.
+ */
+test("a ledger caption reads on its section's axis, never on its own", async () => {
+  await page.viewport(1440, 900);
+  // Registers seed different spines, so the loop takes the three that carry a ledger; the count
+  // assertion below keeps a seed change from quietly emptying the gate.
+  let checked = 0;
+  for (const [archetypeId, registerId] of [
+    ["swiss-modernist", "corporate-international"],
+    ["dimensional-chrome", "chrome-foundry"],
+    ["dimensional-chrome", "fog-observatory"],
+  ] as const) {
+    const documentFixture = registerFixtureDocument(archetypeId, registerId, "marketing");
+    const ledger = documentFixture.nodes.find((node) => node.component === "DataLedger");
+    expect(ledger, `${registerId} seeds no ledger`).toBeDefined();
+    if (!ledger) continue;
+    checked += 1;
+    (ledger.props as { caption?: string }).caption = "Table 01";
+    const compiled = compilePageDocument(documentFixture, { distinctivenessGate: "report" });
+    expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true);
+    if (!compiled.ok || !compiled.page) continue;
+    const rendered = renderHydratableV7Page(compiled.page, designSystem(archetypeId), []);
+    const root = installRenderedBody(rendered.body, rendered.css);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const section = root.querySelector<HTMLElement>(".asa-v7-dataledger")!;
+    const heading = section.querySelector<HTMLElement>("h2")!;
+    const caption = section.querySelector<HTMLElement>("caption")!;
+    expect(isCentered(caption), `${registerId}: the caption must be centered exactly when its heading is`)
+      .toBe(isCentered(heading));
+  }
+  expect(checked).toBe(3);
+});
+
+/**
+ * A button is an atom sized by its label. As a flex item it defaulted to shrinking to min-content —
+ * its longest word — so a two-word CTA label broke across two lines beside a headline that had room
+ * to give instead (r6 "a two-line-wrapping CTA button", and four times across the arc). The cap at
+ * 100% is the other half: a label long enough to fill the row wraps rather than escaping sideways.
+ */
+test("a short button label does not wrap, and a long one still cannot escape its container", async () => {
+  // Medium is where this bites: below 760 the CTA stacks into a column and the competition is over,
+  // and at wide there is room for everyone. The r6 page that wrapped its button was this cell.
+  await page.viewport(768, 900);
+  const documentFixture = registerFixtureDocument("dimensional-chrome", "chrome-foundry", "marketing");
+  const cta = documentFixture.nodes.find((node) => node.component === "CTA")!;
+  const ctaProps = cta.props as { headline: string; body?: string; primaryAction: { label: string; href: string } };
+  ctaProps.headline = "Reserve your bench slot today.";
+  ctaProps.body = "Tell us the model and the symptoms. We'll quote a tier and a turnaround before your amplifier leaves your hands.";
+  ctaProps.primaryAction = { label: "Reserve directly", href: "#start" };
+  const compiled = compilePageDocument(documentFixture, { distinctivenessGate: "report" });
+  expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true);
+  if (!compiled.ok || !compiled.page) return;
+  const rendered = renderHydratableV7Page(compiled.page, designSystem("dimensional-chrome"), []);
+  const root = installRenderedBody(rendered.body, rendered.css);
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  const button = root.querySelector<HTMLElement>(".asa-v7-cta .asa-v7-button")!;
+  const lines = document.createRange();
+  lines.selectNodeContents(button);
+  expect(lines.getClientRects().length, "a two-word label must stay on one line beside copy that can yield")
+    .toBe(1);
+  expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(root.getBoundingClientRect().right + 1);
+
+  // A label that genuinely cannot fit wraps inside the button rather than escaping sideways.
+  document.body.replaceChildren();
+  ctaProps.primaryAction = {
+    label: "Reserve a guided bench appointment with a named restoration technician this quarter",
+    href: "#start",
+  };
+  const long = compilePageDocument(documentFixture, { distinctivenessGate: "report" });
+  expect(long.ok, JSON.stringify(long.diagnostics)).toBe(true);
+  if (!long.ok || !long.page) return;
+  const longRendered = renderHydratableV7Page(long.page, designSystem("dimensional-chrome"), []);
+  const longRoot = installRenderedBody(longRendered.body, longRendered.css);
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  const longButton = longRoot.querySelector<HTMLElement>(".asa-v7-cta .asa-v7-button")!;
+  expect(longButton.getBoundingClientRect().right).toBeLessThanOrEqual(longRoot.getBoundingClientRect().right + 1);
+});
+
+/**
+ * The frame's height floor exists to give an unbound placeholder presence. Against a real asset
+ * shorter than the floor it opened a band of frame background under the picture — r6 called it a
+ * letterboxed hero plate. A frame carrying its asset's own proportion cannot open one.
+ */
+test("a bound plate fills its frame exactly, with no band of frame left showing", async () => {
+  // Tall enough that the frame's 70vh ceiling is not the binding constraint, so the plate's own
+  // proportion is what the frame resolves to; the clamped case is checked at the end.
+  await page.viewport(1440, 1200);
+  const documentFixture = registerFixtureDocument("dimensional-chrome", "chrome-foundry", "marketing");
+  const hero = documentFixture.nodes.find((node) => node.component === "Hero")!;
+  hero.bindings = { assets: { media: { assetId: "asset_plate", alt: "Poured metal cooling on the floor" } } };
+  const compiled = compilePageDocument(documentFixture, { distinctivenessGate: "report" });
+  expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true);
+  if (!compiled.ok || !compiled.page) return;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#c25a1e"/></svg>`;
+  const plate: RenderableV7Asset = {
+    id: "asset_plate",
+    kind: "image",
+    src: `data:image/svg+xml;base64,${btoa(svg)}`,
+    mimeType: "image/svg+xml",
+    width: 1600,
+    height: 900,
+    semantics: { visualMode: "geometric", role: "hero" },
+  };
+  const rendered = renderHydratableV7Page(compiled.page, designSystem("dimensional-chrome"), [plate]);
+  const root = installRenderedBody(rendered.body, rendered.css);
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  const frame = root.querySelector<HTMLElement>(".asa-v7-hero-media")!;
+  const image = frame.querySelector<HTMLElement>(".asa-v7-bound-media")!;
+  expect(getComputedStyle(image).objectFit, "a continuous field covers even where the register says contain").toBe("cover");
+  const frameRect = frame.getBoundingClientRect();
+  const imageRect = image.getBoundingClientRect();
+  expect(Math.abs(frameRect.height - imageRect.height)).toBeLessThanOrEqual(1);
+  expect(Math.abs(frameRect.width - imageRect.width)).toBeLessThanOrEqual(1);
+  // ...and the frame is the plate's own shape, so covering it crops nothing either.
+  expect(Math.abs(frameRect.width / frameRect.height - 1600 / 900)).toBeLessThanOrEqual(0.02);
+
+  // Short viewport: the frame's height ceiling binds — and the ceiling must take the width with it.
+  await page.viewport(1440, 700);
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  const shortFrame = frame.getBoundingClientRect();
+  expect(shortFrame.height).toBeLessThanOrEqual(window.innerHeight * 0.7 + 1);
+  expect(Math.abs(shortFrame.height - image.getBoundingClientRect().height)).toBeLessThanOrEqual(1);
+  // The hole this assertion closes: capping height alone silently discarded the declared ratio, and
+  // r7c measured six frames rendering at ~1.97 while their own attribute said 1.778.
+  expect(
+    Math.abs(shortFrame.width / shortFrame.height - 1600 / 900),
+    "a capped frame is still the plate's own shape",
+  ).toBeLessThanOrEqual(0.02);
+});
+
+/**
+ * The letterbox both r7b reviewers reported, pinned. Their measurements — 69px, 70px and 160px of
+ * black gutter inside a hairline frame — all landed on bindings whose author chose `fit:contain`,
+ * and the engine honours an explicit author fit by design. The bars were never the author's choice
+ * though: the frame's height cap broke the ratio it had just declared, and `contain` paid for the
+ * difference. Once the frame is genuinely the picture's shape, contain and cover are the same thing.
+ */
+test("an author-set contain fit cannot letterbox a frame that carries the asset's proportion", async () => {
+  await page.viewport(1440, 1000);
+  const documentFixture = registerFixtureDocument("dimensional-chrome", "chrome-foundry", "marketing");
+  const hero = documentFixture.nodes.find((node) => node.component === "Hero")!;
+  hero.bindings = {
+    assets: {
+      media: {
+        assetId: "asset_plate",
+        alt: "Poured metal cooling on the floor",
+        presentation: { fit: "contain" },
+      },
+    },
+  } as never;
+  const compiled = compilePageDocument(documentFixture, { distinctivenessGate: "report" });
+  expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true);
+  if (!compiled.ok || !compiled.page) return;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="#c25a1e"/></svg>`;
+  const plate: RenderableV7Asset = {
+    id: "asset_plate",
+    kind: "image",
+    src: `data:image/svg+xml;base64,${btoa(svg)}`,
+    mimeType: "image/svg+xml",
+    width: 1280,
+    height: 720,
+    semantics: { visualMode: "geometric", role: "hero" },
+  };
+  const rendered = renderHydratableV7Page(compiled.page, designSystem("dimensional-chrome"), [plate]);
+  const root = installRenderedBody(rendered.body, rendered.css);
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  const frame = root.querySelector<HTMLElement>(".asa-v7-hero-media")!;
+  const image = frame.querySelector<HTMLElement>(".asa-v7-bound-media")!;
+  expect(getComputedStyle(image).objectFit, "the author's explicit fit still outranks the asset's").toBe("contain");
+  const box = image.getBoundingClientRect();
+  const ratio = 1280 / 720;
+  // With the frame at the picture's ratio, contain paints the full box: no gutter on either axis.
+  const gutterX = (box.width - Math.min(box.width, box.height * ratio)) / 2;
+  const gutterY = (box.height - Math.min(box.height, box.width / ratio)) / 2;
+  expect(gutterX, "no pillarbox").toBeLessThanOrEqual(1);
+  expect(gutterY, "no letterbox").toBeLessThanOrEqual(1);
 });
 
 test("corporate international reserves a full narrow label rail", async () => {
@@ -1779,7 +2016,9 @@ test.each([
   await new Promise((resolve) => requestAnimationFrame(resolve));
 
   const metadata = root.querySelector<HTMLElement>(".asa-v7-story-meta")!;
-  const category = metadata.querySelectorAll<HTMLElement>("span")[1]!;
+  // By content, not by position: the index span that used to sit at [0] is now a register capability,
+  // so a positional selector silently pointed at the wrong element — or at nothing.
+  const category = [...metadata.querySelectorAll<HTMLElement>("span")].find((span) => span.textContent === "PROTOCOL")!;
   const date = metadata.querySelector<HTMLElement>("time")!;
   const categoryRect = category.getBoundingClientRect();
   const dateRect = date.getBoundingClientRect();
@@ -1961,8 +2200,10 @@ test.each(["marketing", "editorial"] as const)("scrollytelling $pageKind owns a 
   const pageRoot = root.querySelector<HTMLElement>(".asa-v7-page")!;
   const ornament = pageRoot.querySelector<HTMLElement>(":scope > .asa-v7-register-ornament")!;
   expect(getComputedStyle(ornament).display).toBe("block");
+  // The StatBand chapter only ships for briefs with real numbers; this fixture's brief has none,
+  // so the marketing spine is measured across the chapters every brief gets.
   const selectors = pageKind === "marketing"
-    ? [".asa-v7-datafigure", ".asa-v7-hero", ".asa-v7-statband", ".asa-v7-featuregrid"]
+    ? [".asa-v7-datafigure", ".asa-v7-hero", ".asa-v7-cta", ".asa-v7-featuregrid"]
     : [".asa-v7-datafigure", ".asa-v7-editorialmasthead", ".asa-v7-storyindex", ".asa-v7-articlebody"];
   const leftEdges = selectors.map((selector) => Math.round(pageRoot.querySelector<HTMLElement>(`:scope > ${selector}`)!.getBoundingClientRect().left));
   expect(new Set(leftEdges).size).toBeGreaterThanOrEqual(3);
@@ -2095,6 +2336,155 @@ const EXPANSION_BROWSER_CASES = EXPANSION_REGISTERS.flatMap((identity) =>
   )
 );
 
+/**
+ * The grid-page contract. `.asa-v7-component` carries `margin-inline:auto`, which is what centers a
+ * section on a FLOW page. On a page a register has turned into a grid, auto margins absorb the grid
+ * area's free space and defeat stretch — every section shrink-wraps to its own content and floats
+ * centered at whatever width that happens to be. That is r6's "panels of four different arbitrary
+ * widths floating with dead space between them" and "a mis-scaled centered nav island", named by both
+ * reviewers on both parallax cells.
+ *
+ * net-art, terminal, corporate-international, zurich-constructive and scrollytelling-essay each hit
+ * this and patched themselves out of it one at a time; parallax-atrium never got the memo. The nav is
+ * the unambiguous canary — its content is always far narrower than the page, so a shrink-wrapped nav
+ * is never a composition decision. Deliberate inset/offset identities stay legal: the bar is relative
+ * to the page's own widest section, not to the viewport.
+ */
+test.each(EXPANSION_REGISTERS)("$registerId lays its sections out on the grid it declares", async ({ archetypeId, registerId }) => {
+  await page.viewport(1440, 1000);
+  const compiled = compiledRegisterFixture(archetypeId, registerId, "marketing");
+  const rendered = renderHydratableV7Page(compiled, designSystem(archetypeId));
+  const hydrationRoot = installRenderedBody(rendered.body, rendered.css);
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  const pageRoot = hydrationRoot.querySelector<HTMLElement>(".asa-v7-page")!;
+  if (getComputedStyle(pageRoot).display !== "grid") return;
+
+  // Narrow is only a defect when the auto margins are what made it narrow. A register may declare a
+  // narrow section as identity — scrollytelling-essay indents its own nav to 76%/52rem — and that is
+  // a composition decision which survives this test, because releasing the margins cannot change a
+  // declared width. A shrink-wrapped section jumps out to its grid area the moment they let go.
+  for (const section of pageRoot.querySelectorAll<HTMLElement>(":scope > .asa-v7-component")) {
+    const held = section.getBoundingClientRect().width;
+    const previous = section.style.getPropertyValue("margin-inline");
+    section.style.setProperty("margin-inline", "0", "important");
+    const released = section.getBoundingClientRect().width;
+    if (previous) section.style.setProperty("margin-inline", previous);
+    else section.style.removeProperty("margin-inline");
+    expect(
+      released - held,
+      `${registerId}/${section.dataset.asaNode}: auto margins shrink-wrapped it to ${Math.round(held)}px inside a ${Math.round(released)}px grid area — a grid page must not leave auto margins on its sections`,
+    ).toBeLessThanOrEqual(2);
+  }
+});
+
+/**
+ * Scene art with discrete edges must not be cropped by its own panel. The seeded whole-figure
+ * transform scales the fallback by 1.08–1.34 — never below 1 — so it always overflows. Under a
+ * continuous gradient that is invisible and intended; parallax-atrium draws its atrium as concentric
+ * inset rings, and the same overflow cut the outermost ring off at the panel edge, asymmetrically
+ * because the figure is shifted too. Three of r6's four parallax reviews named it.
+ */
+test("an atrium's rings stay inside the panel that frames them", async () => {
+  await page.viewport(1440, 1000);
+  const compiled = compiledRegisterFixture("dimensional-chrome", "parallax-atrium", "marketing");
+  const rendered = renderHydratableV7Page(compiled, designSystem("dimensional-chrome"));
+  const root = installRenderedBody(rendered.body, rendered.css);
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  const panel = root.querySelector<HTMLElement>(".asa-v7-scene-visual");
+  expect(panel, "parallax-atrium must seed a scene for this gate to bite").not.toBeNull();
+  if (!panel) return;
+  const fallback = panel.querySelector<HTMLElement>(".asa-v7-scene-fallback")!;
+  const panelRect = panel.getBoundingClientRect();
+  const artRect = fallback.getBoundingClientRect();
+  for (const [edge, slack] of [
+    ["left", artRect.left - panelRect.left],
+    ["top", artRect.top - panelRect.top],
+    ["right", panelRect.right - artRect.right],
+    ["bottom", panelRect.bottom - artRect.bottom],
+  ] as const) {
+    expect(slack, `the atrium art overruns the ${edge} edge of its panel by ${Math.round(-slack)}px`).toBeGreaterThanOrEqual(-1);
+  }
+});
+
+/**
+ * Ink and ground move together. Registers set solid section pairings — chrome-foundry's CTA is
+ * `background:#ff8c3a; color:#140b04`, near-black chosen FOR the orange. Binding a background image
+ * replaces the ground while the ink stays, and r7 put a near-black headline over a dark plate: the
+ * capture gate measured 1:1 over 98% of its footprint. The author was blameless — the asset said a
+ * medium scrim sufficed, and binding a background is a supported move.
+ */
+test("a section that gains background media gives up the ink paired with its old ground", async () => {
+  await page.viewport(390, 844);
+  const documentFixture = registerFixtureDocument("dimensional-chrome", "chrome-foundry", "marketing");
+  const cta = documentFixture.nodes.find((node) => node.component === "CTA")!;
+  const compiledPlain = compilePageDocument(documentFixture, { distinctivenessGate: "report" });
+  expect(compiledPlain.ok, JSON.stringify(compiledPlain.diagnostics)).toBe(true);
+  if (!compiledPlain.ok || !compiledPlain.page) return;
+  const plainRoot = installRenderedBody(...(() => {
+    const r = renderHydratableV7Page(compiledPlain.page!, designSystem("dimensional-chrome"), []);
+    return [r.body, r.css] as const;
+  })());
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  const pairedInk = getComputedStyle(plainRoot.querySelector<HTMLElement>(".asa-v7-cta")!).color;
+
+  // Now the same CTA, with a plate behind it.
+  document.body.replaceChildren();
+  cta.bindings = { assets: { background: { assetId: "asset_plate", alt: "Molten poured metal", presentation: { scrim: "medium" } } } };
+  const compiled = compilePageDocument(documentFixture, { distinctivenessGate: "report" });
+  expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true);
+  if (!compiled.ok || !compiled.page) return;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#141014"/></svg>`;
+  const plate: RenderableV7Asset = {
+    id: "asset_plate", kind: "image", src: `data:image/svg+xml;base64,${btoa(svg)}`,
+    mimeType: "image/svg+xml", width: 1600, height: 900,
+    semantics: { visualMode: "geometric", role: "atmosphere" },
+  };
+  const rendered = renderHydratableV7Page(compiled.page, designSystem("dimensional-chrome"), [plate]);
+  const root = installRenderedBody(rendered.body, rendered.css);
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  const bound = root.querySelector<HTMLElement>(".asa-v7-cta")!;
+  expect(bound.querySelector(":scope > .asa-v7-background-media"), "the fixture must actually bind a background").not.toBeNull();
+  expect(getComputedStyle(bound).color, "the on-accent ink must not survive its accent ground").not.toBe(pairedInk);
+  expect(getComputedStyle(bound).color).toBe(getComputedStyle(root.querySelector<HTMLElement>(".asa-v7-page")!).color);
+  // The production check agrees: nothing on this page reads under the contrast floor.
+  const report = await inspectV7BackdropContrast();
+  expect(report.findings.filter((finding) => finding.owner === "h2")).toEqual([]);
+});
+
+/**
+ * A glow is measured against the type it surrounds, not against the root. The emphasis mark's
+ * dimensional-chrome interpretation used a flat 1.6rem blur, so an 86px hero headline and a 48px CTA
+ * heading both got 25.6px — a halo on one and a smear wider than half the letter height on the other.
+ * Two r6 reviewers called it bloom smudging the display type.
+ */
+test("the emphasis glow is measured in the type it surrounds", async () => {
+  await page.viewport(1440, 1000);
+  const documentFixture = registerFixtureDocument("dimensional-chrome", "parallax-atrium", "marketing");
+  for (const node of documentFixture.nodes) {
+    if (node.component === "Hero" || node.component === "CTA") node.marks = { ...node.marks, emphasis: "strong" };
+  }
+  const compiled = compilePageDocument(documentFixture, { distinctivenessGate: "report" });
+  expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true);
+  if (!compiled.ok || !compiled.page) return;
+  const rendered = renderHydratableV7Page(compiled.page, designSystem("dimensional-chrome"));
+  const root = installRenderedBody(rendered.body, rendered.css);
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+
+  const blurOf = (element: HTMLElement) => {
+    const shadow = getComputedStyle(element).textShadow;
+    const lengths = [...shadow.matchAll(/(-?[\d.]+)px/g)].map((match) => Number.parseFloat(match[1]!));
+    return { blur: lengths[2] ?? 0, size: Number.parseFloat(getComputedStyle(element).fontSize) };
+  };
+  const heads = [root.querySelector<HTMLElement>(".asa-v7-hero h1")!, root.querySelector<HTMLElement>(".asa-v7-cta h2")!];
+  for (const head of heads) {
+    const { blur, size } = blurOf(head);
+    expect(blur, "the emphasis mark must still glow").toBeGreaterThan(0);
+    expect(blur / size, `a ${Math.round(blur)}px blur on ${Math.round(size)}px type is a smear, not a glow`).toBeLessThanOrEqual(0.25);
+  }
+  // Proportional means the bigger headline carries the bigger glow — a flat radius does not.
+  expect(blurOf(heads[0]!).blur).toBeGreaterThan(blurOf(heads[1]!).blur);
+});
+
 test.each(EXPANSION_BROWSER_CASES)("$registerId $pageKind preserves its family grammar at $name", async ({ archetypeId, registerId, pageKind, name, width, height }) => {
   await page.viewport(width, height);
   const compiled = compiledRegisterFixture(archetypeId, registerId, pageKind);
@@ -2193,8 +2583,10 @@ test.each(EXPANSION_BROWSER_CASES)("$registerId $pageKind preserves its family g
     expect(canvas.getAttribute("role")).toBe("presentation");
     expect(scene.querySelectorAll(".asa-v7-scene-chapters li").length).toBe(3);
     // The seed is provenance, not copy: reachable on the figure, absent from every visible string.
-    const regenerate = scene.querySelector<HTMLButtonElement>("[data-asa-scene-regenerate]")!;
-    expect(regenerate.textContent).not.toContain("ASA-");
+    // And the scene is a fixed exhibit — no regenerate affordance may reach the page surface,
+    // because a control that redraws the field is the system describing itself.
+    expect(scene.querySelector("[data-asa-scene-regenerate]")).toBeNull();
+    expect(scene.querySelector("button")).toBeNull();
     expect(scene.dataset.asaSceneSeed).toMatch(/^ASA-/);
     expect(scene.dataset.asaSceneRenderedSeed).toMatch(/^ASA-/);
     expect(scene.textContent ?? "").not.toContain("ASA-");
@@ -3454,14 +3846,18 @@ test.each([
 ] as const)("a long monumental stat value stays inside its own cell at $viewport", async ({ width, height }) => {
   await page.viewport(width, height);
   const documentFixture = registerFixtureDocument("brutalist-maximalist", "swiss-gone-feral", "marketing");
-  const band = documentFixture.nodes.find((node) => node.component === "StatBand");
-  expect(band?.variant).toBe("monumental");
-  if (!band) return;
-  const items = band.props.items as Array<{ value: string; label: string }>;
-  // The round-7 value, plus one longer than any register has ever produced. A stat value is a single
-  // unbreakable token, so a cell that cannot size it down has no way to avoid overflowing.
-  items[0] = { value: "40,000", label: items[0]!.label };
-  if (items[1]) items[1] = { value: "1,240,000", label: items[1]!.label };
+  // The seed only ships a StatBand when the brief carries real numbers (its catalog contract), and
+  // this fixture's brief has none — so the band under test is injected at the register's monumental
+  // stance. The round-7 value, plus one longer than any register has ever produced: a stat value is
+  // a single unbreakable token, so a cell that cannot size it down has no way to avoid overflowing.
+  expect(documentFixture.nodes.find((node) => node.component === "StatBand")).toBeUndefined();
+  documentFixture.nodes.splice(2, 0, {
+    id: "stats_register",
+    component: "StatBand",
+    componentVersion: 1,
+    variant: "monumental",
+    props: { items: [{ value: "40,000", label: "Records" }, { value: "1,240,000", label: "Samples" }] },
+  });
   const compiled = compilePageDocument(documentFixture, { distinctivenessGate: "report" });
   expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true);
   if (!compiled.ok || !compiled.page) return;
@@ -3522,6 +3918,10 @@ test("a short numeric metric keeps its designed scale — the cap only ever shri
   const documentFixture = marketingFixture("dimensional-chrome");
   const hero = documentFixture.nodes.find((node) => node.component === "Hero")!;
   hero.props.metric = { value: "22", label: "Artists" };
+  // The cap contract under test lives in the split grammar's aside card. dimensional-chrome's
+  // register resolves an unset variant to poster, whose metric is deliberately a small folio strip —
+  // that is a variant statement, not the cap shrinking.
+  hero.variant = "split";
   const compiled = compilePageDocument(documentFixture, { distinctivenessGate: "report" });
   expect(compiled.ok).toBe(true);
   if (!compiled.ok || !compiled.page) return;
@@ -3673,6 +4073,77 @@ test("a split media panel stacks inside a gallery cell instead of slivering its 
   expect(report.findings, JSON.stringify(report.findings)).toEqual([]);
 });
 
+/**
+ * backdrop-contrast-v1 — text over a raster background must clear the floor against real pixels.
+ *
+ * Round 10: the atrium hero shipped white copy at 2.2:1 over pale specular chrome behind a
+ * correctly rendered medium scrim, and the foundry CTA shipped dark subcopy at 1.9:1 both
+ * reviewers called marginal. Scrim PRESENCE was enforced; sufficiency was a convention. These
+ * fixtures replicate the renderer's media CSS numerically so the failure and the actuator are
+ * both pinned; the renderer's own value is pinned separately below.
+ */
+const BACKDROP_PROBE_CSS = `
+  section.probe{position:relative;width:800px;height:400px;margin:0}
+  .asa-v7-background-media{position:absolute;inset:0;z-index:0}
+  .asa-v7-background-media img{display:block;width:100%;height:100%;object-fit:cover}
+  .asa-v7-background-media::after{content:"";position:absolute;inset:0;background:#0d0e12;opacity:.36}
+  .asa-v7-background-media[data-asa-scrim=strong]::after{opacity:.74}
+  section.probe>h2{position:relative;z-index:1;margin:40px;font:700 40px/1.2 sans-serif}`;
+
+function brightChromeDataUri(): string {
+  const canvas = document.createElement("canvas");
+  canvas.width = 100; canvas.height = 60;
+  const context = canvas.getContext("2d")!;
+  context.fillStyle = "#eef0f3";
+  context.fillRect(0, 0, 100, 60);
+  return canvas.toDataURL("image/png");
+}
+
+test("light copy over a bright image behind a medium scrim fails the backdrop floor", async () => {
+  await page.viewport(1440, 1000);
+  document.body.innerHTML = `<style>${BACKDROP_PROBE_CSS}</style>
+    <section class="probe">
+      <div class="asa-v7-background-media" data-asa-scrim="medium"><img src="${brightChromeDataUri()}" alt=""></div>
+      <h2 style="color:#ffffff">Two days in the shell of a shipyard</h2>
+    </section>`;
+  const report = await inspectV7BackdropContrast();
+  expect(report.findings.length, JSON.stringify(report.findings)).toBe(1);
+  expect(report.findings[0]!.kind).toBe("backdrop-contrast");
+  expect(report.findings[0]!.owner).toContain("h2");
+  expect(report.findings[0]!.contrast).toBeLessThan(3);
+});
+
+test("the strong scrim is a sufficient actuator: the same copy passes behind it", async () => {
+  // At the previous .62 this fixture still failed near 2.7:1 — light text over a near-white image
+  // was uncorrectable, which is why the opacity moved. If .74 regresses, this fails again.
+  await page.viewport(1440, 1000);
+  document.body.innerHTML = `<style>${BACKDROP_PROBE_CSS}</style>
+    <section class="probe">
+      <div class="asa-v7-background-media" data-asa-scrim="strong"><img src="${brightChromeDataUri()}" alt=""></div>
+      <h2 style="color:#ffffff">Two days in the shell of a shipyard</h2>
+    </section>`;
+  const report = await inspectV7BackdropContrast();
+  expect(report.findings, JSON.stringify(report.findings)).toEqual([]);
+});
+
+test("ink on an opaque plate over the image belongs to the token gate, not the backdrop gate", async () => {
+  await page.viewport(1440, 1000);
+  document.body.innerHTML = `<style>${BACKDROP_PROBE_CSS}</style>
+    <section class="probe">
+      <div class="asa-v7-background-media" data-asa-scrim="medium"><img src="${brightChromeDataUri()}" alt=""></div>
+      <h2 style="color:#ffffff;background:#0b0c10;padding:12px">Two days in the shell of a shipyard</h2>
+    </section>`;
+  const report = await inspectV7BackdropContrast();
+  expect(report.findings, JSON.stringify(report.findings)).toEqual([]);
+});
+
+test("the renderer ships the recalibrated strong scrim", () => {
+  const compiled = compilePageDocument(marketingFixture("dimensional-chrome"), { distinctivenessGate: "report" });
+  expect(compiled.ok).toBe(true);
+  const rendered = renderHydratableV7Page(compiled.page!, designSystem("dimensional-chrome"));
+  expect(rendered.css).toContain("[data-asa-scrim=strong]::after{opacity:.74}");
+});
+
 test("four features balance as a 2x2 at wide instead of stranding an orphan card", async () => {
   await page.viewport(1440, 1000);
   const documentFixture = marketingFixture("dimensional-chrome");
@@ -3708,7 +4179,9 @@ test("a sentence-length credit wraps below the caption instead of starving it", 
     props: {
       heading: "The record",
       caption: "Corrick & Bell takes a small number of appeals a year. The plate is the record of one of them.",
-      credit: "Generated material plate — first pour, page palette",
+      // Same length-shape as the round-10 caption that starved, reworded in-world: the original
+      // ("Generated material plate — page palette") is now itself a harness leak the compiler refuses.
+      credit: "Mercury plate — first pour, held under north light",
     },
   } as PageNode;
   const compiled = compilePageDocument({ ...base, nodes: [...base.nodes, media] }, { distinctivenessGate: "report" });
@@ -3721,4 +4194,147 @@ test("a sentence-length credit wraps below the caption instead of starving it", 
   expect(caption.getBoundingClientRect().width / fontSize).toBeGreaterThanOrEqual(2);
   const report = inspectV7TextMeasure();
   expect(report.findings, JSON.stringify(report.findings)).toEqual([]);
+});
+
+/**
+ * Composed-surface contrast — the marks half of the gate.
+ *
+ * The raster pass hands ink over an opaque plate to "the token gate", which was sound while every box
+ * inherited the identity's own fg/bg pair. A `surface` mark composes a new backdrop the token gate
+ * cannot see, so that ink is nobody's problem unless this pass owns it.
+ */
+test("a composed surface whose ink does not clear the floor is refused", async () => {
+  await page.viewport(1440, 1000);
+  // The failure shape marks make possible: an inverted plate that keeps the page's ink instead of
+  // swapping it, so near-black text lands on a near-black field.
+  document.body.innerHTML = `
+    <section data-asa-surface="inverted" style="background:#12141a;padding:24px">
+      <h2 style="color:#1b1f2a">Every open hour was decided by someone</h2>
+    </section>`;
+  const report = await inspectV7BackdropContrast();
+  expect(report.findings.length, JSON.stringify(report.findings)).toBe(1);
+  expect(report.findings[0]!.kind).toBe("surface-contrast");
+  expect(report.findings[0]!.scrim).toBe("surface:inverted");
+  expect(report.findings[0]!.contrast).toBeLessThan(3);
+});
+
+test("the shipped surface marks compose legibly, and a translucent veil is measured through its shell", async () => {
+  await page.viewport(1440, 1000);
+  const css = renderV7Css(designSystem("dimensional-chrome"));
+  // Every surface value the vocabulary admits, rendered with the real stylesheet on the real shell.
+  document.body.innerHTML = `<style>${css}</style>
+    <div class="asa-v7-page" data-asa-archetype="dimensional-chrome" style="background:var(--asa-color-bg)">
+      ${["raised", "sunken", "inverted", "veiled"].map((surface) => `
+        <section class="asa-v7-component" data-asa-surface="${surface}">
+          <h2>Cast in three pours</h2>
+          <p>A working manifest of what the floor produced this week.</p>
+        </section>`).join("")}
+    </div>`;
+  const report = await inspectV7BackdropContrast();
+  expect(report.findings, JSON.stringify(report.findings)).toEqual([]);
+});
+
+
+/**
+ * Choreography at runtime. The two properties worth a browser to prove: a sampled frame is a pure
+ * function of progress (so capture evidence means something), and teardown actually releases — the
+ * dotLottie installer is the only prior one with a real lifecycle, and this follows it.
+ */
+function choreoFixtureHtml(): string {
+  return `
+    <div id="choreo-root">
+      <section data-asa-node="a" data-asa-choreo='[{"p":"opacity","f":0.2,"t":1,"e":"standard"},{"p":"translateY","f":0.05,"t":0,"e":"standard"}]'
+        style="height:400px">Cast in three pours</section>
+      <section data-asa-node="b" style="height:400px">No choreography here</section>
+    </div>`;
+}
+
+test("sampled choreography progress is pure, and the rest pose is the end of the timeline", async () => {
+  await page.viewport(1440, 1000);
+  document.body.innerHTML = choreoFixtureHtml();
+  const root = document.getElementById("choreo-root")!;
+  const target = root.querySelector<HTMLElement>('[data-asa-node="a"]')!;
+  const untouched = root.querySelector<HTMLElement>('[data-asa-node="b"]')!;
+
+  applyV7ChoreographyProgress(root, 0);
+  const atStart = { transform: target.style.transform, opacity: target.style.opacity };
+  // The browser normalises the serialised number on read-back, so compare the value, not the string.
+  expect(Number(atStart.opacity)).toBeCloseTo(0.2, 4);
+  expect(atStart.transform).toContain("translateY");
+
+  // Rest is progress 1: fully visible, no offset — what SSR serves and what reduced motion holds.
+  applyV7ChoreographyProgress(root, 1);
+  expect(target.style.opacity).toBe("");
+  expect(target.style.transform).toBe("");
+
+  // Purity: returning to a sampled point reproduces it exactly.
+  applyV7ChoreographyProgress(root, 0.5);
+  const half = { transform: target.style.transform, opacity: target.style.opacity };
+  applyV7ChoreographyProgress(root, 1);
+  applyV7ChoreographyProgress(root, 0.5);
+  expect({ transform: target.style.transform, opacity: target.style.opacity }).toEqual(half);
+
+  // A node with no steps is never touched.
+  expect(untouched.style.transform).toBe("");
+  expect(untouched.style.opacity).toBe("");
+});
+
+test("installing choreography scrubs from geometry and disposing releases the element", async () => {
+  await page.viewport(1440, 800);
+  document.body.innerHTML = choreoFixtureHtml();
+  const root = document.getElementById("choreo-root")!;
+  const target = root.querySelector<HTMLElement>('[data-asa-node="a"]')!;
+
+  installV7Choreography(root);
+  expect(target.dataset.asaChoreoInstalled).toBe("true");
+  // Only the two compositor properties are promoted; nothing here can reach layout.
+  expect(target.style.willChange).toBe("transform, opacity");
+  // The fixture's first section is already in view at the top of the page, so its timeline has run.
+  expect(target.style.opacity === "" || Number(target.style.opacity) > 0.2).toBe(true);
+
+  disposeV7Choreography(root);
+  expect(target.dataset.asaChoreoInstalled).toBeUndefined();
+  expect(target.style.transform).toBe("");
+  expect(target.style.opacity).toBe("");
+});
+
+test("a malformed timeline yields no motion rather than a partially trusted one", async () => {
+  await page.viewport(1440, 800);
+  document.body.innerHTML = `
+    <div id="choreo-bad">
+      <section data-asa-node="a" data-asa-choreo='[{"p":"marginTop","f":0,"t":40},{"p":"opacity"}]' style="height:300px">x</section>
+      <section data-asa-node="b" data-asa-choreo='not json at all' style="height:300px">y</section>
+    </div>`;
+  const root = document.getElementById("choreo-bad")!;
+  applyV7ChoreographyProgress(root, 0);
+  // A layout property and a step missing its bounds are both dropped, so the pose stays composed.
+  for (const id of ["a", "b"]) {
+    const element = root.querySelector<HTMLElement>(`[data-asa-node="${id}"]`)!;
+    expect(element.style.transform).toBe("");
+    expect(element.style.opacity).toBe("");
+  }
+});
+
+/**
+ * A label with no destination must not be announced as navigable. The page degrades honestly: no
+ * anchor in the DOM, so nothing is offered to a reader or to assistive tech that goes nowhere.
+ */
+test("an undecided link renders as text, not as a dead anchor", async () => {
+  await page.viewport(1440, 1000);
+  const documentFixture = registerFixtureDocument("dimensional-chrome", "chrome-foundry", "marketing");
+  const navbar = documentFixture.nodes.find((node) => node.component === "Navbar")!;
+  navbar.props.links = [{ label: "Decided", href: "#system" }, { label: "Undecided", href: "#" }];
+  const compiled = compilePageDocument(documentFixture, { distinctivenessGate: "report" });
+  expect(compiled.ok, JSON.stringify(compiled.diagnostics)).toBe(true);
+  if (!compiled.ok || !compiled.page) return;
+  const rendered = renderHydratableV7Page(compiled.page, designSystem("dimensional-chrome"), []);
+  const root = installRenderedBody(rendered.body, rendered.css);
+
+  const nav = root.querySelector<HTMLElement>(".asa-v7-navbar")!;
+  const anchors = [...nav.querySelectorAll("a.asa-v7-link-nav")].map((item) => item.textContent);
+  expect(anchors, "only the decided link is an anchor").toEqual(["Decided"]);
+  const undecided = nav.querySelector<HTMLElement>("[data-asa-undecided-link]")!;
+  expect(undecided.tagName).toBe("SPAN");
+  expect(undecided.textContent).toBe("Undecided");
+  expect(getComputedStyle(undecided).cursor, "it must not offer a link's affordance").toBe("default");
 });

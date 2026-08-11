@@ -1,0 +1,25 @@
+{
+  "blindId": "d12ae936bc9f14d4",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "broken-or-missing-asset", "generic-composition"],
+  "confidence": 5,
+  "rationale": "A regional-rail marketing page rendered in a dark lit-volume style: bloomed centred display type, a glowing sphere scene register beside a hairline three-item index, and a routes/status/season-tickets feature table. The first screen carries a hard container fault - the hero band measures only 1239px on a 1440px viewport, so a visibly darker strip about 200px wide runs down its right edge while the nav above and the register below both go full bleed, and the hero's centred content is centred on that short panel rather than the page. The gallery then hands three enormous abstract plates to a brief that asked for routes and service status, and the rest of the page is a stack of centred blocks with little compositional variety. Observed defects: hero_main at wide - the hero band ends at x=1239 of 1440, leaving a ~200px darker vertical strip along the right edge against full-bleed neighbours | hero_main at wide - the eyebrow and headline are centred on the 1239px panel, so they sit roughly 100px left of the viewport centre line | gallery_register at wide - the three plates are silver/lime liquid abstracts captioned as departure boards and views of the line; none show rail, routes or a map, and the lime is absent from the rest of the palette | gallery_register at wide - about 200px of dead band sits between the section heading and the first plate | cta_main at wide - stray small light squares appear at the card's top-left and bottom-right corners, reading as broken corner ornaments | features_main at wide - label, title and description cells are separately centred, leaving ragged column edges | full page at wide - hero, gallery heading, CTA and footer are all centre-set, giving the page a monotone centred rhythm",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:hero_main",
+    "section:scene_register",
+    "section:features_main",
+    "section:gallery_register",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "blindId": "89b23cfe75cd7927",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 5,
+  "responsiveCoherence": 4,
+  "defects": ["broken-layout"],
+  "confidence": 4,
+  "rationale": "A dark observability marketing page that gets the reading order exactly right: eyebrow, a four-line glowing display headline, a dek that states the whole proposition, a primary and secondary CTA, then a large photograph, a depth-planes register, a three-column feature table with consistent left edges, and a closing CTA band. The navigation is correct at every viewport and the feature table is the cleanest in the batch. What stops it shipping is that the section containers never agree — the media card floats right of centre with a large empty field to its left, the features panel sits left with a void to its right, and the CTA panel is a third width again, so the page has no spine at wide. The 'three planes' idea that would be the signature is rendered too faintly to register, and for a brief that asks readers to compare incidents there is no product interface shown anywhere. Observed defects: media_register card sits at roughly x=631–1300 inside a full-width band at wide, leaving about 630px of empty ground to its left and no matching right margin | features_main panel spans roughly x=137–960 at wide, leaving about 480px of dead ground to its right | container widths wander at wide across nav (full bleed), hero (full bleed), media card (~669px offset right), features (~823px left) and CTA (~943px near centre) | scene_register left field is roughly 960x710 at wide holding only faint outlined rectangles, reading as an empty region | a ~78px band of slightly different near-black sits between the nav and the hero at wide, reading as a stray divider | no product interface, trace view or incident comparison appears anywhere; the only imagery is an electrical switchgear photograph and an abstract fluted-glass stripe field",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:hero_main",
+    "section:media_register",
+    "section:scene_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

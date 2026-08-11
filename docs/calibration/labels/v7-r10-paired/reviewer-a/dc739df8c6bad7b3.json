@@ -1,0 +1,15 @@
+{
+  "blindId": "dc739df8c6bad7b3",
+  "releaseWorthy": false,
+  "archetypeFidelity": 5,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 4,
+  "defects": ["weak-hierarchy"],
+  "confidence": 3,
+  "rationale": "Same poured-mercury editorial system as its sibling, applied here with a two-column magazine-style lead article ('A public record, not a private archive' / 'Built to hold, not just to publish' in section_article_main_narrow) that is genuinely well written, with named subsections, a bolded mid-argument statement, and a closing attribution line. Nav and footer stay in sync ('Issue / Contents / Lead report'), and the hero headline reflows cleanly across viewport_narrow and full-page_wide. The gap is against the brief's three-part ask. The hero subhead promises 'a season of durable public-life reports' (plural), but section_stories_main_narrow's 'Issue contents' resolves to three self-referential cards — 'The complete report' (the lead article itself), 'Field notes' (the gallery), and 'About this showing' (the masthead) — none of which is a distinct durable public-life report the way the sibling variant's 'The Bench That Outlasted Its Budget' and 'Who Keeps the Library Open' are. The lead article itself is also meta: it argues abstractly about what makes a report 'durable' rather than reporting on any actual piece of public-life infrastructure, so the page describes its own durability-report concept rather than delivering one. The result is a single well-executed essay wrapped in navigation that only points back at itself, which under-delivers the 'issue contents' and 'durable public-life reports' parts of the brief even though craft and visual coherence are strong. Observed defects: weak-hierarchy | section_stories_main_narrow — the 'Issue contents' cards index the page's own sections (lead article, gallery, masthead) rather than any actual additional report or story, so a reader following 'contents' finds no second piece of content beyond the single lead essay the hero already pointed to.",
+  "evidenceCoverage": {
+    "viewedEvidenceIds": ["viewport:narrow", "full-page:wide", "section:stories_main_narrow", "section:article_main_narrow", "section:footer_main_narrow", "section:nav_main_narrow"]
+  }
+}

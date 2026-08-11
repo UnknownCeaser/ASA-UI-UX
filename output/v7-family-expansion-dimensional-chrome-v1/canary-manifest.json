@@ -1,0 +1,1565 @@
+{
+  "schemaVersion": 1,
+  "batchId": "v7-family-expansion-dimensional-chrome-v1",
+  "state": "awaiting-human-review",
+  "mechanicalGate": "passed",
+  "externalApiCalls": 0,
+  "policy": {
+    "releaseWorthyRate": 0.75,
+    "archetypeFidelity": 4,
+    "signatureLegibility": 4,
+    "hierarchyUsability": 3.5,
+    "responsiveCoherence": 3.5,
+    "maximumGenericity": 2
+  },
+  "items": [
+    {
+      "itemId": "mercury-atelier-marketing",
+      "source": "v7-calibration",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "mercury-atelier",
+      "prompt": "Understand distributed systems.",
+      "previewPath": "mercury-atelier-marketing.html",
+      "capturePaths": [
+        "mercury-atelier-marketing-narrow.png",
+        "mercury-atelier-marketing-medium.png",
+        "mercury-atelier-marketing-wide.png"
+      ],
+      "reviewEvidence": [
+        {
+          "id": "viewport:narrow",
+          "label": "Narrow viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "mercury-atelier-marketing-narrow.png",
+              "viewport": "narrow"
+            }
+          ]
+        },
+        {
+          "id": "viewport:medium",
+          "label": "Medium viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "mercury-atelier-marketing-medium.png",
+              "viewport": "medium"
+            }
+          ]
+        },
+        {
+          "id": "viewport:wide",
+          "label": "Wide viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "mercury-atelier-marketing-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "full-page:wide",
+          "label": "Wide full page",
+          "kind": "full-page",
+          "images": [
+            {
+              "path": "mercury-atelier-marketing-wide-full-page.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:nav_main",
+          "label": "Section · nav_main",
+          "kind": "section",
+          "nodeId": "nav_main",
+          "images": [
+            {
+              "path": "mercury-atelier-marketing-section-nav_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-marketing-section-nav_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:hero_main",
+          "label": "Section · hero_main",
+          "kind": "section",
+          "nodeId": "hero_main",
+          "images": [
+            {
+              "path": "mercury-atelier-marketing-section-hero_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-marketing-section-hero_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:scene_register",
+          "label": "Section · scene_register",
+          "kind": "section",
+          "nodeId": "scene_register",
+          "images": [
+            {
+              "path": "mercury-atelier-marketing-section-scene_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-marketing-section-scene_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:gallery_register",
+          "label": "Section · gallery_register",
+          "kind": "section",
+          "nodeId": "gallery_register",
+          "images": [
+            {
+              "path": "mercury-atelier-marketing-section-gallery_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-marketing-section-gallery_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:features_main",
+          "label": "Section · features_main",
+          "kind": "section",
+          "nodeId": "features_main",
+          "images": [
+            {
+              "path": "mercury-atelier-marketing-section-features_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-marketing-section-features_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:cta_main",
+          "label": "Section · cta_main",
+          "kind": "section",
+          "nodeId": "cta_main",
+          "images": [
+            {
+              "path": "mercury-atelier-marketing-section-cta_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-marketing-section-cta_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:footer_main",
+          "label": "Section · footer_main",
+          "kind": "section",
+          "nodeId": "footer_main",
+          "images": [
+            {
+              "path": "mercury-atelier-marketing-section-footer_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-marketing-section-footer_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        }
+      ],
+      "digest": "sha256:51cd8d35fb7d5a3568686fdaf3fa769638343ae3ae5903c8628ee1f08abb4ff7",
+      "visualDigest": "sha256:07505a93b6adf863d30ff91bb5e27dd93481d69f943fd32ca8ed1aae500cf860"
+    },
+    {
+      "itemId": "mercury-atelier-editorial",
+      "source": "v7-calibration",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "mercury-atelier",
+      "prompt": "Durable public-life reports.",
+      "previewPath": "mercury-atelier-editorial.html",
+      "capturePaths": [
+        "mercury-atelier-editorial-narrow.png",
+        "mercury-atelier-editorial-medium.png",
+        "mercury-atelier-editorial-wide.png"
+      ],
+      "reviewEvidence": [
+        {
+          "id": "viewport:narrow",
+          "label": "Narrow viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "mercury-atelier-editorial-narrow.png",
+              "viewport": "narrow"
+            }
+          ]
+        },
+        {
+          "id": "viewport:medium",
+          "label": "Medium viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "mercury-atelier-editorial-medium.png",
+              "viewport": "medium"
+            }
+          ]
+        },
+        {
+          "id": "viewport:wide",
+          "label": "Wide viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "mercury-atelier-editorial-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "full-page:wide",
+          "label": "Wide full page",
+          "kind": "full-page",
+          "images": [
+            {
+              "path": "mercury-atelier-editorial-wide-full-page.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:nav_main",
+          "label": "Section · nav_main",
+          "kind": "section",
+          "nodeId": "nav_main",
+          "images": [
+            {
+              "path": "mercury-atelier-editorial-section-nav_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-editorial-section-nav_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:masthead_main",
+          "label": "Section · masthead_main",
+          "kind": "section",
+          "nodeId": "masthead_main",
+          "images": [
+            {
+              "path": "mercury-atelier-editorial-section-masthead_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-editorial-section-masthead_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:scene_register",
+          "label": "Section · scene_register",
+          "kind": "section",
+          "nodeId": "scene_register",
+          "images": [
+            {
+              "path": "mercury-atelier-editorial-section-scene_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-editorial-section-scene_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:gallery_register",
+          "label": "Section · gallery_register",
+          "kind": "section",
+          "nodeId": "gallery_register",
+          "images": [
+            {
+              "path": "mercury-atelier-editorial-section-gallery_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-editorial-section-gallery_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:stories_main",
+          "label": "Section · stories_main",
+          "kind": "section",
+          "nodeId": "stories_main",
+          "images": [
+            {
+              "path": "mercury-atelier-editorial-section-stories_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-editorial-section-stories_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:article_main",
+          "label": "Section · article_main",
+          "kind": "section",
+          "nodeId": "article_main",
+          "images": [
+            {
+              "path": "mercury-atelier-editorial-section-article_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-editorial-section-article_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:footer_main",
+          "label": "Section · footer_main",
+          "kind": "section",
+          "nodeId": "footer_main",
+          "images": [
+            {
+              "path": "mercury-atelier-editorial-section-footer_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "mercury-atelier-editorial-section-footer_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        }
+      ],
+      "digest": "sha256:22f2975b357fabe0920cec67f75f915cfbc16fce551e5d79444f3e2056018ed9",
+      "visualDigest": "sha256:c8eea353ace13229fd0e865863872ea796798158a205ab2d1f8994aed8d4c665"
+    },
+    {
+      "itemId": "chrome-foundry-marketing",
+      "source": "v7-calibration",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "chrome-foundry",
+      "prompt": "Understand distributed systems.",
+      "previewPath": "chrome-foundry-marketing.html",
+      "capturePaths": [
+        "chrome-foundry-marketing-narrow.png",
+        "chrome-foundry-marketing-medium.png",
+        "chrome-foundry-marketing-wide.png"
+      ],
+      "reviewEvidence": [
+        {
+          "id": "viewport:narrow",
+          "label": "Narrow viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-narrow.png",
+              "viewport": "narrow"
+            }
+          ]
+        },
+        {
+          "id": "viewport:medium",
+          "label": "Medium viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-medium.png",
+              "viewport": "medium"
+            }
+          ]
+        },
+        {
+          "id": "viewport:wide",
+          "label": "Wide viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "full-page:wide",
+          "label": "Wide full page",
+          "kind": "full-page",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-wide-full-page.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:nav_main",
+          "label": "Section · nav_main",
+          "kind": "section",
+          "nodeId": "nav_main",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-section-nav_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-marketing-section-nav_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:ticker_register",
+          "label": "Section · ticker_register",
+          "kind": "section",
+          "nodeId": "ticker_register",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-section-ticker_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-marketing-section-ticker_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:hero_main",
+          "label": "Section · hero_main",
+          "kind": "section",
+          "nodeId": "hero_main",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-section-hero_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-marketing-section-hero_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:scene_register",
+          "label": "Section · scene_register",
+          "kind": "section",
+          "nodeId": "scene_register",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-section-scene_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-marketing-section-scene_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:ledger_register",
+          "label": "Section · ledger_register",
+          "kind": "section",
+          "nodeId": "ledger_register",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-section-ledger_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-marketing-section-ledger_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:features_main",
+          "label": "Section · features_main",
+          "kind": "section",
+          "nodeId": "features_main",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-section-features_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-marketing-section-features_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:cta_main",
+          "label": "Section · cta_main",
+          "kind": "section",
+          "nodeId": "cta_main",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-section-cta_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-marketing-section-cta_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:footer_main",
+          "label": "Section · footer_main",
+          "kind": "section",
+          "nodeId": "footer_main",
+          "images": [
+            {
+              "path": "chrome-foundry-marketing-section-footer_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-marketing-section-footer_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        }
+      ],
+      "digest": "sha256:83af9197257f53efab1ad39cc323b2ec8052969920dde7bffcdc1aae1641c8a5",
+      "visualDigest": "sha256:c1ae0117b3f394f71990b7663190867a8ab6ac676ae3a9caa7ae922c745c5843"
+    },
+    {
+      "itemId": "chrome-foundry-editorial",
+      "source": "v7-calibration",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "chrome-foundry",
+      "prompt": "Durable public-life reports.",
+      "previewPath": "chrome-foundry-editorial.html",
+      "capturePaths": [
+        "chrome-foundry-editorial-narrow.png",
+        "chrome-foundry-editorial-medium.png",
+        "chrome-foundry-editorial-wide.png"
+      ],
+      "reviewEvidence": [
+        {
+          "id": "viewport:narrow",
+          "label": "Narrow viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-narrow.png",
+              "viewport": "narrow"
+            }
+          ]
+        },
+        {
+          "id": "viewport:medium",
+          "label": "Medium viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-medium.png",
+              "viewport": "medium"
+            }
+          ]
+        },
+        {
+          "id": "viewport:wide",
+          "label": "Wide viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "full-page:wide",
+          "label": "Wide full page",
+          "kind": "full-page",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-wide-full-page.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:nav_main",
+          "label": "Section · nav_main",
+          "kind": "section",
+          "nodeId": "nav_main",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-section-nav_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-editorial-section-nav_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:ticker_register",
+          "label": "Section · ticker_register",
+          "kind": "section",
+          "nodeId": "ticker_register",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-section-ticker_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-editorial-section-ticker_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:masthead_main",
+          "label": "Section · masthead_main",
+          "kind": "section",
+          "nodeId": "masthead_main",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-section-masthead_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-editorial-section-masthead_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:scene_register",
+          "label": "Section · scene_register",
+          "kind": "section",
+          "nodeId": "scene_register",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-section-scene_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-editorial-section-scene_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:ledger_register",
+          "label": "Section · ledger_register",
+          "kind": "section",
+          "nodeId": "ledger_register",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-section-ledger_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-editorial-section-ledger_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:stories_main",
+          "label": "Section · stories_main",
+          "kind": "section",
+          "nodeId": "stories_main",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-section-stories_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-editorial-section-stories_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:article_main",
+          "label": "Section · article_main",
+          "kind": "section",
+          "nodeId": "article_main",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-section-article_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-editorial-section-article_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:footer_main",
+          "label": "Section · footer_main",
+          "kind": "section",
+          "nodeId": "footer_main",
+          "images": [
+            {
+              "path": "chrome-foundry-editorial-section-footer_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "chrome-foundry-editorial-section-footer_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        }
+      ],
+      "digest": "sha256:f30e770583592c2086fc567806b0ce912de0bc82a85b57c0d17d31c62ed29e8c",
+      "visualDigest": "sha256:b655b98c43cdc4edf264e8f7bd83555ea1927e31a8c50931e9a28c75e6c4d048"
+    },
+    {
+      "itemId": "parallax-atrium-marketing",
+      "source": "v7-calibration",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "parallax-atrium",
+      "prompt": "Understand distributed systems.",
+      "previewPath": "parallax-atrium-marketing.html",
+      "capturePaths": [
+        "parallax-atrium-marketing-narrow.png",
+        "parallax-atrium-marketing-medium.png",
+        "parallax-atrium-marketing-wide.png"
+      ],
+      "reviewEvidence": [
+        {
+          "id": "viewport:narrow",
+          "label": "Narrow viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "parallax-atrium-marketing-narrow.png",
+              "viewport": "narrow"
+            }
+          ]
+        },
+        {
+          "id": "viewport:medium",
+          "label": "Medium viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "parallax-atrium-marketing-medium.png",
+              "viewport": "medium"
+            }
+          ]
+        },
+        {
+          "id": "viewport:wide",
+          "label": "Wide viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "parallax-atrium-marketing-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "full-page:wide",
+          "label": "Wide full page",
+          "kind": "full-page",
+          "images": [
+            {
+              "path": "parallax-atrium-marketing-wide-full-page.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:nav_main",
+          "label": "Section · nav_main",
+          "kind": "section",
+          "nodeId": "nav_main",
+          "images": [
+            {
+              "path": "parallax-atrium-marketing-section-nav_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-marketing-section-nav_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:hero_main",
+          "label": "Section · hero_main",
+          "kind": "section",
+          "nodeId": "hero_main",
+          "images": [
+            {
+              "path": "parallax-atrium-marketing-section-hero_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-marketing-section-hero_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:scene_register",
+          "label": "Section · scene_register",
+          "kind": "section",
+          "nodeId": "scene_register",
+          "images": [
+            {
+              "path": "parallax-atrium-marketing-section-scene_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-marketing-section-scene_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:media_register",
+          "label": "Section · media_register",
+          "kind": "section",
+          "nodeId": "media_register",
+          "images": [
+            {
+              "path": "parallax-atrium-marketing-section-media_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-marketing-section-media_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:features_main",
+          "label": "Section · features_main",
+          "kind": "section",
+          "nodeId": "features_main",
+          "images": [
+            {
+              "path": "parallax-atrium-marketing-section-features_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-marketing-section-features_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:cta_main",
+          "label": "Section · cta_main",
+          "kind": "section",
+          "nodeId": "cta_main",
+          "images": [
+            {
+              "path": "parallax-atrium-marketing-section-cta_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-marketing-section-cta_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:footer_main",
+          "label": "Section · footer_main",
+          "kind": "section",
+          "nodeId": "footer_main",
+          "images": [
+            {
+              "path": "parallax-atrium-marketing-section-footer_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-marketing-section-footer_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        }
+      ],
+      "digest": "sha256:3e213e6e159ade3d2f56da180255d72df7bcc8e214b6e155f7b7cf3be73aec13",
+      "visualDigest": "sha256:f1783df0884ec2ce95551967163e42c9d0b38fab94cf4eb85f2172e0503260a5"
+    },
+    {
+      "itemId": "parallax-atrium-editorial",
+      "source": "v7-calibration",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "parallax-atrium",
+      "prompt": "Durable public-life reports.",
+      "previewPath": "parallax-atrium-editorial.html",
+      "capturePaths": [
+        "parallax-atrium-editorial-narrow.png",
+        "parallax-atrium-editorial-medium.png",
+        "parallax-atrium-editorial-wide.png"
+      ],
+      "reviewEvidence": [
+        {
+          "id": "viewport:narrow",
+          "label": "Narrow viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "parallax-atrium-editorial-narrow.png",
+              "viewport": "narrow"
+            }
+          ]
+        },
+        {
+          "id": "viewport:medium",
+          "label": "Medium viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "parallax-atrium-editorial-medium.png",
+              "viewport": "medium"
+            }
+          ]
+        },
+        {
+          "id": "viewport:wide",
+          "label": "Wide viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "parallax-atrium-editorial-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "full-page:wide",
+          "label": "Wide full page",
+          "kind": "full-page",
+          "images": [
+            {
+              "path": "parallax-atrium-editorial-wide-full-page.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:nav_main",
+          "label": "Section · nav_main",
+          "kind": "section",
+          "nodeId": "nav_main",
+          "images": [
+            {
+              "path": "parallax-atrium-editorial-section-nav_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-editorial-section-nav_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:masthead_main",
+          "label": "Section · masthead_main",
+          "kind": "section",
+          "nodeId": "masthead_main",
+          "images": [
+            {
+              "path": "parallax-atrium-editorial-section-masthead_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-editorial-section-masthead_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:scene_register",
+          "label": "Section · scene_register",
+          "kind": "section",
+          "nodeId": "scene_register",
+          "images": [
+            {
+              "path": "parallax-atrium-editorial-section-scene_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-editorial-section-scene_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:media_register",
+          "label": "Section · media_register",
+          "kind": "section",
+          "nodeId": "media_register",
+          "images": [
+            {
+              "path": "parallax-atrium-editorial-section-media_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-editorial-section-media_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:stories_main",
+          "label": "Section · stories_main",
+          "kind": "section",
+          "nodeId": "stories_main",
+          "images": [
+            {
+              "path": "parallax-atrium-editorial-section-stories_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-editorial-section-stories_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:article_main",
+          "label": "Section · article_main",
+          "kind": "section",
+          "nodeId": "article_main",
+          "images": [
+            {
+              "path": "parallax-atrium-editorial-section-article_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-editorial-section-article_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:footer_main",
+          "label": "Section · footer_main",
+          "kind": "section",
+          "nodeId": "footer_main",
+          "images": [
+            {
+              "path": "parallax-atrium-editorial-section-footer_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "parallax-atrium-editorial-section-footer_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        }
+      ],
+      "digest": "sha256:0e362d44dc6708366c2b95dc3ce57300dc5ef521c8266dedbe11d921e3ec26f5",
+      "visualDigest": "sha256:4babb618418953ad2800d4d3f4d862b23030a2a1a0ed1a588a4cef5cb1b6425b"
+    },
+    {
+      "itemId": "fog-observatory-marketing",
+      "source": "v7-calibration",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "fog-observatory",
+      "prompt": "Understand distributed systems.",
+      "previewPath": "fog-observatory-marketing.html",
+      "capturePaths": [
+        "fog-observatory-marketing-narrow.png",
+        "fog-observatory-marketing-medium.png",
+        "fog-observatory-marketing-wide.png"
+      ],
+      "reviewEvidence": [
+        {
+          "id": "viewport:narrow",
+          "label": "Narrow viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "fog-observatory-marketing-narrow.png",
+              "viewport": "narrow"
+            }
+          ]
+        },
+        {
+          "id": "viewport:medium",
+          "label": "Medium viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "fog-observatory-marketing-medium.png",
+              "viewport": "medium"
+            }
+          ]
+        },
+        {
+          "id": "viewport:wide",
+          "label": "Wide viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "fog-observatory-marketing-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "full-page:wide",
+          "label": "Wide full page",
+          "kind": "full-page",
+          "images": [
+            {
+              "path": "fog-observatory-marketing-wide-full-page.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:nav_main",
+          "label": "Section · nav_main",
+          "kind": "section",
+          "nodeId": "nav_main",
+          "images": [
+            {
+              "path": "fog-observatory-marketing-section-nav_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-marketing-section-nav_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:hero_main",
+          "label": "Section · hero_main",
+          "kind": "section",
+          "nodeId": "hero_main",
+          "images": [
+            {
+              "path": "fog-observatory-marketing-section-hero_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-marketing-section-hero_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:scene_register",
+          "label": "Section · scene_register",
+          "kind": "section",
+          "nodeId": "scene_register",
+          "images": [
+            {
+              "path": "fog-observatory-marketing-section-scene_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-marketing-section-scene_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:ledger_register",
+          "label": "Section · ledger_register",
+          "kind": "section",
+          "nodeId": "ledger_register",
+          "images": [
+            {
+              "path": "fog-observatory-marketing-section-ledger_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-marketing-section-ledger_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:features_main",
+          "label": "Section · features_main",
+          "kind": "section",
+          "nodeId": "features_main",
+          "images": [
+            {
+              "path": "fog-observatory-marketing-section-features_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-marketing-section-features_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:cta_main",
+          "label": "Section · cta_main",
+          "kind": "section",
+          "nodeId": "cta_main",
+          "images": [
+            {
+              "path": "fog-observatory-marketing-section-cta_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-marketing-section-cta_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:footer_main",
+          "label": "Section · footer_main",
+          "kind": "section",
+          "nodeId": "footer_main",
+          "images": [
+            {
+              "path": "fog-observatory-marketing-section-footer_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-marketing-section-footer_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        }
+      ],
+      "digest": "sha256:0cbe53a8bc4be1bf6cbf80f0faa2f5c2292353fb897120fe3bc6648c4c9db876",
+      "visualDigest": "sha256:d49370046f103b3a6bea65a3a127c434e6872847852e7d63281508d7ce241f63"
+    },
+    {
+      "itemId": "fog-observatory-editorial",
+      "source": "v7-calibration",
+      "archetypeId": "dimensional-chrome",
+      "registerId": "fog-observatory",
+      "prompt": "Durable public-life reports.",
+      "previewPath": "fog-observatory-editorial.html",
+      "capturePaths": [
+        "fog-observatory-editorial-narrow.png",
+        "fog-observatory-editorial-medium.png",
+        "fog-observatory-editorial-wide.png"
+      ],
+      "reviewEvidence": [
+        {
+          "id": "viewport:narrow",
+          "label": "Narrow viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "fog-observatory-editorial-narrow.png",
+              "viewport": "narrow"
+            }
+          ]
+        },
+        {
+          "id": "viewport:medium",
+          "label": "Medium viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "fog-observatory-editorial-medium.png",
+              "viewport": "medium"
+            }
+          ]
+        },
+        {
+          "id": "viewport:wide",
+          "label": "Wide viewport",
+          "kind": "viewport",
+          "images": [
+            {
+              "path": "fog-observatory-editorial-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "full-page:wide",
+          "label": "Wide full page",
+          "kind": "full-page",
+          "images": [
+            {
+              "path": "fog-observatory-editorial-wide-full-page.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:nav_main",
+          "label": "Section · nav_main",
+          "kind": "section",
+          "nodeId": "nav_main",
+          "images": [
+            {
+              "path": "fog-observatory-editorial-section-nav_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-editorial-section-nav_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:masthead_main",
+          "label": "Section · masthead_main",
+          "kind": "section",
+          "nodeId": "masthead_main",
+          "images": [
+            {
+              "path": "fog-observatory-editorial-section-masthead_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-editorial-section-masthead_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:scene_register",
+          "label": "Section · scene_register",
+          "kind": "section",
+          "nodeId": "scene_register",
+          "images": [
+            {
+              "path": "fog-observatory-editorial-section-scene_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-editorial-section-scene_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:ledger_register",
+          "label": "Section · ledger_register",
+          "kind": "section",
+          "nodeId": "ledger_register",
+          "images": [
+            {
+              "path": "fog-observatory-editorial-section-ledger_register-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-editorial-section-ledger_register-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:stories_main",
+          "label": "Section · stories_main",
+          "kind": "section",
+          "nodeId": "stories_main",
+          "images": [
+            {
+              "path": "fog-observatory-editorial-section-stories_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-editorial-section-stories_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:article_main",
+          "label": "Section · article_main",
+          "kind": "section",
+          "nodeId": "article_main",
+          "images": [
+            {
+              "path": "fog-observatory-editorial-section-article_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-editorial-section-article_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        },
+        {
+          "id": "section:footer_main",
+          "label": "Section · footer_main",
+          "kind": "section",
+          "nodeId": "footer_main",
+          "images": [
+            {
+              "path": "fog-observatory-editorial-section-footer_main-narrow.png",
+              "viewport": "narrow"
+            },
+            {
+              "path": "fog-observatory-editorial-section-footer_main-wide.png",
+              "viewport": "wide"
+            }
+          ]
+        }
+      ],
+      "digest": "sha256:76f9c6f2eba9b78c903192d467d46a0aa1a94fc7e944fe86cf6495cde9da6e87",
+      "visualDigest": "sha256:cdda322bf35d3fa787b3957d0fc8dc90386c22c16ddb6f7db7a58df886644f15"
+    }
+  ],
+  "assignments": [
+    {
+      "schemaVersion": 1,
+      "batchId": "v7-family-expansion-dimensional-chrome-v1",
+      "reviewerId": "reviewer-a",
+      "rubricVersion": 3,
+      "sequenceVersion": "register-canary-whole-page-rubric-v3",
+      "items": [
+        {
+          "blindId": "31b937f237579762",
+          "itemId": "chrome-foundry-marketing",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "chrome-foundry",
+          "prompt": "Understand distributed systems."
+        },
+        {
+          "blindId": "1b9e9e62e6471af8",
+          "itemId": "parallax-atrium-marketing",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "parallax-atrium",
+          "prompt": "Understand distributed systems."
+        },
+        {
+          "blindId": "160299dc39e6185f",
+          "itemId": "mercury-atelier-marketing",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "mercury-atelier",
+          "prompt": "Understand distributed systems."
+        },
+        {
+          "blindId": "038bc6e1350200f2",
+          "itemId": "mercury-atelier-editorial",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "mercury-atelier",
+          "prompt": "Durable public-life reports."
+        },
+        {
+          "blindId": "728dd8aa3ca81b68",
+          "itemId": "fog-observatory-editorial",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "fog-observatory",
+          "prompt": "Durable public-life reports."
+        },
+        {
+          "blindId": "24e5a6db142177a1",
+          "itemId": "fog-observatory-marketing",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "fog-observatory",
+          "prompt": "Understand distributed systems."
+        },
+        {
+          "blindId": "f0e3dcd69e942304",
+          "itemId": "chrome-foundry-editorial",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "chrome-foundry",
+          "prompt": "Durable public-life reports."
+        },
+        {
+          "blindId": "41bf3d5945af3e43",
+          "itemId": "parallax-atrium-editorial",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "parallax-atrium",
+          "prompt": "Durable public-life reports."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "batchId": "v7-family-expansion-dimensional-chrome-v1",
+      "reviewerId": "reviewer-b",
+      "rubricVersion": 3,
+      "sequenceVersion": "register-canary-whole-page-rubric-v3",
+      "items": [
+        {
+          "blindId": "fe77258d5e64039a",
+          "itemId": "mercury-atelier-marketing",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "mercury-atelier",
+          "prompt": "Understand distributed systems."
+        },
+        {
+          "blindId": "87746ca981ab1923",
+          "itemId": "fog-observatory-editorial",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "fog-observatory",
+          "prompt": "Durable public-life reports."
+        },
+        {
+          "blindId": "758623817b4f2f31",
+          "itemId": "chrome-foundry-marketing",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "chrome-foundry",
+          "prompt": "Understand distributed systems."
+        },
+        {
+          "blindId": "0fda3f67dba9eba3",
+          "itemId": "fog-observatory-marketing",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "fog-observatory",
+          "prompt": "Understand distributed systems."
+        },
+        {
+          "blindId": "100cce25005ae343",
+          "itemId": "parallax-atrium-editorial",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "parallax-atrium",
+          "prompt": "Durable public-life reports."
+        },
+        {
+          "blindId": "185fed1551dc552c",
+          "itemId": "parallax-atrium-marketing",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "parallax-atrium",
+          "prompt": "Understand distributed systems."
+        },
+        {
+          "blindId": "b50def31c86f1098",
+          "itemId": "chrome-foundry-editorial",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "chrome-foundry",
+          "prompt": "Durable public-life reports."
+        },
+        {
+          "blindId": "c8271fce7d73b772",
+          "itemId": "mercury-atelier-editorial",
+          "archetypeId": "dimensional-chrome",
+          "registerId": "mercury-atelier",
+          "prompt": "Durable public-life reports."
+        }
+      ]
+    }
+  ]
+}

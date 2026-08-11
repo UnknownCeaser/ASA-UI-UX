@@ -408,7 +408,9 @@ Mechanical minimum pairwise distances: ${JSON.stringify(pairwiseArchetypeDistanc
           tools: [visualBatchJudgementTool],
         },
         {
-          maxTokens: Math.min(8_192, 2_048 * inputs.length),
+          // The old 8k ceiling starved large batches: ~20 judgements with findings need more, and a
+          // model that runs out mid-batch omits candidates — which then reads as a contract breach.
+          maxTokens: Math.min(16_384, 2_048 * inputs.length),
           temperature: 0,
           ...(model.provider === "xai" && (model.id.startsWith("grok-4.5") || model.id.startsWith("grok-4.3"))
             ? { reasoning: "low" as const, timeoutMs: 3_600_000 }
@@ -432,7 +434,7 @@ Mechanical minimum pairwise distances: ${JSON.stringify(pairwiseArchetypeDistanc
     let call = response.content.find((part) =>
       part.type === "toolCall" && part.name === visualBatchJudgementTool.name
     );
-    if (model.provider === "deepinfra" && call?.type === "toolCall" &&
+    if ((model.provider === "deepinfra" || model.provider === "xai") && call?.type === "toolCall" &&
         !Value.Check(visualBatchJudgementSchema, call.arguments)) {
       response = await submit(
         `Your previous tool input was invalid: ${schemaIssue(visualBatchJudgementSchema, call.arguments)} ` +
@@ -454,12 +456,25 @@ Mechanical minimum pairwise distances: ${JSON.stringify(pairwiseArchetypeDistanc
         schemaIssue(visualBatchJudgementSchema, call.arguments),
       );
     }
-    const batch = call.arguments as Static<typeof visualBatchJudgementSchema>;
+    let batch = call.arguments as Static<typeof visualBatchJudgementSchema>;
     const expected = new Map(inputs.map((input) => [input.candidate.candidateId, input.candidate]));
-    if (batch.judgements.length !== inputs.length ||
-        new Set(batch.judgements.map((item) => item.candidateId)).size !== batch.judgements.length ||
-        batch.judgements.some((item) => !expected.has(item.candidateId))) {
-      throw new Error("Visual judge batch must contain every supplied candidate ID exactly once.");
+    const violatesMembership = (value: Static<typeof visualBatchJudgementSchema>): boolean =>
+      value.judgements.length !== inputs.length ||
+      new Set(value.judgements.map((item) => item.candidateId)).size !== value.judgements.length ||
+      value.judgements.some((item) => !expected.has(item.candidateId));
+    if (violatesMembership(batch)) {
+      // One corrective retry, the capability-adapter pattern: weak tool-callers routinely drop or
+      // invent ids in large batches. The contract is not weakened — the model is told exactly which
+      // clause it broke and must answer it whole.
+      response = await submit(
+        `Your batch omitted, duplicated, or invented candidate IDs. Return the complete batch again — exactly one judgement for each of: ${[...expected.keys()].join(", ")}.`,
+      );
+      call = response.content.find((part) => part.type === "toolCall" && part.name === visualBatchJudgementTool.name);
+      if (!call || call.type !== "toolCall" || !Value.Check(visualBatchJudgementSchema, call.arguments) ||
+          violatesMembership(call.arguments as Static<typeof visualBatchJudgementSchema>)) {
+        throw new Error("Visual judge batch must contain every supplied candidate ID exactly once.");
+      }
+      batch = call.arguments as Static<typeof visualBatchJudgementSchema>;
     }
     const judgedAt = new Date(typeof response.timestamp === "number" ? response.timestamp : now()).toISOString();
     const result = new Map<string, V7VisualJudgement>();

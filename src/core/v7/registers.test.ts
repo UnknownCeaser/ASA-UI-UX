@@ -11,8 +11,10 @@ import { resolveStyleCommitment, shortlistRegisters, validateStyleCommitment } f
 import { migratePageDocument } from "./migrate.js";
 import { findSemanticGeneratedContent } from "./register-expression-expansion.js";
 
-const MARKETING = createFallbackIntentPlan("Create a marketing site for Atlas Archive, a public system for durable records and clear evidence.");
-const EDITORIAL = createFallbackIntentPlan("Publish an editorial magazine for Atlas Archive with reports, issue contents, and a complete lead article.");
+// The fixture briefs carry real figures because seeds only ship a StatBand for real numbers now —
+// the four-skeleton guarantee is about what registers OFFER, so the brief must exercise full skeletons.
+const MARKETING = createFallbackIntentPlan("Create a marketing site for Atlas Archive, a public system holding 12,000,000 durable records across 40 reading rooms.");
+const EDITORIAL = createFallbackIntentPlan("Publish an editorial magazine for Atlas Archive with reports from 40 archives across 12 cities, issue contents, and a complete lead article.");
 
 test("expansion-family generated content is ornament-only", () => {
   assert.deepEqual(findSemanticGeneratedContent(), [], "meaningful telemetry and labels must be governed DOM content");
@@ -27,7 +29,7 @@ test("ninety-two governed registers have unique ids, valid defaults, and both pa
     assert.deepEqual(register.compatiblePageKinds, ["marketing", "editorial"]);
     assert.deepEqual(validateStyleCommitment(resolveStyleCommitment(register), register), []);
     assert.ok(register.skillRefs.length >= 2 && register.skillRefs.length <= 4);
-    assert.ok(Object.keys(register.recipes).length >= 26, `${profile.archetypeId}/${register.id} covers the catalog`);
+    assert.ok(Object.keys(register.recipes).length >= 27, `${profile.archetypeId}/${register.id} covers the catalog`);
     assert.ok(register.signatureMoveIds.marketing && register.signatureMoveIds.editorial);
     signatureIds.push(register.signatureMoveIds.marketing, register.signatureMoveIds.editorial);
     assert.match(register.signatureMoveIds.marketing, new RegExp(`^${register.id}-marketing-signature$`));

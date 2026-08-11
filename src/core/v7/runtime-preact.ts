@@ -319,7 +319,20 @@ function drawSceneField(canvas: HTMLCanvasElement, seed: string, variant: string
     backdrop.addColorStop(0, "#05060d"); backdrop.addColorStop(1, "#101528");
     context.fillStyle = backdrop; context.fillRect(0, 0, width, height);
     context.globalCompositeOperation = "lighter";
-    for (let index = 0; index < 9; index += 1) {
+    // Macro composition is the seed's job, not just micro-jitter: two briefs must not read as the
+    // same artwork. One dominant orb takes a seed-chosen station; the supporting field varies in count.
+    const primaryX = width * (.22 + random() * .56);
+    const primaryY = height * (.28 + random() * .4);
+    const primaryRadius = 120 + random() * 150;
+    const primary = context.createRadialGradient(primaryX - primaryRadius * .3, primaryY - primaryRadius * .35, primaryRadius * .08, primaryX, primaryY, primaryRadius);
+    primary.addColorStop(0, "rgba(240,248,255,.95)");
+    primary.addColorStop(.34, "rgba(148,170,214,.6)");
+    primary.addColorStop(.7, "rgba(64,88,150,.3)");
+    primary.addColorStop(1, "rgba(5,6,13,0)");
+    context.fillStyle = primary;
+    context.beginPath(); context.arc(primaryX, primaryY, primaryRadius, 0, Math.PI * 2); context.fill();
+    const supportingBlobs = 4 + Math.floor(random() * 7);
+    for (let index = 0; index < supportingBlobs; index += 1) {
       const x = 90 + random() * (width - 180);
       const y = 110 + random() * (height - 220);
       const radius = 46 + random() * 130;
@@ -343,8 +356,9 @@ function drawSceneField(canvas: HTMLCanvasElement, seed: string, variant: string
     const fog = context.createLinearGradient(0, 0, 0, height);
     fog.addColorStop(0, "#03040a"); fog.addColorStop(.62, "#0a1124"); fog.addColorStop(1, "#03040a");
     context.fillStyle = fog; context.fillRect(0, 0, width, height);
-    const vpX = width / 2;
-    const vpY = height * .42;
+    // The vanishing point and corridor depth are the composition — they belong to the seed.
+    const vpX = width * (.3 + random() * .4);
+    const vpY = height * (.3 + random() * .25);
     for (let index = 0; index < 11; index += 1) {
       const x = index * (width / 10);
       context.strokeStyle = `rgba(98,245,255,${.04 + Math.abs(index - 5) * .016})`;
@@ -358,8 +372,9 @@ function drawSceneField(canvas: HTMLCanvasElement, seed: string, variant: string
       context.lineWidth = .7 + (1 - towardHorizon) * 1.5;
       context.beginPath(); context.moveTo(0, y); context.lineTo(width, y); context.stroke();
     }
-    for (let index = 6; index >= 0; index -= 1) {
-      const depth = index / 6;
+    const frameCount = 5 + Math.floor(random() * 4);
+    for (let index = frameCount - 1; index >= 0; index -= 1) {
+      const depth = index / frameCount;
       const scale = 1 / (1 + depth * 2.3);
       const halfWidth = width * .47 * scale;
       const top = vpY - (vpY - height * .08) * scale;
@@ -417,23 +432,16 @@ function installDeterministicSceneFields(root: HTMLElement): void {
   for (const field of root.querySelectorAll<HTMLElement>(".asa-v7-scenefield[data-asa-scene-seed]")) {
     if (field.dataset.asaSceneInstalled === "true") continue;
     const canvas = field.querySelector<HTMLCanvasElement>(".asa-v7-scene-canvas");
-    const button = field.querySelector<HTMLButtonElement>("[data-asa-scene-regenerate]");
     const status = field.querySelector<HTMLElement>(".asa-v7-scene-status");
-    if (!canvas || !button) continue;
+    if (!canvas) continue;
     field.dataset.asaSceneInstalled = "true";
     const variant = field.dataset.asaSceneVariant ?? "museum-void";
-    let generation = 0;
-    const paint = () => {
-      const base = field.dataset.asaSceneSeed ?? "ASA-00000000";
-      const seed = generation === 0 ? base : `${base}-${String(generation).padStart(2, "0")}`;
-      if (drawSceneField(canvas, seed, variant)) field.dataset.asaSceneReady = "true";
-      // Provenance stays inspectable but never becomes visible copy; the button keeps its stable label.
-      field.dataset.asaSceneGeneration = String(generation);
-      field.dataset.asaSceneRenderedSeed = seed;
-      if (status) status.textContent = generation === 0 ? "Scene ready." : `Scene variation ${generation + 1}.`;
-    };
-    paint();
-    button.addEventListener("click", () => { generation += 1; paint(); });
+    // One seed, one composition. Provenance stays inspectable but never becomes visible copy —
+    // there is no regenerate affordance, so the page shows nothing it would have to explain.
+    const seed = field.dataset.asaSceneSeed ?? "ASA-00000000";
+    if (drawSceneField(canvas, seed, variant)) field.dataset.asaSceneReady = "true";
+    field.dataset.asaSceneRenderedSeed = seed;
+    if (status) status.textContent = "Scene ready.";
     if (variant === "depth-planes" && typeof window.matchMedia === "function" &&
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const visual = field.querySelector<HTMLElement>(".asa-v7-scene-visual");
@@ -541,6 +549,226 @@ export function serializeV7HydrationPayload(payload: V7HydrationPayload): string
     .replaceAll("\u2029", "\\u2029");
 }
 
+/* ── Choreography (layer 4) ─────────────────────────────────────────────────────────────────────
+ * Scrub compositor properties as a pure function of scroll progress.
+ *
+ * Modelled on the dotLottie installer because that is the only one here with a real lifecycle: a
+ * WeakMap record per element, a reduced-motion listener, an explicit dispose, and removal observed
+ * so a replaced subtree cannot leak. What it deliberately does NOT have is a clock. There is no
+ * requestAnimationFrame loop, no transition, no interpolation over time — progress comes from
+ * geometry, so the same scroll position always produces the same frame. That is what lets a capture
+ * sample progress and trust the result, and it means a screenshot can never catch a half-played
+ * animation.
+ */
+interface V7ChoreoRuntimeStep {
+  p: "opacity" | "translateY" | "translateX" | "scale";
+  f: number;
+  t: number;
+  e: "linear" | "standard" | "emphasized";
+  r?: string;
+  /** Absent means the arrival timeline, which is what every step written before parallax used. */
+  tl?: "traverse";
+}
+
+interface V7ChoreoRecord {
+  steps: readonly V7ChoreoRuntimeStep[];
+  media: MediaQueryList;
+  onPreferenceChange: () => void;
+}
+
+const choreoRecords = new WeakMap<HTMLElement, V7ChoreoRecord>();
+const choreoRoots = new WeakMap<HTMLElement, () => void>();
+
+/** Bounded parse: anything unexpected yields no steps rather than a partially trusted timeline. */
+function readChoreoSteps(element: HTMLElement): readonly V7ChoreoRuntimeStep[] {
+  const raw = element.dataset.asaChoreo;
+  if (!raw) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(parsed)) return [];
+  const properties = new Set(["opacity", "translateY", "translateX", "scale"]);
+  const eases = new Set(["linear", "standard", "emphasized"]);
+  return parsed.flatMap((entry) => {
+    if (!entry || typeof entry !== "object") return [];
+    const step = entry as Record<string, unknown>;
+    if (typeof step.p !== "string" || !properties.has(step.p)) return [];
+    if (typeof step.f !== "number" || typeof step.t !== "number") return [];
+    if (!Number.isFinite(step.f) || !Number.isFinite(step.t)) return [];
+    const ease = typeof step.e === "string" && eases.has(step.e) ? step.e : "standard";
+    return [{
+      p: step.p as V7ChoreoRuntimeStep["p"],
+      f: step.f,
+      t: step.t,
+      e: ease as V7ChoreoRuntimeStep["e"],
+      ...(typeof step.r === "string" ? { r: step.r } : {}),
+      ...(step.tl === "traverse" ? { tl: "traverse" as const } : {}),
+    }];
+  });
+}
+
+function choreoEase(progress: number, ease: V7ChoreoRuntimeStep["e"]): number {
+  const clamped = Math.min(1, Math.max(0, progress));
+  if (ease === "linear") return clamped;
+  if (ease === "standard") return clamped * clamped * (3 - 2 * clamped);
+  return clamped < 0.5 ? 4 * clamped ** 3 : 1 - ((-2 * clamped + 2) ** 3) / 2;
+}
+
+/** The same composition the SSR rest pose uses, so a scrubbed frame and a served frame agree. */
+function applyChoreoPose(
+  element: HTMLElement,
+  steps: readonly V7ChoreoRuntimeStep[],
+  progress: { enter: number; traverse: number } | "rest",
+): void {
+  let opacity = 1;
+  let translateY = 0;
+  let translateX = 0;
+  let scale = 1;
+  for (const step of steps) {
+    // A traversal rests at the MIDDLE of its timeline — a layer at rest sits where the static layout
+    // put it — while an arrival rests at its end. Resolving per step is what lets one node mix them.
+    const at = progress === "rest"
+      ? (step.tl === "traverse" ? 0.5 : 1)
+      : (step.tl === "traverse" ? progress.traverse : progress.enter);
+    const value = step.f + (step.t - step.f) * choreoEase(at, step.e);
+    if (step.p === "opacity") opacity = value;
+    else if (step.p === "translateY") translateY = value;
+    else if (step.p === "translateX") translateX = value;
+    else scale = value;
+  }
+  const parts: string[] = [];
+  if (translateX !== 0) parts.push(`translateX(${(translateX * 100).toFixed(2)}svmin)`);
+  if (translateY !== 0) parts.push(`translateY(${(translateY * 100).toFixed(2)}svmin)`);
+  if (scale !== 1) parts.push(`scale(${scale.toFixed(4)})`);
+  element.style.transform = parts.length > 0 ? parts.join(" ") : "";
+  element.style.opacity = opacity === 1 ? "" : opacity.toFixed(4);
+}
+
+/**
+ * Progress for one element: how far its trigger has travelled through the viewport.
+ *
+ * A region trigger measures the whole staged volume, so every step bound to that region moves
+ * together; a self trigger measures the element. Both are 0 before the box has entered and 1 once it
+ * has fully arrived, which is why the rest pose is the end state.
+ */
+function choreoProgress(
+  element: HTMLElement,
+  region: string | undefined,
+  viewportHeight: number,
+): { enter: number; traverse: number } {
+  const subject = region
+    ? element.closest<HTMLElement>(`[data-asa-stage-region="${region}"]`)
+      ?? element.ownerDocument.querySelector<HTMLElement>(`[data-asa-stage-region="${region}"]`)
+      ?? element
+    : element;
+  const box = subject.getBoundingClientRect();
+  // Entry travel: from "top edge at the bottom of the viewport" to "the box has risen by its own
+  // height or a third of the viewport, whichever is smaller" — bounded so a tall section still
+  // completes its timeline instead of scrubbing for pages.
+  const travel = Math.max(1, Math.min(box.height, viewportHeight * 0.33));
+  const entered = viewportHeight - box.top;
+  // Traversal is the element's whole passage — 0 with its top at the viewport's bottom edge, 1 with
+  // its bottom at the top edge — which is what `view()` timelines mean. The arrival ramp above
+  // saturates at 1 and stays there, so it can express a reveal and never a drift; this is the axis
+  // differential motion actually runs along.
+  const passage = Math.max(1, viewportHeight + box.height);
+  return {
+    enter: Math.min(1, Math.max(0, entered / travel)),
+    traverse: Math.min(1, Math.max(0, entered / passage)),
+  };
+}
+
+export function disposeV7Choreography(root: ParentNode): void {
+  const dispose = (element: HTMLElement): void => {
+    const record = choreoRecords.get(element);
+    if (!record) return;
+    record.media.removeEventListener("change", record.onPreferenceChange);
+    choreoRecords.delete(element);
+    element.style.transform = "";
+    element.style.opacity = "";
+    delete element.dataset.asaChoreoInstalled;
+  };
+  if (root instanceof HTMLElement) {
+    const teardown = choreoRoots.get(root);
+    if (teardown) {
+      teardown();
+      choreoRoots.delete(root);
+    }
+    if (root.matches("[data-asa-choreo]")) dispose(root);
+  }
+  for (const element of root.querySelectorAll<HTMLElement>("[data-asa-choreo]")) dispose(element);
+}
+
+/**
+ * Force every choreographed element in a subtree to a given progress.
+ *
+ * This is the capture protocol's hook: evidence is sampled at 0, 0.5, and 1 rather than at whatever
+ * the scroll position happened to be, which is the time axis of the same trick the three viewports
+ * already play on the width axis. Exported because a deterministic sampler is worth more than a
+ * private one — an author, a test, and the packet builder all need the identical frame.
+ */
+export function applyV7ChoreographyProgress(root: ParentNode, progress: number): void {
+  for (const element of root.querySelectorAll<HTMLElement>("[data-asa-choreo]")) {
+    // One number drives both axes: sampling at 0/0.5/1 asks each step for that fraction of its
+    // own timeline, so a traversal sampled at 0.5 lands exactly on its rest pose.
+    applyChoreoPose(element, readChoreoSteps(element), { enter: progress, traverse: progress });
+  }
+}
+
+export function installV7Choreography(root: HTMLElement): void {
+  const elements = [...root.querySelectorAll<HTMLElement>("[data-asa-choreo]")];
+  if (elements.length === 0) return;
+  const view = root.ownerDocument.defaultView;
+  if (!view) return;
+  const media = view.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const scrub = (): void => {
+    const height = view.innerHeight || 1;
+    for (const element of elements) {
+      const record = choreoRecords.get(element);
+      if (!record) continue;
+      // Reduced motion holds the rest pose: the page still says everything it says, without movement.
+      if (media.matches) {
+        applyChoreoPose(element, record.steps, "rest");
+        continue;
+      }
+      // Steps on one element may bind to different triggers, so progress is computed per step group.
+      const byRegion = new Map<string | undefined, V7ChoreoRuntimeStep[]>();
+      for (const step of record.steps) {
+        const list = byRegion.get(step.r) ?? [];
+        list.push(step);
+        byRegion.set(step.r, list);
+      }
+      for (const [region, steps] of byRegion) {
+        applyChoreoPose(element, steps, choreoProgress(element, region, height));
+      }
+    }
+  };
+
+  for (const element of elements) {
+    if (choreoRecords.has(element)) continue;
+    const onPreferenceChange = (): void => scrub();
+    const record: V7ChoreoRecord = { steps: readChoreoSteps(element), media, onPreferenceChange };
+    media.addEventListener("change", onPreferenceChange);
+    choreoRecords.set(element, record);
+    element.dataset.asaChoreoInstalled = "true";
+    // The compositor needs to know these two properties will change; nothing else may.
+    element.style.willChange = "transform, opacity";
+  }
+
+  const onScroll = (): void => scrub();
+  view.addEventListener("scroll", onScroll, { passive: true });
+  view.addEventListener("resize", onScroll, { passive: true });
+  choreoRoots.set(root, () => {
+    view.removeEventListener("scroll", onScroll);
+    view.removeEventListener("resize", onScroll);
+  });
+  scrub();
+}
+
 export function hydrateCompiledV7Page(
   root: HTMLElement,
   payload: V7HydrationPayload,
@@ -560,6 +788,7 @@ export function hydrateCompiledV7Page(
   installDioramaStages(root);
   installInstrumentPanels(root);
   installV7DotLottieAnimations(root, options.dotLottieLoader);
+  installV7Choreography(root);
   return { ok: true, root, diagnostics: [] };
 }
 

@@ -1,0 +1,25 @@
+{
+  "blindId": "370942ec7e5bdb33",
+  "releaseWorthy": false,
+  "archetypeFidelity": 3,
+  "signatureLegibility": 3,
+  "genericity": 3,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": ["broken-or-missing-asset", "broken-layout", "weak-hierarchy"],
+  "confidence": 4,
+  "rationale": "A desk-booking marketing page done as a cold near-black 'observation deck': faint horizon rules, a glowing vertical ellipse, monospace microlabels and a mint CTA, with a dense three-column feature ledger that is genuinely well made. The trouble starts at the top. At wide the decorative scene register with its own index sits above the hero, so the first screen is a secondary 'field notes' block and the actual proposition headline lands below the fold. The hero figure is then the largest defect on the page: an unrelated warm-brown stock photograph of a paper appointment diary and a laptop on a wooden desk, which has nothing to do with floor maps and breaks hard against the cold palette - and it is pillarboxed inside its hairline frame with roughly 75px of black gutter on each side rather than filling it. The CTA band introduces a third colour family that appears nowhere else. Observed defects: hero_main at wide - the product image is an off-brief warm-brown stock photo of a paper diary and laptop, unrelated to desk booking or floor maps, and its warm cast clashes with the near-black teal page | hero_main at wide - the image is pillarboxed inside its hairline frame, leaving ~75px of black gutter at the left and right edges inside the border | scene_register above hero_main at wide - the decorative register with its own index precedes the proposition headline, pushing 'Reserve a desk with the floor in view' below the fold | cta_main at wide - the 'Reserve directly' button floats mid-right, vertically offset from the headline block, and its label wraps to two lines inside a cramped box | ledger_register at wide - the dek is centred while the 'Site log' heading above it is left-aligned | footer_main at wide - the right half of the footer is empty | scene_register at narrow - the register collapses to a tall near-empty dark band carrying only the faint ellipse",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:scene_register",
+    "section:hero_main",
+    "section:ledger_register",
+    "section:features_main",
+    "section:cta_main",
+    "section:footer_main"
+  ]
+}

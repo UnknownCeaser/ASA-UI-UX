@@ -1,0 +1,26 @@
+{
+  "blindId": "3def700244928ccc",
+  "releaseWorthy": false,
+  "archetypeFidelity": 4,
+  "signatureLegibility": 4,
+  "genericity": 2,
+  "hierarchyUsability": 3,
+  "responsiveCoherence": 3,
+  "defects": ["broken-layout", "broken-or-missing-asset"],
+  "confidence": 4,
+  "rationale": "A harbour quarterly set in navy-black with a cyan accent, oversized grotesk display type and monospace registers pinned to hairline rules. Its signature is legible and deliberate: 'Passages, Held in Place' draws three translucent glass planes receding into depth, indexed I/II/III, and it is echoed in the way each contents card is ruled. The photo feature is genuinely on brief - two real harbour photographs (the Rickmer Rickmers and the cargo ship Saga Frontier under tugs) with proper captions and photographer credits. The page is let down by its horizontal structure and one image. Successive 952px blocks are placed right-flush, then left-flush, then centred, so nothing shares a left edge and the spine wanders down the page; and the archive plate is a saturated acid-lime panel that has no relationship to anything else on the page. Observed defects: media_register at wide - the 'Opening the Archive' block is 952px pushed flush to the right edge, leaving roughly 490px of empty page to its left | stories_main at wide - the next 952px block is flush left, and article_main is 952px centred, so three identically sized blocks occupy three different horizontal positions in sequence | media_register at wide - the archive plate is a saturated acid-lime and yellow fluted panel that clashes hard with the navy-and-cyan palette and appears in no other element | masthead_main at wide - a large empty region sits below the left of the headline between it and the byline while the dek is pushed to the far right, leaving the masthead unbalanced | masthead_main at medium - the byline and volume line collide into two cramped stacked columns ('BY THE HARBOUR QUARTERLY DESK' / '/ VOL. I, NO. 1') that each wrap awkwardly | footer_main at wide - the far right column is empty beneath its rule",
+  "viewedEvidenceIds": [
+    "viewport:narrow",
+    "viewport:medium",
+    "viewport:wide",
+    "full-page:wide",
+    "section:nav_main",
+    "section:masthead_main",
+    "section:media_register",
+    "section:scene_register",
+    "section:stories_main",
+    "section:photo_feature_gallery",
+    "section:article_main",
+    "section:footer_main"
+  ]
+}

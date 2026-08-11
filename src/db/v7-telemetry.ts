@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { getPool } from "./client.js";
 import type { V7DistinctivenessMode, V7AuthorMode } from "../config.js";
 import type { CompiledNode, DistinctivenessAssessment } from "../core/v7/contracts.js";
+import { escapeTelemetryRef } from "../core/v7/artistry.js";
 import type { V7ShadowGenerationInput, V7ShadowGenerationResult } from "../core/v7/shadow-generation.js";
 import type { V7VisualCandidateResult } from "../core/v7/visual-evidence.js";
 import { v7PromptDigest } from "../core/v7/calibration-corpus.js";
@@ -122,8 +123,8 @@ function candidateTelemetry(candidate: V7VisualCandidateResult): V7CandidateTele
     staticPassed: candidate.staticAssessment.passed,
     signatureMoveId: candidate.staticAssessment.signatureMoveId,
     compositionFingerprint: candidate.staticAssessment.compositionFingerprint,
-    escapeCapabilityId: candidate.staticAssessment.escapeHatch?.capabilityId ?? null,
-    escapeCapabilityVersion: candidate.staticAssessment.escapeHatch?.capabilityVersion ?? null,
+    escapeCapabilityId: escapeTelemetryRef(candidate.staticAssessment.escapeHatch).id,
+    escapeCapabilityVersion: escapeTelemetryRef(candidate.staticAssessment.escapeHatch).version,
     verifierScore: scores?.verifierScore ?? null,
     signatureLegibilityScore: scores?.signatureLegibilityScore ?? null,
     genericityScore: scores?.genericityScore ?? null,
@@ -355,7 +356,7 @@ export async function upsertV7ShadowTelemetry(record: V7ShadowTelemetryRecord): 
         record.acceptedCandidateCount, record.eliminatedCandidateCount, record.pendingCandidateCount,
         record.visualAlgorithm, s?.score ?? null, s?.minimumScore ?? null, s?.passed ?? null,
         s?.signatureMoveId ?? null, s?.compositionFingerprint ?? null,
-        s?.escapeHatch?.capabilityId ?? null, s?.escapeHatch?.capabilityVersion ?? null,
+        escapeTelemetryRef(s?.escapeHatch).id, escapeTelemetryRef(s?.escapeHatch).version,
         c?.costUsd ?? null, c?.inputTokens ?? null, c?.outputTokens ?? null,
         c?.cacheReadTokens ?? null, c?.cacheWriteTokens ?? null,
       ],
