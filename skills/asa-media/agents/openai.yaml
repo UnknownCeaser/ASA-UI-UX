@@ -1,0 +1,4 @@
+interface:
+  display_name: "ASA Media"
+  short_description: "Generate on-identity ASCII, shader, lens and screen-effect media"
+  default_prompt: "Use $asa-media to make on-identity media for this page and inspect the still."

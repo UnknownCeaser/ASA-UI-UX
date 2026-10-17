@@ -1,0 +1,4 @@
+interface:
+  display_name: "ASA Identity"
+  short_description: "Resolve an ASA aesthetic identity into a design system"
+  default_prompt: "Use $asa-identity to choose a visual identity for this brief, resolve it, and inspect the specimen."
