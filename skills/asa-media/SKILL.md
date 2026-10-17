@@ -1,6 +1,6 @@
 ---
 name: asa-media
-description: Generate ASA's provider-free media in an identity's palette — ASCII art from an image, looping ASCII text motion, a WebGL kaleidoscope hero, a magnifier lens and CRT/film/VHS screen effects — as self-contained embeddable HTML fragments plus an inspected still. No API key or image provider. Use for hero art, textures and kinetic headers in an ASA identity; place stills into pages with asa-page.
+description: Generate ASA's provider-free ASCII art, text motion, WebGL kaleidoscope, lens and screen effects as embeddable HTML fragments plus an inspected still. Use when a procedural visual treatment suits a page or identity; integrate live fragments into freeform pages, or stills into governed V7 pages.
 ---
 
 # asa-media
@@ -20,9 +20,12 @@ reduced-motion state. The helper also captures that reduced-motion state as `sti
    `source` says what was drawn from: `image`, `monogram`, `token-pattern` or `tokens`.
 3. **Look at `still.png` with the Read tool.** Open `preview.html` in a browser to see the motion.
 4. Use it:
-   - **In ASA pages:** bind `still.png` as an asset (`asa-page render … --asset <id>=<outDir>/still.png`).
-   - **In any other HTML:** paste `fragment.html` where it should appear. Give each fragment a unique
-     `--id` when several share a page.
+   - **In asa-page's freeform workflow:** integrate `fragment.html` into the authored page, adapting
+     lifecycle and cleanup to the project's framework. Keep its reduced-motion and input fallbacks.
+     Give fragments unique `--id` values when several share a page.
+   - **In an explicitly requested governed V7 page:** bind `still.png` as an asset
+     (`asa-page render … --asset <id>=<outDir>/still.png`). A still does not deliver the live interaction;
+     describe that limit if motion was requested.
 
 ## Engines
 
@@ -38,8 +41,8 @@ Common: `--id`, `--label` (accessible name), `--aspect W:H`. Images: local `.png
 
 ## Judgement
 
-- One signature piece per page: at most one `mirror-hero`, one `lens` and one `screen-fx`. They own the
-  focal moment; several compete.
+- Choose effects for the business's visual idea. A focused signature often reads better than several
+  competing treatments; do not add a lens, kaleidoscope or screen effect just because it is available.
 - `ascii-art` from a photo: `luminance` for scenes, `edge` for line-art feel, `--color source` to keep
   the photo's own colours. Without `--image` it renders the identity monogram, which suits marks and
   badges rather than scenes.
@@ -52,8 +55,9 @@ Common: `--id`, `--label` (accessible name), `--aspect W:H`. Images: local `.png
 
 ASA's cinemagraph and interactive-character engines need the separate Scopper runtime, generated
 illustration needs SVG-Agent with a model API key, and photo sourcing needs stock-photo keys. For
-illustration, draw it with **svg-agent-draw** using the identity's palette from `tokens.css`, then bind
-the SVG with asa-page.
+illustration, draw it with **svg-agent-draw** using the identity's palette from `tokens.css`, then
+integrate the SVG as a local asset in the authored page. Other available artwork tools may better
+suit the requested style.
 
 ## Setup
 

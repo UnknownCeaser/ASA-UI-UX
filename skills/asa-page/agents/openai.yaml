@@ -1,4 +1,4 @@
 interface:
   display_name: "ASA Page"
-  short_description: "Author, compile, render and inspect governed web pages"
-  default_prompt: "Use $asa-page to build this page as an ASA PageDocument, render it, and inspect every viewport."
+  short_description: "Compose distinctive pages with V5-style creative freedom"
+  default_prompt: "Use $asa-page to compose a business-specific page with a clear visual idea, build it in the project's native format, and inspect it at mobile and desktop sizes."

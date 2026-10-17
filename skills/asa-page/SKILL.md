@@ -1,91 +1,81 @@
 ---
 name: asa-page
-description: Author marketing and editorial web pages as ASA v7 PageDocuments (typed JSON over a governed 28-component catalog) and compile, render and capture them with ASA's provider-free compiler and Preact renderer — narrow/medium/wide screenshots plus contrast, clipping, overflow and dead-link checks. Use to build or iterate on a landing page or editorial page in an ASA identity; resolve the identity first with asa-identity, make media with asa-media.
+description: Design and build distinctive websites and homepages with ASA's V5-style freeform composition, optional identity tokens and media, and browser review. Use for custom landing pages, editorial sites, or multiple homepage concepts; also supports existing governed V7 PageDocuments when explicitly required.
 ---
 
-# asa-page
+# ASA Page
 
-You author a page as a **PageDocument**: JSON naming catalog components, their props, variants and
-media bindings. The compiler validates it and the renderer owns all markup and CSS. You never write
-HTML or CSS, and you never edit `page.html` (it is regenerated).
+Use **V5-style freeform composition by default**: the coding agent authors the actual HTML/CSS/JS
+or the project's native components. ASA supplies useful aesthetic knowledge, tokens, media and
+review tools; its V7 component catalogue does not set the limits of the design.
 
-## The loop
+This changes the skill's authoring workflow. It does not check out an ASA branch, roll back an
+application, or run ASA's model-backed generation service. That service is a separate integration.
 
-1. Seed a governed starting document from a one-line brief:
-   ```bash
-   bash <skill-dir>/scripts/page.sh seed <archetypeId> "<brief>" page.json \
-     [--register <id>] [--kind marketing|editorial] [--ds <identityOut>/design-system.json]
-   ```
-   `page.sh registers <archetypeId>` lists registers with their style axes and media recipe.
-2. **Rewrite the seed.** Its copy is placeholder ("Primary signal", "For visitors evaluating …",
-   headlines cut from the brief). Before editing a component, read its contract:
-   ```bash
-   bash <skill-dir>/scripts/page.sh catalog            # one line per component: use/avoid, variants, slots
-   bash <skill-dir>/scripts/page.sh catalog Hero       # full props JSON Schema, defaults, variants, examples
-   ```
-3. Check it compiles (fast, no browser):
-   ```bash
-   bash <skill-dir>/scripts/page.sh compile page.json [--ds …]
-   ```
-   Errors carry a code and a JSON-pointer `path`, e.g. `V7_COMPONENT_PROPS_INVALID /nodes/1/props/body`.
-4. Render and capture:
-   ```bash
-   bash <skill-dir>/scripts/page.sh render page.json <outDir> [--ds …] [--asset <id>=<file>]… [--no-capture]
-   ```
-   Writes `page.html`, `narrow.png` (390), `medium.png` (768), `wide.png` (1440), a `*-full-page.png`
-   for each, and `findings.json`. Prints `{"ok":true,"findingCount":0,…}`, or
-   `{"ok":false,"stage":"compile"|"capture",…}`.
-5. **Look at `wide.png`, `narrow.png` and `wide-full-page.png` with the Read tool.** Judge hierarchy,
-   whether the identity is legible, and whether the copy is real. Fix the document and re-render. A
-   clean capture is mechanical evidence only; it does not mean the page is good.
+## Establish a direction, then compose
 
-Use the same `--ds` for every command when you resolved a varied identity; without it the
-archetype's canonical system is used.
+- Start with the business: its offer, customer, existing logo, colours, imagery, services and primary
+  action. Distinguish observed brand cues from proposed design ideas. Preserve an existing logo as
+  an original asset; colour and typography exploration should not silently redraw or recolour it.
+- When references are supplied, inspect their rendered pages and relevant interactions. Read
+  [reference studies](references/design-studies.md) for lessons from 6ixSummit Labs and Akili.
+  Extract the reason a composition works, then translate that reason to this business.
+- Establish a concise direction: atmosphere, type relationship, content hierarchy, material or image
+  treatment, and a recognisable visual idea. Use **asa-identity** when its dossiers or token resolver
+  help. An existing brand or a well-supported custom direction can stand on its own.
+- Compose around the actual content. Write custom sections, crops, grids, overlaps, diagrams and
+  interactions where they serve the business. A repeated hero → card grid → statistics → CTA spine
+  should earn its place; it is not the default contract. Do not invent statistics to fill a section.
+- Make one motif develop across the page: it can shape imagery, section transitions, navigation,
+  process explanations or typography. It need not be an animation. Do not merely repeat an icon.
 
-## Rules the gates enforce
+For several concepts, read [concept development](references/freeform-authoring.md). Make their
+composition, storytelling or interaction meaningfully different while retaining the business facts
+and original logo. When asked to preserve a palette in one concept, verify it on the rendered page;
+passing palette values to a resolver does not establish that they survived the final CSS.
 
-- **Props are closed.** Every component schema has `additionalProperties: false` and length limits.
-  Read `catalog <Component>` instead of guessing names.
-- **Links must land.** An `href` like `#book` fails capture unless a section renders that id. Use
-  `#start` (the CTA) or a node `id`.
-- **Display copy must fit.** Overlong or repeated display text, mid-word breaks, clipped navigation and
-  low-contrast critical text are rejected. Shorten the copy; do not fight the layout.
-- **No harness language in copy.** Do not leave brief, prompt or instruction wording in the page
-  (`V7_CONTENT_HARNESS_LEAK`, `V7_CONTENT_ORCHESTRATION_LEAK`).
-- **Distinctiveness gate.** `artistry.evidenceNodeIds` must name nodes that carry the signature move.
-  `compile` reports `score` against `minimumScore`.
-- Some components belong to specific identities (`V7_COMPONENT_ARCHETYPE_INCOMPATIBLE`). Keep the ones
-  the seed chose for the register unless you have a reason.
+## Build in the deliverable's native format
 
-## Media
+For an existing site, work with its framework and conventions. For a standalone concept, author an
+editable `index.html` with local assets, or a small project when its behaviour warrants one.
+Use semantic markup and keep real contact actions operable. Write content for the business's customer,
+not the generation system. Unconfirmed hours, addresses, reviews, prices and claims stay unconfirmed.
 
-Bind an asset on a node, then pass the file at render time:
+Use **asa-media** for a relevant procedural treatment, including its live fragment where appropriate.
+Use the available **vectorcraft-draw** skill for editable proposed identity artwork or illustrations
+when it suits the brief. An existing logo is an input to preserve. Choose other media tools when
+they better serve the requested asset; no effect or provider is mandatory.
 
-```json
-"bindings": { "assets": { "media": { "assetId": "hero-art", "alt": "Brass gear engraving" } } }
-```
+## Render, inspect, refine
+
+Capture standalone HTML and its local assets:
+
 ```bash
-page.sh render page.json out --asset hero-art=./gear.svg
+bash <skill-dir>/scripts/preview.sh ./concept/index.html ./review
 ```
 
-| Component | Slots | Alt |
-|---|---|---|
-| `Hero` | `media`, `background` | `media` required, `background` decorative |
-| `Image` | `media` (required) | required |
-| `MediaSection` | `media` | required |
-| `EditorialMasthead`, `CTA`, `SceneField` | `background` | decorative |
+Or inspect an already-running local app:
 
-Files: `.png .jpg .webp` (re-encoded to WebP) or `.svg` (an illustration). Optional
-`presentation: { "fit": "cover"|"contain", "focalPoint": {"x","y"}, "scrim": "none"|"light"|"medium"|"strong",
-"blendMode": "normal"|"multiply"|"screen"|"overlay"|"soft-light", "loading": "eager"|"lazy" }`.
-Make art with **asa-media** (`still.png`) or draw it with **svg-agent-draw** in the identity's palette.
+```bash
+bash <skill-dir>/scripts/preview.sh http://127.0.0.1:5173/ ./review
+```
 
-See [the document contract](references/page-document.md) for the full shape, placement and every
-diagnostic code.
+The helper writes 320/390/768/1440px screenshots and `findings.json`; it checks overflow, broken
+local resources, fragment targets, duplicate ids, missing control names and measurable text contrast.
+Remote resources are blocked by default; bundle them locally or explicitly allow their origin with
+`--allow-origin https://fonts.example.org`. Use `--motion` for a second capture with normal motion.
+See [preview details](references/preview.md) for setup, limits and supported options.
 
-## Setup
+Look at the wide and narrow screenshots and the whole page. Check the type, pacing, image quality,
+brand treatment and whether the visual idea survives mobile. Exercise navigation, contact actions,
+forms and important interactions in a browser; inspect keyboard focus and reduced motion. Fix the
+actual layout or behaviour rather than suppressing a finding. A clean report is mechanical evidence,
+not a judgement of originality or a complete accessibility audit.
 
-`page.sh` runs ASA's own `tsx`; inside the ASA repo it uses that checkout, otherwise
-`~/Desktop/Jays-Lab/ASA-UI-UX`, or `ASA_DIR=/path/to/ASA-UI-UX` (needs `npm install` and Playwright
-Chromium). Capture blocks every HTTP(S) request, so all media must be passed as local files.
-Sources: `$ASA_DIR/src/core/v7/` (`catalog.ts`, `compiler.ts`, `contracts.ts`, `README.md`).
+## Existing governed documents
+
+When the user requests V7, or the task is to maintain an existing PageDocument, use
+[the governed V7 workflow](references/governed-v7.md) and
+[its document contract](references/page-document.md). The existing `page.sh` catalogue, seed,
+compile and render commands remain available. Do not route a request for freer composition back
+through a fixed PageDocument skeleton.

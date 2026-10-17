@@ -34,7 +34,7 @@ Resolution is deterministic: the same identity and options always give the same 
 
 | File | Use |
 |---|---|
-| `design-system.json` | The full resolved system. Pass to `asa-page --ds` and `asa-media --ds`. |
+| `design-system.json` | The full resolved system. Read for freeform authoring; pass with `--ds` to ASA media or the optional V7 page renderer. |
 | `tokens.json` | W3C DTCG tokens with an `com.asa.designSystem` extension, for token pipelines. |
 | `tokens.css` | `:root { --asa-color-accent: …; --asa-typography-displayFamily: …; … }` for any codebase. |
 | `DESIGN.md` | Human-readable system: palette, type, spacing, voice, layout. Hand it to people or agents. |
@@ -44,8 +44,13 @@ Resolution is deterministic: the same identity and options always give the same 
 
 - Match the **world** to the brief (who it is for, what it should feel like), not a colour you have in
   mind. `show` ends with "What mediocre executions get wrong"; avoid those moves later.
-- Each identity has four **registers** (listed by `list` and `show`). The identity fixes tokens; the
-  register is chosen per page in `asa-page seed --register`.
+- Treat the dossier as aesthetic guidance and the resolved tokens as a useful starting point for
+  **asa-page's freeform composition**. The content and business determine the page structure. Existing
+  branding or a deliberate custom direction can take precedence over a preset.
+- The **registers** listed by `list` and `show` belong to the optional governed V7 renderer. Choose one
+  with `asa-page seed --register` only when that workflow is requested; freeform pages do not need it.
+- When preserving brand colours, inspect their use in the actual page. A valid token file alone does
+  not verify the rendered palette or text contrast.
 
 ## Variation
 
