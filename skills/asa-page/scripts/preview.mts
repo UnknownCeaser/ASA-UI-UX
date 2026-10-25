@@ -5,6 +5,7 @@ import { dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node
 import { parseArgs } from 'node:util'
 import { auditPage } from './audit.mts'
 import { auditImagery } from './imagery.mts'
+import { auditHeadingWraps, auditLaunch } from './launch.mts'
 
 const mime: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2', '.mp4': 'video/mp4' }
 const contained = (root: string, file: string) => { const part = relative(root, file); return part !== '..' && !part.startsWith(`..${sep}`) && !isAbsolute(part) }
@@ -36,9 +37,9 @@ async function serveFile(entry: string, requestedRoot?: string) {
 let server: Server | undefined
 let browser: Awaited<ReturnType<typeof import('playwright')['chromium']['launch']>> | undefined
 try {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { root: { type: 'string' }, 'allow-origin': { type: 'string', multiple: true }, motion: { type: 'boolean' }, 'require-content-image': { type: 'boolean' } } })
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { root: { type: 'string' }, 'allow-origin': { type: 'string', multiple: true }, motion: { type: 'boolean' }, 'require-content-image': { type: 'boolean' }, 'require-launch-ready': { type: 'boolean' } } })
   const [input, output] = positionals
-  if (!input || !output || positionals.length !== 2) throw new Error('Usage: preview.sh <index.html|local-url> <outDir> [--root folder] [--allow-origin https://origin] [--motion] [--require-content-image]')
+  if (!input || !output || positionals.length !== 2) throw new Error('Usage: preview.sh <index.html|local-url> <outDir> [--root folder] [--allow-origin https://origin] [--motion] [--require-content-image] [--require-launch-ready]')
   if (!process.env.ASA_DIR) throw new Error('Set ASA_DIR or run preview.sh.')
   let target: URL
   if (/^https?:\/\//.test(input)) {
@@ -61,6 +62,7 @@ try {
   await mkdir(out, { recursive: true })
   const viewports: Record<string, unknown> = {}
   let findingCount = 0
+  let launch: Awaited<ReturnType<typeof auditLaunch>> & { required: boolean } | undefined
   for (const [id, width, height] of [['compact', 320, 844], ['narrow', 390, 844], ['medium', 768, 1024], ['wide', 1440, 1000]] as const) {
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: values.motion ? 'no-preference' : 'reduce' })
     // tsx/esbuild keeps names with this helper inside serialized browser callbacks.
@@ -97,6 +99,11 @@ try {
     }).catch(() => { runtime.add('Page assets or scrolling did not settle') })
     const audit = await page.evaluate(auditPage)
     const imagery = await page.evaluate(auditImagery)
+    const headingOrphans = await page.evaluate(auditHeadingWraps)
+    if (id === 'wide') {
+      launch = { ...await page.evaluate(auditLaunch), required: !!values['require-launch-ready'] }
+      findingCount += launch.findings.length + (launch.required ? launch.gaps.length : 0)
+    }
     if (values['require-content-image'] && !imagery.openingContentCount) audit.findings.push({ code: 'missing-content-image', detail: 'No substantial loaded local content image near the opening. Logos, icons and gradients do not meet the requested imagery requirement.' })
     if (await page.evaluate(() => document.documentElement.scrollHeight > 50000)) audit.findings.push({ code: 'long-page', detail: 'Page exceeds the bounded scroll review; inspect unvisited sections manually.' })
     for (const detail of runtime) audit.findings.push({ code: 'runtime-error', detail })
@@ -105,11 +112,11 @@ try {
     const screenshots = { viewport: join(out, `${id}.png`), fullPage: join(out, `${id}-full-page.png`) }
     await page.screenshot({ path: screenshots.viewport, animations: 'disabled', timeout: 15000 })
     await page.screenshot({ path: screenshots.fullPage, fullPage: true, animations: 'disabled', timeout: 15000 })
-    viewports[id] = { width, height, screenshots, ...audit, imagery }
+    viewports[id] = { width, height, screenshots, ...audit, imagery, headingOrphans }
     findingCount += audit.findings.length
     await page.close()
   }
-  const report = { ok: findingCount === 0, mode: 'freeform', reducedMotion: !values.motion, contentImageRequired: !!values['require-content-image'], input: /^https?:\/\//.test(input) ? `${target.origin}${target.pathname}` : resolve(input), findingCount, viewports }
+  const report = { ok: findingCount === 0, mode: 'freeform', reducedMotion: !values.motion, contentImageRequired: !!values['require-content-image'], input: /^https?:\/\//.test(input) ? `${target.origin}${target.pathname}` : resolve(input), findingCount, launch, viewports }
   await writeFile(join(out, 'findings.json'), JSON.stringify(report, null, 2))
   console.log(JSON.stringify({ ok: report.ok, findingCount, report: join(out, 'findings.json') }))
   if (findingCount) process.exitCode = 1

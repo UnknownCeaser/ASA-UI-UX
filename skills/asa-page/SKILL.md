@@ -1,6 +1,6 @@
 ---
 name: asa-page
-description: Design and build distinctive websites and homepages with ASA's V5-style freeform composition, optional identity tokens and media, and browser review. Use for custom landing pages, editorial sites, or multiple homepage concepts; also supports existing governed V7 PageDocuments when explicitly required.
+description: Design and build distinctive websites and homepages with ASA's V5-style freeform composition, optional identity tokens and media, and browser review. Use for custom landing pages and conversion pages (booking, inquiry, signup), editorial sites, multiple homepage concepts, or a pre-launch review of an existing page's layout, copy and launch readiness; also supports existing governed V7 PageDocuments when explicitly required.
 ---
 
 # ASA Page
@@ -17,6 +17,9 @@ application, or run ASA's model-backed generation service. That service is a sep
 - Start with the business: its offer, customer, existing logo, colours, imagery, services and primary
   action. Distinguish observed brand cues from proposed design ideas. Preserve an existing logo as
   an original asset; colour and typography exploration should not silently redraw or recolour it.
+- When the page exists to win one action (a booking, inquiry, trial or signup), read
+  [conversion pages](references/conversion.md) for intake, page shape, the argument and launch
+  readiness. It shapes the content order, not the visual style.
 - For business-homepage concepts, read [reference studies](references/design-studies.md) and
   translate the lessons from 6ixSummit Labs and Akili: composition, material texture, photographic
   grading, depth and purposeful interaction. Inspect any additional supplied references in the
@@ -85,6 +88,11 @@ Remote resources are blocked by default; bundle them locally or explicitly allow
 When the brief requires content imagery, add `--require-content-image`. This checks for a loaded,
 substantial local image or explicitly marked illustration near the opening at every viewport;
 logos, icons and gradients do not satisfy it. See the imagery reference for supported markup.
+Placeholder copy (Lorem ipsum, "John Doe", "Acme") is always a finding. For a page meant to go live,
+add `--require-launch-ready` so missing title, meta description, `og:image`, favicon, `lang`,
+`<main>`, single `h1` and skip link become findings. The report also lists stock phrases under
+`launch.copyReview` and one-word last lines in headings under each viewport's `headingOrphans`;
+these are review prompts, not failures.
 See [preview details](references/preview.md) for setup, limits and supported options.
 
 Look at the wide and narrow screenshots and the whole page. Check the type, pacing, image quality,

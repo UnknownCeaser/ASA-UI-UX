@@ -11,6 +11,7 @@ bash <skill-dir>/scripts/preview.sh ./dist/index.html ./review --root ./dist
 bash <skill-dir>/scripts/preview.sh http://127.0.0.1:5173/ ./review
 bash <skill-dir>/scripts/preview.sh ./site/index.html ./review-motion --motion
 bash <skill-dir>/scripts/preview.sh ./site/index.html ./review --require-content-image
+bash <skill-dir>/scripts/preview.sh ./site/index.html ./review --require-launch-ready
 ```
 
 For files, a temporary server serves only the chosen root (the input file's directory by default).
@@ -45,6 +46,19 @@ configuration failed. Source is never rewritten. The tool reports:
 - Per-viewport content-image evidence: loaded local imagery, displayed bounds and qualifying
   presence near the opening. `--require-content-image` makes missing content imagery a finding.
   See [art direction and imagery](art-direction.md) for markup, thresholds and limitations.
+- Placeholder copy in visible text (Lorem ipsum, "John Doe"/"Jane Doe", "Acme", "your headline
+  here"), checked once at the wide viewport and always reported as `placeholder-copy`.
+- Launch gaps under `launch.gaps`: missing `<title>`, meta description, `og:image`, favicon icon
+  link, `lang` on `<html>`, `<main>` landmark, a page without exactly one `h1`, and a first
+  focusable element that is not a skip link reaching the main content. They count as findings only
+  with `--require-launch-ready`.
+
+Two review lists never change the exit code. `launch.copyReview.cliches` quotes stock phrases
+("elevate", "seamless", "game-changing" and similar) with their context. Each viewport's
+`headingOrphans` lists `h1`–`h3` headings whose last rendered line holds a single word while an
+earlier line holds several; deliberately stacked one-word lines are not reported. Fix an orphan
+with `text-wrap: balance`, measure or a deliberate line break, never by rewriting the business name.
+See [conversion pages](conversion.md) for the launch checks the helper cannot perform.
 
 The audit cannot decide whether a design is distinctive, validate business facts, prove an image's
 licence, understand every visual overlap, test keyboard journeys or establish full accessibility
