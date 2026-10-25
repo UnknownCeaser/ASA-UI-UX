@@ -31,6 +31,10 @@ unobserved services or claims to make the visual composition easier.
 
 ## Multiple homepage concepts
 
+For business homepages, resolve the media plan in [art direction and imagery](art-direction.md)
+first. A service-focused direction can still use substantial photography; "typographic" is not
+permission to omit required images. Avoid assigning the same three layout recipes to every trade.
+
 Before building, describe how the requested concepts differ. Useful axes are:
 
 - Composition: a photographic opening, a typographic service index, a product-led scene, a compact

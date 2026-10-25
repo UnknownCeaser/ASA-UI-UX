@@ -10,6 +10,7 @@ bash <skill-dir>/scripts/preview.sh ./site/index.html ./review
 bash <skill-dir>/scripts/preview.sh ./dist/index.html ./review --root ./dist
 bash <skill-dir>/scripts/preview.sh http://127.0.0.1:5173/ ./review
 bash <skill-dir>/scripts/preview.sh ./site/index.html ./review-motion --motion
+bash <skill-dir>/scripts/preview.sh ./site/index.html ./review --require-content-image
 ```
 
 For files, a temporary server serves only the chosen root (the input file's directory by default).
@@ -27,6 +28,9 @@ Outputs include `compact.png` (320), `narrow.png` (390), `medium.png` (768), `wi
 full-page counterparts and `findings.json`. It scrolls through the page to load local lazy images and
 reveal content before captures. The default context requests reduced motion; `--motion` uses normal
 motion. It stops scrolling after a bounded number of steps and reports excessively long pages.
+Review positioning uses explicit instant scrolling, preserving the page's chosen navigation
+behaviour. A smooth-scroll page should not need a design change to produce a correctly positioned
+normal-motion capture. Pointer-state evidence still needs a separate browser interaction.
 
 The JSON report contains per-viewport findings and manual-review counts. Exit 0 means the implemented
 mechanical checks found no errors, exit 1 means findings need attention, and exit 2 means capture or
@@ -38,6 +42,9 @@ configuration failed. Source is never rewritten. The tool reports:
 - Unnamed visible buttons, links and form controls.
 - Low text contrast where computed foreground and ancestor backgrounds can be resolved to solid
   sRGB colours. Images, gradients, filters, blend modes and opacity require visual review instead.
+- Per-viewport content-image evidence: loaded local imagery, displayed bounds and qualifying
+  presence near the opening. `--require-content-image` makes missing content imagery a finding.
+  See [art direction and imagery](art-direction.md) for markup, thresholds and limitations.
 
 The audit cannot decide whether a design is distinctive, validate business facts, prove an image's
 licence, understand every visual overlap, test keyboard journeys or establish full accessibility
