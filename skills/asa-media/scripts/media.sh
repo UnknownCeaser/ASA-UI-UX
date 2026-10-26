@@ -9,4 +9,5 @@ if [[ -z "${ASA_DIR:-}" ]]; then
 fi
 if [[ ! -x "$ASA_DIR/node_modules/.bin/tsx" ]]; then printf '%s\n' 'ASA dependencies are missing; run npm install in the checkout or set ASA_DIR to an installed one.' >&2; exit 1; fi
 export ASA_DIR
+if [[ "${1:-}" == record ]]; then shift; exec "$ASA_DIR/node_modules/.bin/tsx" "$script_dir/record.mts" "$@"; fi
 exec "$ASA_DIR/node_modules/.bin/tsx" "$script_dir/media.mts" "$@"

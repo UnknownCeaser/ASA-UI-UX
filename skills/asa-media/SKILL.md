@@ -1,6 +1,6 @@
 ---
 name: asa-media
-description: Generate ASA's provider-free ASCII art, text motion, WebGL kaleidoscope, lens and screen effects as embeddable HTML fragments plus an inspected still. Use when a procedural visual treatment suits a page or identity; integrate live fragments into freeform pages, or stills into governed V7 pages.
+description: Generate ASA's provider-free ASCII art, text motion, WebGL kaleidoscope, lens and screen effects as embeddable HTML fragments plus an inspected still, and record the animated ones as seamless looping MP4 and GIF for social posts or a website. Use when a procedural visual treatment suits a page or identity; integrate live fragments into freeform pages, or stills into governed V7 pages.
 ---
 
 # asa-media
@@ -18,7 +18,8 @@ reduced-motion state. The helper also captures that reduced-motion state as `sti
    ```
    Prints `{"ok":true,"engine","id","source","fragment","preview","still"}` or `{"ok":false,"error"}`.
    `source` says what was drawn from: `image`, `monogram`, `token-pattern` or `tokens`.
-3. **Look at `still.png` with the Read tool.** Open `preview.html` in a browser to see the motion.
+3. **Look at `still.png` with the Read tool.** Open `preview.html` in a browser to see the motion,
+   or record it (below) and inspect the contact sheet.
 4. Use it:
    - **In asa-page's freeform workflow:** integrate `fragment.html` into the authored page, adapting
      lifecycle and cleanup to the project's framework. Keep its reduced-motion and input fallbacks.
@@ -26,6 +27,39 @@ reduced-motion state. The helper also captures that reduced-motion state as `sti
    - **In an explicitly requested governed V7 page:** bind `still.png` as an asset
      (`asa-page render … --asset <id>=<outDir>/still.png`). A still does not deliver the live interaction;
      describe that limit if motion was requested.
+
+## Recording video
+
+To deliver motion outside a page (a social post, a GIF in an email or README, a looping website
+video), record a generated fragment:
+
+```bash
+bash <skill-dir>/scripts/media.sh record <outDir> [--also 1:1,9:16] [--seconds N] [--fps N] [--width px]
+```
+
+Prints `{"ok","seconds","fps","seam":{"method","psnr","adjacentPsnr","ok"},"mp4","gif","also","contactSheet"}`
+and writes them to `<outDir>/record/` (or `--out`). Capture is frame-exact rather than real time:
+the recorder runs the fragment's animation clock itself, so the same fragment always gives the same
+video and no frame is dropped.
+
+| Engine | Loop | Defaults |
+|---|---|---|
+| `ascii-motion` | Exact: one cycle of its frame list (3s) | 12fps; text centred and fitted to the frame (`--no-fit` keeps the page size); `--fps` must be a multiple of 12 |
+| `mirror-hero` | The shader never repeats, so the last second dissolves into the first | 8s, 30fps, `--crossfade 1` |
+| `screen-fx` | Grain changes every frame; a short dissolve closes the loop | 4s, 30fps, `--crossfade 0.5` |
+| `lens` | Exact: the cursor follows a figure-eight that returns to its start | 6s, 30fps |
+| `ascii-art` | Static; use `still.png` | — |
+
+**Look at `contact.png` with the Read tool** before delivering: eight frames spanning the loop, first
+and last included. Check the subject reads at the smallest size you will deliver. `seam.ok` is false
+when the loop's wrap is visibly harsher than an ordinary frame step (an exact loop must be pixel
+identical); the files are still written, but say so rather than calling the loop seamless. A
+crossfaded seam shows a brief double exposure mid-dissolve; lengthen `--crossfade` to soften it.
+
+`--also` adds MP4s at other aspects: `ascii-motion` is letterboxed in the identity background so no
+glyph is cut; imagery is centre-cropped. MP4s are H.264 with the long side capped at 1920px; the
+GIF is 960px wide at up to 20fps. Grain-heavy presets make large MP4s; shorten `--seconds` if size
+matters.
 
 ## Engines
 
@@ -64,4 +98,6 @@ suit the requested style.
 `media.sh` runs ASA's own `tsx`; inside the ASA repo it uses that checkout, otherwise
 `~/Desktop/Jays-Lab/ASA-UI-UX`, or `ASA_DIR=/path/to/ASA-UI-UX` (needs `npm install` and Playwright
 Chromium). Stills are captured with network blocked and `prefers-reduced-motion: reduce`.
+`record` also needs `ffmpeg` on PATH and renders WebGL in software (SwiftShader), so an 8s
+kaleidoscope takes about a minute.
 Sources: `$ASA_DIR/src/core/bench/`.

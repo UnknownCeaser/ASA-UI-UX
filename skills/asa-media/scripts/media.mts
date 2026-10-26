@@ -19,6 +19,9 @@ const load = (rel: string) => import(pathToFileURL(join(asaDir, rel)).href)
 const asaRequire = createRequire(join(asaDir, 'package.json'))
 
 const ENGINES = ['ascii-art', 'ascii-motion', 'mirror-hero', 'lens', 'screen-fx'] as const
+// ascii-motion cycles a fixed frame list, so its loop is exactly ASCII_FRAMES / ASCII_FPS seconds.
+const ASCII_FRAMES = 36
+const ASCII_FPS = 12
 const IMAGE_MIME: Record<string, string> = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' }
 
 function num(name: string, value: string | undefined): number | undefined {
@@ -164,9 +167,9 @@ try {
     const brief = toAsciiBrief(ds)
     const effect = values.effect ?? brief.effect
     if (effect !== 'typewriter' && effect !== 'glitch') throw new Error('--effect must be typewriter or glitch')
-    const frames = generateAsciiMotion(values.text?.trim() || brief.text, { effect, frames: 36 })
+    const frames = generateAsciiMotion(values.text?.trim() || brief.text, { effect, frames: ASCII_FRAMES })
     fragment = buildAsciiMotionFragment(frames, {
-      id, fps: 12, fg: c.accent.hex, fontFamily: ds.tokens.typography.monoFamily.family.join(', '),
+      id, fps: ASCII_FPS, fg: c.accent.hex, fontFamily: ds.tokens.typography.monoFamily.family.join(', '),
       ...(values['font-max'] ? { fontMax: num('font-max', values['font-max']) } : {}),
     })
   } else if (engine === 'mirror-hero') {
@@ -206,6 +209,11 @@ try {
   const preview = previewHtml(ds, fragment)
   writeFileSync(out('fragment.html'), fragment)
   writeFileSync(out('preview.html'), preview)
+  // What `media.sh record` needs to know about this fragment's motion.
+  writeFileSync(out('media.json'), JSON.stringify({
+    engine, id, background: c.bg.hex,
+    loop: engine === 'ascii-motion' ? { exact: true, frames: ASCII_FRAMES, fps: ASCII_FPS } : null,
+  }, null, 2))
   await captureStill(preview, out('still.png'))
   console.log(JSON.stringify({
     ok: true, engine, id, identity: ds.meta.archetypeId, fragmentBytes: fragment.length,
